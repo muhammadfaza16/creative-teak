@@ -261,3 +261,48 @@ values
     '{"image":"/images/hero-credenza.jpg","stamp":"LOOKBOOK 01 — JEPARA WORKSHOP","caption":{"en":"00 / SORA FLUTED CREDENZA — 180 × 45 × 72 CM · TPK PERHUTANI TEAK","id":"00 / SORA FLUTED CREDENZA — 180 × 45 × 72 CM · JATI TPK PERHUTANI"},"title":{"en":"Solid teak,\nminus the nostalgia.","id":"Jati solid,\ntanpa rasa kuno."},"sub":{"en":"Grade-A Perhutani heartwood, kiln-dried to 10–12% moisture content. Built in Jepara with zero veneer, MDF, or ornate carvings.","id":"Jati teras Perhutani Grade-A, oven 10–12% kadar air agar stabil di ruang ber-AC. Dikerjakan di Jepara tanpa veneer, MDF, atau ukiran."},"facts":{"en":["PERHUTANI GRADE-A · 10–12% MC","ZERO VENEER OR MDF","DIRECT FROM JEPARA · 3–4 WKS"],"id":["JATI PERHUTANI · OVEN 10–12% MC","TANPA VENEER / MDF","LANGSUNG DARI JEPARA · 3–4 MGG"]}}'::jsonb
   )
 on conflict (key) do nothing;
+
+
+-- ============================================================================
+-- 7. Product Comments & Studio Replies
+-- ============================================================================
+create table if not exists public.product_comments (
+  id uuid primary key default gen_random_uuid(),
+  product_id text not null references public.products(id) on delete cascade,
+  author_name text not null check (char_length(trim(author_name)) between 1 and 80),
+  author_role text not null default 'Question',
+  body text not null check (char_length(trim(body)) between 2 and 1200),
+  studio_reply text not null default '',
+  replied_at timestamptz,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_product_comments_product_id
+  on public.product_comments (product_id, created_at desc);
+
+alter table public.product_comments enable row level security;
+
+drop policy if exists "Public can read comments" on public.product_comments;
+create policy "Public can read comments"
+  on public.product_comments for select
+  to anon, authenticated
+  using (true);
+
+drop policy if exists "Public can post comments" on public.product_comments;
+create policy "Public can post comments"
+  on public.product_comments for insert
+  to anon, authenticated
+  with check (studio_reply = '' and replied_at is null);
+
+drop policy if exists "Admin can reply to comments" on public.product_comments;
+create policy "Admin can reply to comments"
+  on public.product_comments for update
+  to authenticated
+  using (true)
+  with check (true);
+
+drop policy if exists "Admin can delete comments" on public.product_comments;
+create policy "Admin can delete comments"
+  on public.product_comments for delete
+  to authenticated
+  using (true);

@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
+import ProductComments from '../components/ProductComments'
 import SmartImage from '../components/SmartImage'
 import { useStore } from '../context/StoreContext'
 import { FINISH_SWATCHES, buildWaLink, getProductUrl } from '../data/catalog'
@@ -430,6 +431,14 @@ export default function ProductDetailPage({
           </div>
         </div>
       </section>
+
+      {/* Product Discussion & Questions Section */}
+      <ProductComments
+        productId={item.id}
+        productName={item.name}
+        lang={lang}
+        onNotify={onNotify}
+      />
 
       {/* Related Pieces */}
       {related.length > 0 && (

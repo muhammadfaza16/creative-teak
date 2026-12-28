@@ -16,6 +16,57 @@ import {
 } from '../lib/supabase'
 
 const STORAGE_KEY = 'creative_teak_cms_v1'
+const COMMENTS_LOCAL_KEY = 'creative_teak_comments_v1'
+
+const DEFAULT_COMMENTS = [
+  {
+    id: 'seed-c1',
+    productId: 'nara-cabinet',
+    authorName: 'Dina K.',
+    authorRole: 'Custom Size',
+    body: 'Does the 88 cm lower clearance fit a TOTO dual-flush tank with a top push button?',
+    studioReply:
+      'Yes — standard TOTO tanks sit around 74–78 cm, leaving ~10 cm of comfortable hand clearance for the top flush button. If yours is taller, just send the measurement on WA and we will raise the legs.',
+    repliedAt: '2026-12-20T09:30:00Z',
+    createdAt: '2026-12-20T08:15:00Z',
+  },
+  {
+    id: 'seed-c2',
+    productId: 'kala-nightstand',
+    authorName: 'Bima Studio',
+    authorRole: 'Interior Designer',
+    body: 'Clean proportion. Can we request a 28 cm width in Natural Oil for a compact master bedroom project in Kemang?',
+    studioReply:
+      'We can mill it down to 28 cm wide with the same pull-out tray mechanism. Production is 2–3 weeks in Jepara—feel free to send the project spec sheet via WhatsApp.',
+    repliedAt: '2026-12-22T06:40:00Z',
+    createdAt: '2026-12-22T05:10:00Z',
+  },
+]
+
+function loadLocalComments() {
+  if (typeof window === 'undefined') return DEFAULT_COMMENTS
+  try {
+    const raw = window.localStorage.getItem(COMMENTS_LOCAL_KEY)
+    if (!raw) return DEFAULT_COMMENTS
+    const parsed = JSON.parse(raw)
+    return Array.isArray(parsed) ? parsed : DEFAULT_COMMENTS
+  } catch {
+    return DEFAULT_COMMENTS
+  }
+}
+
+function rowToComment(row) {
+  return {
+    id: row.id,
+    productId: row.product_id,
+    authorName: row.author_name,
+    authorRole: row.author_role || 'Question',
+    body: row.body,
+    studioReply: row.studio_reply || '',
+    repliedAt: row.replied_at || null,
+    createdAt: row.created_at,
+  }
+}
 
 function loadLocalFallback() {
   if (typeof window === 'undefined') {
@@ -83,6 +134,8 @@ const StoreContext = createContext(null)
 
 export function StoreProvider({ children }) {
   const [state, setState] = useState(loadLocalFallback)
+  const [comments, setComments] = useState(loadLocalComments)
+  const [commentsTableReady, setCommentsTableReady] = useState(isSupabaseConfigured)
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [storageWarning, setStorageWarning] = useState('')
   const [session, setSession] = useState(null)
@@ -91,10 +144,14 @@ export function StoreProvider({ children }) {
     if (!supabase) return
     setLoading(true)
     try {
-      const [catRes, prodRes, setRes] = await Promise.all([
+      const [catRes, prodRes, setRes, commRes] = await Promise.all([
         supabase.from('categories').select('*').order('sort_order', { ascending: true }),
         supabase.from('products').select('*').order('sort_order', { ascending: true }),
         supabase.from('site_settings').select('*'),
+        supabase
+          .from('product_comments')
+          .select('*')
+          .order('created_at', { ascending: false }),
       ])
 
       if (catRes.error) throw catRes.error
@@ -115,6 +172,13 @@ export function StoreProvider({ children }) {
             : DEFAULT_CATEGORIES,
         products: prodRes.data ? prodRes.data.map(rowToProduct) : [],
       })
+
+      if (!commRes.error && Array.isArray(commRes.data)) {
+        setComments(commRes.data.map(rowToComment))
+        setCommentsTableReady(true)
+      } else {
+        setCommentsTableReady(false)
+      }
       setStorageWarning('')
     } catch (err) {
       setStorageWarning(
@@ -158,6 +222,16 @@ export function StoreProvider({ children }) {
     }
   }, [state])
 
+  // Persist comments locally when Supabase comments table isn't ready or in local mode
+  useEffect(() => {
+    if (isSupabaseConfigured && commentsTableReady) return
+    try {
+      window.localStorage.setItem(COMMENTS_LOCAL_KEY, JSON.stringify(comments))
+    } catch {
+      // ignore
+    }
+  }, [comments, commentsTableReady])
+
   const publishedProducts = useMemo(
     () => state.products.filter((p) => p.status !== 'draft'),
     [state.products]
@@ -200,11 +274,82 @@ export function StoreProvider({ children }) {
       categories: state.categories,
       products: state.products,
       publishedProducts,
+      comments,
+      commentsTableReady,
       storageWarning,
       signIn,
       signOut,
       refreshFromSupabase,
       uploadMedia,
+
+      // Comments CRUD
+      addComment: async ({ productId, authorName, authorRole, body }) => {
+        const cleanName = authorName.trim()
+        const cleanBody = body.trim()
+        if (!cleanName || cleanBody.length < 2) {
+          throw new Error('Please enter your name and comment.')
+        }
+        if (supabase && commentsTableReady) {
+          const { data, error } = await supabase
+            .from('product_comments')
+            .insert({
+              product_id: productId,
+              author_name: cleanName,
+              author_role: authorRole || 'Question',
+              body: cleanBody,
+            })
+            .select('*')
+            .single()
+          if (error) throw error
+          const created = rowToComment(data)
+          setComments((prev) => [created, ...prev])
+          return created
+        }
+        const localItem = {
+          id: `local-${Date.now()}`,
+          productId,
+          authorName: cleanName,
+          authorRole: authorRole || 'Question',
+          body: cleanBody,
+          studioReply: '',
+          repliedAt: null,
+          createdAt: new Date().toISOString(),
+        }
+        setComments((prev) => [localItem, ...prev])
+        return localItem
+      },
+
+      replyToComment: async (commentId, replyText) => {
+        const cleanReply = replyText.trim()
+        const repliedAt = cleanReply ? new Date().toISOString() : null
+        if (supabase && commentsTableReady) {
+          const { error } = await supabase
+            .from('product_comments')
+            .update({ studio_reply: cleanReply, replied_at: repliedAt })
+            .eq('id', commentId)
+          if (error) throw error
+          await refreshFromSupabase()
+          return
+        }
+        setComments((prev) =>
+          prev.map((c) =>
+            c.id === commentId ? { ...c, studioReply: cleanReply, repliedAt } : c
+          )
+        )
+      },
+
+      deleteComment: async (commentId) => {
+        if (supabase && commentsTableReady) {
+          const { error } = await supabase
+            .from('product_comments')
+            .delete()
+            .eq('id', commentId)
+          if (error) throw error
+          await refreshFromSupabase()
+          return
+        }
+        setComments((prev) => prev.filter((c) => c.id !== commentId))
+      },
 
       // Product CRUD
       saveProduct: async (product, originalId = null) => {
@@ -427,6 +572,8 @@ export function StoreProvider({ children }) {
       session,
       state,
       publishedProducts,
+      comments,
+      commentsTableReady,
       storageWarning,
       signIn,
       signOut,

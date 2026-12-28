@@ -15,6 +15,7 @@ import {
   Lock,
   LogOut,
   MessageCircle,
+  MessageSquare,
   Package,
   Plus,
   RotateCcw,
@@ -43,6 +44,8 @@ export default function AdminPage() {
     categories,
     products,
     publishedProducts,
+    comments,
+    commentsTableReady,
     storageWarning,
     signIn,
     signOut,
@@ -53,6 +56,8 @@ export default function AdminPage() {
     toggleProductStatus,
     saveCategory,
     deleteCategory,
+    replyToComment,
+    deleteComment,
     updateStudio,
     updateHero,
     exportJson,
@@ -87,6 +92,8 @@ export default function AdminPage() {
   const [editingCategory, setEditingCategory] = useState(undefined)
   const [confirmDeleteId, setConfirmDeleteId] = useState(null)
   const [confirmReset, setConfirmReset] = useState(false)
+  const [replyDrafts, setReplyDrafts] = useState({})
+  const [commentFilter, setCommentFilter] = useState('all')
   const [toast, setToast] = useState('')
 
   const [studioDraft, setStudioDraft] = useState(studio)
@@ -169,6 +176,15 @@ export default function AdminPage() {
   }, [products, catFilter, statusFilter, searchQuery])
 
   const draftCount = products.length - publishedProducts.length
+  const unrepliedCount = useMemo(
+    () => comments.filter((c) => !c.studioReply).length,
+    [comments]
+  )
+  const filteredComments = useMemo(() => {
+    if (commentFilter === 'unreplied') return comments.filter((c) => !c.studioReply)
+    if (commentFilter === 'replied') return comments.filter((c) => Boolean(c.studioReply))
+    return comments
+  }, [comments, commentFilter])
 
   const handleExport = () => {
     const blob = new Blob([exportJson()], { type: 'application/json' })
@@ -351,6 +367,16 @@ export default function AdminPage() {
 
           <button
             type="button"
+            className={`admin-nav-btn ${activeTab === 'comments' ? 'is-active' : ''}`}
+            onClick={() => setActiveTab('comments')}
+          >
+            <MessageSquare size={15} />
+            <span>Comments</span>
+            <span className="admin-nav-count">{comments.length}</span>
+          </button>
+
+          <button
+            type="button"
             className={`admin-nav-btn ${activeTab === 'settings' ? 'is-active' : ''}`}
             onClick={() => {
               setStudioDraft(studio)
@@ -394,7 +420,9 @@ export default function AdminPage() {
                   ? 'Catalog Pieces'
                   : activeTab === 'categories'
                     ? 'Room Categories'
-                    : 'Hero & Studio Settings'}
+                    : activeTab === 'comments'
+                      ? 'Product Comments'
+                      : 'Hero & Studio Settings'}
             </h1>
           </div>
 
@@ -816,6 +844,105 @@ export default function AdminPage() {
                   </div>
                 )
               })}
+            </div>
+          )}
+
+          {/* ---------------- TAB 3.5: COMMENTS MODERATION & STUDIO REPLIES ---------------- */}
+          {activeTab === 'comments' && (
+            <div className="admin-panel-box">
+              {isSupabaseConfigured && !commentsTableReady && (
+                <div className="admin-alert" style={{ margin: 16 }}>
+                  Table <strong>product_comments</strong> not found in Supabase yet — run{' '}
+                  <code>supabase/add_comments.sql</code> in Supabase SQL Editor to sync comments to
+                  Postgres.
+                </div>
+              )}
+
+              <div className="admin-toolbar">
+                <div className="admin-item-code" style={{ margin: 0 }}>
+                  {comments.length} TOTAL · {unrepliedCount} NEEDS STUDIO REPLY
+                </div>
+                <div className="admin-filter-group">
+                  <select
+                    value={commentFilter}
+                    onChange={(e) => setCommentFilter(e.target.value)}
+                  >
+                    <option value="all">All Comments ({comments.length})</option>
+                    <option value="unreplied">Needs Reply ({unrepliedCount})</option>
+                    <option value="replied">Replied ({comments.length - unrepliedCount})</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="admin-comments-list">
+                {filteredComments.length === 0 ? (
+                  <div style={{ padding: 32, textAlign: 'center', color: 'var(--ink-muted)' }}>
+                    No comments in this view yet.
+                  </div>
+                ) : (
+                  filteredComments.map((c) => {
+                    const prod = products.find((p) => p.id === c.productId)
+                    const draftVal =
+                      replyDrafts[c.id] !== undefined ? replyDrafts[c.id] : c.studioReply || ''
+                    return (
+                      <div key={c.id} className="admin-comment-row">
+                        <div className="admin-comment-head">
+                          <div className="comment-author-wrap">
+                            <strong className="admin-item-name">{c.authorName}</strong>
+                            <span className="admin-mono-pill">{c.authorRole}</span>
+                            <Link to={`/product/${c.productId}`} className="admin-comment-prod-link">
+                              on {prod ? prod.name : c.productId} ↗
+                            </Link>
+                          </div>
+                          <button
+                            type="button"
+                            className="admin-icon-btn is-danger"
+                            title="Delete comment"
+                            onClick={async () => {
+                              try {
+                                await deleteComment(c.id)
+                                showToast('Comment deleted.')
+                              } catch (err) {
+                                showToast(err.message || 'Delete failed.')
+                              }
+                            }}
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        </div>
+
+                        <p className="admin-comment-body">{c.body}</p>
+
+                        <div className="admin-reply-bar">
+                          <input
+                            type="text"
+                            value={draftVal}
+                            onChange={(e) =>
+                              setReplyDrafts((prev) => ({ ...prev, [c.id]: e.target.value }))
+                            }
+                            placeholder="Write official Creative Teak Studio reply..."
+                          />
+                          <button
+                            type="button"
+                            className="btn-primary btn-sm"
+                            onClick={async () => {
+                              try {
+                                await replyToComment(c.id, draftVal)
+                                showToast('Studio reply saved.')
+                              } catch (err) {
+                                showToast(err.message || 'Could not save reply.')
+                              }
+                            }}
+                          >
+                            <Check size={13} />
+                            <span>{c.studioReply ? 'Update Reply' : 'Post Reply'}</span>
+                          </button>
+                        </div>
+                      </div>
+                    )
+                  })
+                )}
+              </div>
             </div>
           )}
 
