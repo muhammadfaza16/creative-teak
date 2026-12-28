@@ -28,6 +28,7 @@ export default function ProductDetailPage({
   onToggleSave,
   onQuickView,
   onNotify,
+  onOpenAuth,
 }) {
   const { products, publishedProducts, categories, studio } = useStore()
   const item = products.find((p) => p.id === productId) || publishedProducts[0] || products[0]
@@ -438,6 +439,7 @@ export default function ProductDetailPage({
         productName={item.name}
         lang={lang}
         onNotify={onNotify}
+        onOpenAuth={onOpenAuth}
       />
 
       {/* Related Pieces */}

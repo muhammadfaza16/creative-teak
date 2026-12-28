@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { CornerDownRight, MessageSquare, Send } from 'lucide-react'
+import { Check, CornerDownRight, MessageSquare, Send, Trash2, User } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 
 const ROLES = [
@@ -22,8 +22,14 @@ function formatCommentDate(iso, lang) {
   }
 }
 
-export default function ProductComments({ productId, productName, lang, onNotify }) {
-  const { comments, addComment } = useStore()
+export default function ProductComments({
+  productId,
+  productName,
+  lang,
+  onNotify,
+  onOpenAuth,
+}) {
+  const { comments, user, addComment, deleteComment, signOut } = useStore()
   const [authorName, setAuthorName] = useState('')
   const [authorRole, setAuthorRole] = useState('Question')
   const [body, setBody] = useState('')
@@ -37,7 +43,8 @@ export default function ProductComments({ productId, productName, lang, onNotify
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!authorName.trim() || body.trim().length < 2) {
+    const effectiveName = user ? user.displayName : authorName
+    if (!effectiveName.trim() || body.trim().length < 2) {
       setError(
         lang === 'id'
           ? 'Isi nama dan komentar minimal 2 karakter.'
@@ -50,7 +57,7 @@ export default function ProductComments({ productId, productName, lang, onNotify
     try {
       await addComment({
         productId,
-        authorName,
+        authorName: effectiveName,
         authorRole,
         body,
       })
@@ -82,13 +89,13 @@ export default function ProductComments({ productId, productName, lang, onNotify
           </span>
           <span className="section-hint">
             {lang === 'id'
-              ? 'TANYA UKURAN, FINISHING, ATAU TINGGALKAN ULASAN'
-              : 'ASK ABOUT SIZING, TIMBER TONE, OR LEAVE A NOTE'}
+              ? 'BISA KOMEN LANGSUNG SEBAGAI TAMU ATAU MASUK AKUN'
+              : 'COMMENT AS GUEST OR SIGN IN — ZERO FRICTION'}
           </span>
         </div>
 
         <div className="comments-grid">
-          {/* Left: Frictionless Post Form */}
+          {/* Left: Frictionless Guest or Member Post Form */}
           <form className="comment-form-card" onSubmit={handleSubmit}>
             <div className="comment-form-head">
               <MessageSquare size={15} />
@@ -99,17 +106,59 @@ export default function ProductComments({ productId, productName, lang, onNotify
               </span>
             </div>
 
-            <label className="comment-field">
-              <span>{lang === 'id' ? 'Nama Anda' : 'Your Name'}</span>
-              <input
-                type="text"
-                maxLength={80}
-                value={authorName}
-                onChange={(e) => setAuthorName(e.target.value)}
-                placeholder={lang === 'id' ? 'mis. Raka / Studio Interior' : 'e.g. Raka / Interior Studio'}
-                required
-              />
-            </label>
+            {user ? (
+              <div className="comment-identity-bar is-member">
+                <span className="comment-identity-label">
+                  <Check size={13} />
+                  <span>
+                    {lang === 'id' ? 'Masuk sebagai' : 'Posting as'}{' '}
+                    <strong>{user.displayName}</strong>
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  className="comment-identity-link"
+                  onClick={async () => {
+                    await signOut()
+                    if (onNotify) onNotify(lang === 'id' ? 'Keluar dari akun' : 'Signed out')
+                  }}
+                >
+                  {lang === 'id' ? 'Keluar' : 'Sign out'}
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="comment-identity-bar">
+                  <span className="comment-identity-label">
+                    <User size={13} />
+                    <span>{lang === 'id' ? 'Mode tamu (tanpa login)' : 'Posting as guest'}</span>
+                  </span>
+                  {onOpenAuth && (
+                    <button
+                      type="button"
+                      className="comment-identity-link"
+                      onClick={onOpenAuth}
+                    >
+                      {lang === 'id' ? 'Masuk / Daftar' : 'Sign in (optional)'}
+                    </button>
+                  )}
+                </div>
+
+                <label className="comment-field">
+                  <span>{lang === 'id' ? 'Nama Anda' : 'Your Name'}</span>
+                  <input
+                    type="text"
+                    maxLength={80}
+                    value={authorName}
+                    onChange={(e) => setAuthorName(e.target.value)}
+                    placeholder={
+                      lang === 'id' ? 'mis. Raka / Studio Interior' : 'e.g. Raka / Interior Studio'
+                    }
+                    required
+                  />
+                </label>
+              </>
+            )}
 
             <div className="comment-field">
               <span>{lang === 'id' ? 'Topik' : 'Topic'}</span>
@@ -170,34 +219,63 @@ export default function ProductComments({ productId, productName, lang, onNotify
                 </p>
               </div>
             ) : (
-              itemComments.map((c) => (
-                <article key={c.id} className="comment-card">
-                  <div className="comment-card-top">
-                    <div className="comment-author-wrap">
-                      <strong className="comment-author">{c.authorName}</strong>
-                      <span className="comment-role-tag">{c.authorRole}</span>
-                    </div>
-                    <time className="comment-date">{formatCommentDate(c.createdAt, lang)}</time>
-                  </div>
+              itemComments.map((c) => {
+                const isOwn = Boolean(user?.id && c.userId && user.id === c.userId)
+                return (
+                  <article key={c.id} className="comment-card">
+                    <div className="comment-card-top">
+                      <div className="comment-author-wrap">
+                        <strong className="comment-author">{c.authorName}</strong>
+                        {c.isMember && <span className="comment-member-badge">MEMBER</span>}
+                        <span className="comment-role-tag">{c.authorRole}</span>
+                      </div>
 
-                  <p className="comment-body">{c.body}</p>
-
-                  {c.studioReply && (
-                    <div className="studio-reply-box">
-                      <div className="studio-reply-head">
-                        <CornerDownRight size={13} />
-                        <span className="studio-reply-badge">CREATIVE TEAK STUDIO</span>
-                        {c.repliedAt && (
-                          <time className="studio-reply-date">
-                            {formatCommentDate(c.repliedAt, lang)}
-                          </time>
+                      <div className="comment-top-right">
+                        <time className="comment-date">{formatCommentDate(c.createdAt, lang)}</time>
+                        {isOwn && (
+                          <button
+                            type="button"
+                            className="comment-self-del"
+                            title={lang === 'id' ? 'Hapus komentar Anda' : 'Delete your comment'}
+                            aria-label="Delete comment"
+                            onClick={async () => {
+                              try {
+                                await deleteComment(c.id)
+                                if (onNotify) {
+                                  onNotify(
+                                    lang === 'id' ? 'Komentar dihapus' : 'Comment deleted'
+                                  )
+                                }
+                              } catch {
+                                // ignore
+                              }
+                            }}
+                          >
+                            <Trash2 size={12} />
+                          </button>
                         )}
                       </div>
-                      <p className="studio-reply-body">{c.studioReply}</p>
                     </div>
-                  )}
-                </article>
-              ))
+
+                    <p className="comment-body">{c.body}</p>
+
+                    {c.studioReply && (
+                      <div className="studio-reply-box">
+                        <div className="studio-reply-head">
+                          <CornerDownRight size={13} />
+                          <span className="studio-reply-badge">CREATIVE TEAK STUDIO</span>
+                          {c.repliedAt && (
+                            <time className="studio-reply-date">
+                              {formatCommentDate(c.repliedAt, lang)}
+                            </time>
+                          )}
+                        </div>
+                        <p className="studio-reply-body">{c.studioReply}</p>
+                      </div>
+                    )}
+                  </article>
+                )
+              })
             )}
           </div>
         </div>

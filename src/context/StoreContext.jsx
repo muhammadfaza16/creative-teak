@@ -65,6 +65,8 @@ function rowToComment(row) {
     studioReply: row.studio_reply || '',
     repliedAt: row.replied_at || null,
     createdAt: row.created_at,
+    userId: row.user_id || null,
+    isMember: Boolean(row.is_member || row.user_id),
   }
 }
 
@@ -139,6 +141,15 @@ export function StoreProvider({ children }) {
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [storageWarning, setStorageWarning] = useState('')
   const [session, setSession] = useState(null)
+  const [localUser, setLocalUser] = useState(() => {
+    if (typeof window === 'undefined') return null
+    try {
+      const raw = window.localStorage.getItem('creative_teak_local_user')
+      return raw ? JSON.parse(raw) : null
+    } catch {
+      return null
+    }
+  })
 
   const refreshFromSupabase = useCallback(async () => {
     if (!supabase) return
@@ -248,19 +259,89 @@ export function StoreProvider({ children }) {
   }, [])
 
   const signIn = useCallback(async (email, password) => {
-    if (!supabase) throw new Error('Supabase is not configured')
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) throw error
-    setSession(data.session)
-    await refreshFromSupabase()
-    return data.session
+    if (supabase) {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+      if (error) throw error
+      setSession(data.session)
+      await refreshFromSupabase()
+      return data.session
+    }
+    const demoUser = {
+      id: `local-user-${email.toLowerCase()}`,
+      email: email.trim(),
+      displayName: email.split('@')[0],
+    }
+    setLocalUser(demoUser)
+    try {
+      window.localStorage.setItem('creative_teak_local_user', JSON.stringify(demoUser))
+    } catch {
+      // ignore
+    }
+    return demoUser
+  }, [refreshFromSupabase])
+
+  const signUp = useCallback(async (displayName, email, password) => {
+    const cleanName = displayName.trim() || email.split('@')[0]
+    if (supabase) {
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { display_name: cleanName },
+        },
+      })
+      if (error) throw error
+      if (data.session) {
+        setSession(data.session)
+        await refreshFromSupabase()
+      }
+      return {
+        session: data.session,
+        needsConfirmation: !data.session,
+      }
+    }
+    const demoUser = {
+      id: `local-user-${Date.now()}`,
+      email: email.trim(),
+      displayName: cleanName,
+    }
+    setLocalUser(demoUser)
+    try {
+      window.localStorage.setItem('creative_teak_local_user', JSON.stringify(demoUser))
+    } catch {
+      // ignore
+    }
+    return { session: demoUser, needsConfirmation: false }
   }, [refreshFromSupabase])
 
   const signOut = useCallback(async () => {
-    if (!supabase) return
-    await supabase.auth.signOut()
-    setSession(null)
+    if (supabase) {
+      await supabase.auth.signOut()
+      setSession(null)
+      return
+    }
+    setLocalUser(null)
+    try {
+      window.localStorage.removeItem('creative_teak_local_user')
+    } catch {
+      // ignore
+    }
   }, [])
+
+  const activeUser = useMemo(() => {
+    if (isSupabaseConfigured) {
+      if (!session?.user) return null
+      return {
+        id: session.user.id,
+        email: session.user.email,
+        displayName:
+          session.user.user_metadata?.display_name ||
+          session.user.email?.split('@')[0] ||
+          'Member',
+      }
+    }
+    return localUser
+  }, [session, localUser])
 
   const api = useMemo(
     () => ({
@@ -268,7 +349,7 @@ export function StoreProvider({ children }) {
       isSupabaseConfigured,
       loading,
       session,
-      user: session?.user || null,
+      user: activeUser,
       studio: state.studio,
       hero: state.hero,
       categories: state.categories,
@@ -278,30 +359,49 @@ export function StoreProvider({ children }) {
       commentsTableReady,
       storageWarning,
       signIn,
+      signUp,
       signOut,
       refreshFromSupabase,
       uploadMedia,
 
       // Comments CRUD
       addComment: async ({ productId, authorName, authorRole, body }) => {
-        const cleanName = authorName.trim()
+        const cleanName = (activeUser ? activeUser.displayName : authorName || '').trim()
         const cleanBody = body.trim()
         if (!cleanName || cleanBody.length < 2) {
           throw new Error('Please enter your name and comment.')
         }
         if (supabase && commentsTableReady) {
-          const { data, error } = await supabase
+          const payload = {
+            product_id: productId,
+            author_name: cleanName,
+            author_role: authorRole || 'Question',
+            body: cleanBody,
+          }
+          if (activeUser?.id) {
+            payload.user_id = activeUser.id
+            payload.is_member = true
+          }
+          let res = await supabase
             .from('product_comments')
-            .insert({
-              product_id: productId,
-              author_name: cleanName,
-              author_role: authorRole || 'Question',
-              body: cleanBody,
-            })
+            .insert(payload)
             .select('*')
             .single()
-          if (error) throw error
-          const created = rowToComment(data)
+          // Graceful fallback if user_id / is_member columns aren't migrated yet
+          if (res.error && payload.user_id) {
+            res = await supabase
+              .from('product_comments')
+              .insert({
+                product_id: productId,
+                author_name: cleanName,
+                author_role: authorRole || 'Question',
+                body: cleanBody,
+              })
+              .select('*')
+              .single()
+          }
+          if (res.error) throw res.error
+          const created = rowToComment(res.data)
           setComments((prev) => [created, ...prev])
           return created
         }
@@ -314,6 +414,8 @@ export function StoreProvider({ children }) {
           studioReply: '',
           repliedAt: null,
           createdAt: new Date().toISOString(),
+          userId: activeUser?.id || null,
+          isMember: Boolean(activeUser),
         }
         setComments((prev) => [localItem, ...prev])
         return localItem
@@ -570,12 +672,14 @@ export function StoreProvider({ children }) {
     [
       loading,
       session,
+      activeUser,
       state,
       publishedProducts,
       comments,
       commentsTableReady,
       storageWarning,
       signIn,
+      signUp,
       signOut,
       refreshFromSupabase,
       uploadMedia,

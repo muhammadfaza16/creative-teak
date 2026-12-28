@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Check } from 'lucide-react'
+import AuthModal from './components/AuthModal'
 import Footer from './components/Footer'
 import Header from './components/Header'
 import QuickViewModal from './components/QuickViewModal'
@@ -27,11 +28,12 @@ function loadSavedIds() {
 
 export default function App() {
   const pathname = usePathname()
-  const { products, categories, studio } = useStore()
+  const { products, categories, studio, signOut } = useStore()
   const [lang, setLang] = useState('en')
   const [savedIds, setSavedIds] = useState(loadSavedIds)
   const [quickViewPiece, setQuickViewPiece] = useState(null)
   const [showSavedDrawer, setShowSavedDrawer] = useState(false)
+  const [showAuthModal, setShowAuthModal] = useState(false)
   const [angleMap, setAngleMap] = useState({})
   const [activeSwatch, setActiveSwatch] = useState('honey')
   const [toast, setToast] = useState(null) // { message, actionLabel?, onAction? }
@@ -153,6 +155,11 @@ export default function App() {
         activeCategorySlug={activeCategorySlug}
         savedCount={savedProducts.length}
         onOpenSaved={() => setShowSavedDrawer(true)}
+        onOpenAuth={() => setShowAuthModal(true)}
+        onSignOut={async () => {
+          await signOut()
+          showToast(lang === 'id' ? 'Berhasil keluar' : 'Signed out')
+        }}
       />
 
       {route.page === 'category' ? (
@@ -177,6 +184,7 @@ export default function App() {
           onToggleSave={toggleSave}
           onQuickView={setQuickViewPiece}
           onNotify={showToast}
+          onOpenAuth={() => setShowAuthModal(true)}
         />
       ) : (
         <HomePage
@@ -212,6 +220,13 @@ export default function App() {
         onToggleSave={toggleSave}
         onClear={() => setSavedIds([])}
         onClose={() => setShowSavedDrawer(false)}
+      />
+
+      <AuthModal
+        isOpen={showAuthModal}
+        lang={lang}
+        onClose={() => setShowAuthModal(false)}
+        onSuccess={(msg) => showToast(msg)}
       />
 
       {/* Storefront Micro-Toast */}

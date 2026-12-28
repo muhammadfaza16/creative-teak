@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bookmark } from 'lucide-react'
+import { ArrowUpRight, Bookmark, LogOut, User } from 'lucide-react'
 import BrandLogo from './BrandLogo'
 import { useStore } from '../context/StoreContext'
 import { buildWaLink } from '../data/catalog'
@@ -12,8 +12,10 @@ export default function Header({
   activeCategorySlug,
   savedCount,
   onOpenSaved,
+  onOpenAuth,
+  onSignOut,
 }) {
-  const { categories, studio } = useStore()
+  const { categories, studio, user } = useStore()
   const isHome = pathname === '/'
 
   return (
@@ -54,6 +56,32 @@ export default function Header({
             ID
           </button>
         </div>
+
+        {user ? (
+          <div className="header-user-pill">
+            <User size={13} />
+            <span className="header-user-name">{user.displayName}</span>
+            <button
+              type="button"
+              className="header-signout-btn"
+              onClick={onSignOut}
+              title={lang === 'id' ? 'Keluar' : 'Sign out'}
+              aria-label={lang === 'id' ? 'Keluar' : 'Sign out'}
+            >
+              <LogOut size={12} />
+            </button>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="header-auth-btn"
+            onClick={onOpenAuth}
+            aria-label={lang === 'id' ? 'Masuk' : 'Sign in'}
+          >
+            <User size={14} />
+            <span className="saved-label-text">{lang === 'id' ? 'Masuk' : 'Sign In'}</span>
+          </button>
+        )}
 
         <button
           type="button"
