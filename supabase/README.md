@@ -18,7 +18,8 @@ Connect this project to your Supabase project in 3 quick steps:
 1. Copy `.env.example` to `.env` in the project root:
    ```env
    VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
-   VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+   VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
    ```
+   *(Legacy `VITE_SUPABASE_ANON_KEY` is also supported automatically.)*
 2. Restart `npm run dev`.
 3. Open `/admin` and sign in with your Supabase admin email & password — all edits, uploads, and drafts now sync live to Postgres & Storage.
