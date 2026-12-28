@@ -166,10 +166,10 @@ create policy "Admin can delete media"
 -- ============================================================================
 insert into public.categories (slug, code, tone, cover, name_en, name_id, desc_en, desc_id, sort_order)
 values
-  ('bedroom', 'CAT 01', 'chartreuse', '/images/nightstand.jpg', 'Bedroom', 'Kamar Tidur', 'Compact bedside tables and warm teak pieces scaled for quiet urban bedrooms.', 'Meja samping tempat tidur ramping dan objek jati hangat untuk kamar modern.', 1),
-  ('bath', 'CAT 02', 'cobalt', '/images/cabinet-closed.jpg', 'Bath', 'Kamar Mandi', 'Moisture-sealed solid teak storage with vertical fluted doors and clean profiles.', 'Storage jati solid tahan lembap dengan pintu fluted dan proporsi hemat ruang.', 2),
-  ('living', 'CAT 03', 'vermilion', '/images/lounge-chair.jpg', 'Living', 'Ruang Tamu', 'Low-slung lounge seating and sculptural credenzas with exposed joinery.', 'Kursi santai proporsi rendah dan credenza dengan sambungan kayu ekspos.', 3),
-  ('dining', 'CAT 04', 'sage', '/images/dining-set.jpg', 'Dining', 'Ruang Makan', 'Solid Perhutani teak tables and curved chairs proportioned for modern dining rooms.', 'Meja makan jati solid Perhutani dan kursi lengkung untuk ruang makan masa kini.', 4)
+  ('bedroom', 'CAT 01', 'chartreuse', '/images/nightstand.jpg', 'Bedroom', 'Kamar Tidur', 'Slim 32 cm bedside tables and low-profile solid teak frames sized for tight apartment clearances.', 'Meja samping ramping 32 cm dan rangka jati solid untuk celah kamar apartemen yang ringkas.', 1),
+  ('bath', 'CAT 02', 'cobalt', '/images/cabinet-closed.jpg', 'Bath', 'Kamar Mandi', '24 cm shallow over-toilet cabinets sealed in moisture-resistant matte oil to handle daily bathroom steam.', 'Kabinet atas kloset kedalaman 24 cm dengan lapisan matte oil tahan uap lembap kamar mandi.', 2),
+  ('living', 'CAT 03', 'vermilion', '/images/lounge-chair.jpg', 'Living', 'Ruang Tamu', 'Mortise-and-tenon lounge seating and fluted credenzas built from 25–30 mm solid teak planks.', 'Kursi santai sambungan purus dan credenza fluted dari papan jati solid tebal 25–30 mm.', 3),
+  ('dining', 'CAT 04', 'sage', '/images/dining-set.jpg', 'Dining', 'Ruang Makan', '30 mm solid Perhutani teak tables sealed in food-safe matte topcoat against coffee, oil, and heat.', 'Meja makan jati Perhutani tebal 30 mm dengan lapisan matte food-safe tahan noda kopi dan minyak.', 4)
 on conflict (slug) do nothing;
 
 insert into public.products (
@@ -258,6 +258,6 @@ values
   ),
   (
     'hero',
-    '{"image":"/images/hero-credenza.jpg","stamp":"LOOKBOOK 01 — 2026","caption":{"en":"00 / SORA FLUTED CREDENZA — SOLID PERHUTANI TEAK","id":"00 / SORA FLUTED CREDENZA — JATI SOLID PERHUTANI"},"title":{"en":"Solid teak,\nminus the nostalgia.","id":"Jati solid,\ntanpa rasa kuno."},"sub":{"en":"Clean silhouettes, honest joinery, built for modern living spaces.","id":"Siluet bersih, sambungan presisi, dibuat buat ruang hidup masa kini."},"facts":{"en":["KILN-DRIED TEAK","NO ORNATE CARVINGS","CUSTOM · 3–4 WEEKS"],"id":["JATI SOLID OVEN","TANPA UKIRAN RAMAI","CUSTOM · 3–4 MINGGU"]}}'::jsonb
+    '{"image":"/images/hero-credenza.jpg","stamp":"LOOKBOOK 01 — JEPARA WORKSHOP","caption":{"en":"00 / SORA FLUTED CREDENZA — 180 × 45 × 72 CM · TPK PERHUTANI TEAK","id":"00 / SORA FLUTED CREDENZA — 180 × 45 × 72 CM · JATI TPK PERHUTANI"},"title":{"en":"Solid teak,\nminus the nostalgia.","id":"Jati solid,\ntanpa rasa kuno."},"sub":{"en":"Grade-A Perhutani heartwood, kiln-dried to 10–12% moisture content. Built in Jepara with zero veneer, MDF, or ornate carvings.","id":"Jati teras Perhutani Grade-A, oven 10–12% kadar air agar stabil di ruang ber-AC. Dikerjakan di Jepara tanpa veneer, MDF, atau ukiran."},"facts":{"en":["PERHUTANI GRADE-A · 10–12% MC","ZERO VENEER OR MDF","DIRECT FROM JEPARA · 3–4 WKS"],"id":["JATI PERHUTANI · OVEN 10–12% MC","TANPA VENEER / MDF","LANGSUNG DARI JEPARA · 3–4 MGG"]}}'::jsonb
   )
 on conflict (key) do nothing;
