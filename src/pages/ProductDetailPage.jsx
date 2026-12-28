@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Bookmark,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Maximize2,
   MessageCircle,
   Play,
@@ -24,23 +26,91 @@ export default function ProductDetailPage({
   onQuickView,
 }) {
   const { products, publishedProducts, categories, studio } = useStore()
-  // Allow previewing even a draft product if navigated directly from Admin
   const item = products.find((p) => p.id === productId) || publishedProducts[0] || products[0]
   const category = categories.find((c) => c.slug === item.room)
   const related = publishedProducts.filter((p) => p.id !== item.id).slice(0, 3)
 
   const [selectedFinishId, setSelectedFinishId] = useState(item.defaultFinishId || 'honey')
+  const [slideIdx, setSlideIdx] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
-  const [showVideo, setShowVideo] = useState(false)
+  const touchStartX = useRef(null)
+
+  const slides = useMemo(() => {
+    const imgs = (item.images && item.images.length > 0
+      ? item.images
+      : [{ src: '/images/nightstand.jpg', customLabel: 'Front' }]
+    ).map((img, idx) => ({
+      type: 'image',
+      src: img.src,
+      label:
+        img.label && t[img.label]
+          ? t[img.label]
+          : img.customLabel || `View ${idx + 1}`,
+    }))
+
+    if (item.videoUrl) {
+      imgs.push({
+        type: 'video',
+        src: item.videoUrl,
+        label: t.videoLabel,
+      })
+    }
+    return imgs
+  }, [item.images, item.videoUrl, t])
+
+  const totalSlides = slides.length
+  const safeIdx = Math.min(slideIdx, Math.max(0, totalSlides - 1))
+  const currentSlide = slides[safeIdx] || slides[0]
 
   useEffect(() => {
     setSelectedFinishId(item.defaultFinishId || 'honey')
+    setSlideIdx(0)
     setZoomOpen(false)
-    setShowVideo(false)
   }, [item.id, item.defaultFinishId])
 
-  const angleIdx = angleMap[item.id] ?? 0
-  const currentImg = item.images[angleIdx] || item.images[0] || { src: '/images/nightstand.jpg' }
+  const goToSlide = useCallback(
+    (next) => {
+      if (totalSlides <= 1) return
+      const wrapped = ((next % totalSlides) + totalSlides) % totalSlides
+      setSlideIdx(wrapped)
+    },
+    [totalSlides]
+  )
+
+  const prevSlide = useCallback(() => goToSlide(safeIdx - 1), [goToSlide, safeIdx])
+  const nextSlide = useCallback(() => goToSlide(safeIdx + 1), [goToSlide, safeIdx])
+
+  // Keyboard arrow navigation & Escape for lightbox
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return
+      if (e.key === 'ArrowLeft') {
+        prevSlide()
+      } else if (e.key === 'ArrowRight') {
+        nextSlide()
+      } else if (e.key === 'Escape' && zoomOpen) {
+        setZoomOpen(false)
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [prevSlide, nextSlide, zoomOpen])
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null
+  }
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return
+    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current
+    const delta = touchStartX.current - endX
+    touchStartX.current = null
+    if (Math.abs(delta) > 40) {
+      if (delta > 0) nextSlide()
+      else prevSlide()
+    }
+  }
+
   const isSaved = savedIds.includes(item.id)
   const selectedFinish =
     FINISH_SWATCHES.find((s) => s.id === selectedFinishId) || FINISH_SWATCHES[1]
@@ -72,27 +142,38 @@ export default function ProductDetailPage({
       {/* Main 2-Column Editorial Product Detail Layout */}
       <section className="pdp-section">
         <div className="page-wrap pdp-grid">
-          {/* Left: Visual Stage + Thumbnails + Optional Ambient Video + Fullscreen Zoom */}
+          {/* Left: Multi-Image Carousel Stage + Arrows + Swipe + Thumbnails + Lightbox */}
           <div className="pdp-gallery">
             <div
               className="pdp-stage"
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
               onClick={() => {
-                if (!showVideo) setZoomOpen(true)
+                if (currentSlide?.type === 'image') setZoomOpen(true)
               }}
             >
-              {showVideo && item.videoUrl ? (
-                <video
-                  src={item.videoUrl}
-                  controls
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="pdp-video-el"
-                />
-              ) : (
-                <img src={currentImg.src} alt={item.name} />
-              )}
+              <div
+                className="pdp-carousel-track"
+                style={{ transform: `translateX(-${safeIdx * 100}%)` }}
+              >
+                {slides.map((slide, idx) => (
+                  <div key={`${slide.src}-${idx}`} className="pdp-carousel-slide">
+                    {slide.type === 'video' ? (
+                      <video
+                        src={slide.src}
+                        controls
+                        loop
+                        muted
+                        playsInline
+                        className="pdp-video-el"
+                        onClick={(e) => e.stopPropagation()}
+                      />
+                    ) : (
+                      <img src={slide.src} alt={`${item.name} — ${slide.label}`} />
+                    )}
+                  </div>
+                ))}
+              </div>
 
               <div className="card-top-overlay">
                 <span className="piece-code">{item.code}</span>
@@ -103,7 +184,58 @@ export default function ProductDetailPage({
                 )}
               </div>
 
-              {!showVideo && (
+              {/* Carousel Prev / Next Arrows */}
+              {totalSlides > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="pdp-nav-btn pdp-nav-prev"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      prevSlide()
+                    }}
+                    aria-label="Previous image"
+                  >
+                    <ChevronLeft size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className="pdp-nav-btn pdp-nav-next"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      nextSlide()
+                    }}
+                    aria-label="Next image"
+                  >
+                    <ChevronRight size={18} />
+                  </button>
+
+                  {/* Slide Counter & Dots */}
+                  <div
+                    className="pdp-slide-indicator"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span className="pdp-slide-count">
+                      {String(safeIdx + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+                    </span>
+                    <div className="pdp-slide-dots" role="tablist" aria-label="Slide selector">
+                      {slides.map((slide, idx) => (
+                        <button
+                          key={`dot-${idx}`}
+                          type="button"
+                          role="tab"
+                          aria-selected={safeIdx === idx}
+                          aria-label={`View ${slide.label}`}
+                          className={`pdp-dot ${safeIdx === idx ? 'is-active' : ''}`}
+                          onClick={() => goToSlide(idx)}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {currentSlide?.type === 'image' && (
                 <button
                   type="button"
                   className="pdp-zoom-btn"
@@ -118,39 +250,25 @@ export default function ProductDetailPage({
               )}
             </div>
 
-            {(item.images.length > 1 || item.videoUrl) && (
+            {totalSlides > 1 && (
               <div className="pdp-thumbs">
-                {item.images.map((img, idx) => (
+                {slides.map((slide, idx) => (
                   <button
-                    key={`${img.src}-${idx}`}
+                    key={`thumb-${slide.src}-${idx}`}
                     type="button"
-                    className={`pdp-thumb-btn ${!showVideo && angleIdx === idx ? 'is-active' : ''}`}
-                    onClick={() => {
-                      setShowVideo(false)
-                      onSetAngle(item.id, idx)
-                    }}
+                    className={`pdp-thumb-btn ${safeIdx === idx ? 'is-active' : ''}`}
+                    onClick={() => goToSlide(idx)}
                   >
-                    <img src={img.src} alt={`${item.name} — view ${idx + 1}`} />
-                    <span className="pdp-thumb-label">
-                      {img.label && t[img.label]
-                        ? t[img.label]
-                        : img.customLabel || `View ${idx + 1}`}
-                    </span>
+                    {slide.type === 'video' ? (
+                      <div className="pdp-video-thumb-box">
+                        <Play size={20} />
+                      </div>
+                    ) : (
+                      <img src={slide.src} alt={`${item.name} — ${slide.label}`} />
+                    )}
+                    <span className="pdp-thumb-label">{slide.label}</span>
                   </button>
                 ))}
-
-                {item.videoUrl && (
-                  <button
-                    type="button"
-                    className={`pdp-thumb-btn pdp-thumb-video ${showVideo ? 'is-active' : ''}`}
-                    onClick={() => setShowVideo(true)}
-                  >
-                    <div className="pdp-video-thumb-box">
-                      <Play size={20} />
-                    </div>
-                    <span className="pdp-thumb-label">{t.videoLabel}</span>
-                  </button>
-                )}
               </div>
             )}
           </div>
@@ -181,7 +299,7 @@ export default function ProductDetailPage({
               </div>
             )}
 
-            {/* Interactive Timber Finish Selector (flows straight into WA message) */}
+            {/* Interactive Timber Finish Selector */}
             <div className="pdp-block">
               <div className="pdp-block-label">
                 {t.selectFinish} — <strong>{selectedFinish.name}</strong>
@@ -305,9 +423,14 @@ export default function ProductDetailPage({
         </section>
       )}
 
-      {/* Fullscreen Image Lightbox */}
-      {zoomOpen && (
-        <div className="lightbox-backdrop" onClick={() => setZoomOpen(false)}>
+      {/* Fullscreen Carousel Lightbox */}
+      {zoomOpen && currentSlide?.type === 'image' && (
+        <div
+          className="lightbox-backdrop"
+          onClick={() => setZoomOpen(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <button
             type="button"
             className="lightbox-close"
@@ -316,12 +439,50 @@ export default function ProductDetailPage({
           >
             <X size={20} />
           </button>
+
+          {totalSlides > 1 && (
+            <>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-prev"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  prevSlide()
+                }}
+                aria-label="Previous photo"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <button
+                type="button"
+                className="lightbox-nav lightbox-next"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  nextSlide()
+                }}
+                aria-label="Next photo"
+              >
+                <ChevronRight size={22} />
+              </button>
+            </>
+          )}
+
           <img
-            src={currentImg.src}
-            alt={item.name}
+            src={currentSlide.src}
+            alt={`${item.name} — ${currentSlide.label}`}
             className="lightbox-img"
             onClick={(e) => e.stopPropagation()}
           />
+
+          {totalSlides > 1 && (
+            <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
+              <span>
+                {String(safeIdx + 1).padStart(2, '0')} / {String(totalSlides).padStart(2, '0')}
+              </span>
+              <span>·</span>
+              <span>{currentSlide.label}</span>
+            </div>
+          )}
         </div>
       )}
     </main>

@@ -1,7 +1,7 @@
 import { ArrowUpRight, Bookmark, Check, Eye, MessageCircle } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { buildWaLink, getProductUrl } from '../data/catalog'
-import { Link } from '../utils/router'
+import { Link, navigate } from '../utils/router'
 
 export default function ProductCard({
   item,
@@ -19,11 +19,15 @@ export default function ProductCard({
   const cat = categories.find((c) => c.slug === item.room)
   const roomLabel = cat ? cat.name[lang] || cat.name.en : item.room
 
+  const handleCardClick = (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    navigate(`/product/${item.id}`)
+  }
+
   return (
-    <article className="product-card">
+    <article className="product-card product-card--clickable" onClick={handleCardClick}>
       <div
         className="card-media"
-        onClick={() => onQuickView(item)}
         onMouseEnter={() => {
           if (hasMultipleAngles) onSetAngle(item.id, 1)
         }}
@@ -53,7 +57,10 @@ export default function ProductCard({
                 key={`${img.src}-${idx}`}
                 type="button"
                 className={`angle-btn ${angleIdx === idx ? 'is-active' : ''}`}
-                onClick={() => onSetAngle(item.id, idx)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onSetAngle(item.id, idx)
+                }}
               >
                 {img.label && t[img.label] ? t[img.label] : img.customLabel || `View ${idx + 1}`}
               </button>
@@ -65,14 +72,22 @@ export default function ProductCard({
       <div className="card-body">
         <div>
           <div className="card-room-tag">
-            <Link to={`/category/${item.room}`} className="card-room-link">
+            <Link
+              to={`/category/${item.room}`}
+              className="card-room-link"
+              onClick={(e) => e.stopPropagation()}
+            >
               {roomLabel}
             </Link>
             <span> · {item.material?.[lang] || item.material?.en}</span>
           </div>
 
           <h2 className="card-title-wrap">
-            <Link to={`/product/${item.id}`} className="card-title">
+            <Link
+              to={`/product/${item.id}`}
+              className="card-title"
+              onClick={(e) => e.stopPropagation()}
+            >
               <span>{item.name}</span>
               <ArrowUpRight size={15} className="card-title-arrow" />
             </Link>
@@ -84,11 +99,14 @@ export default function ProductCard({
           </div>
         </div>
 
-        <div className="card-actions">
+        <div className="card-actions" onClick={(e) => e.stopPropagation()}>
           <button
             type="button"
             className="btn-card-inspect"
-            onClick={() => onQuickView(item)}
+            onClick={(e) => {
+              e.stopPropagation()
+              onQuickView(item)
+            }}
           >
             <Eye size={13} />
             <span>{t.quickViewBtn}</span>
@@ -97,7 +115,10 @@ export default function ProductCard({
           <button
             type="button"
             className={`btn-card-save ${isSaved ? 'is-saved' : ''}`}
-            onClick={() => onToggleSave(item.id)}
+            onClick={(e) => {
+              e.stopPropagation()
+              onToggleSave(item.id)
+            }}
             aria-label={isSaved ? t.savedBtn : t.saveBtn}
             title={isSaved ? t.savedBtn : t.saveBtn}
           >
@@ -112,6 +133,7 @@ export default function ProductCard({
             target="_blank"
             rel="noreferrer"
             className="btn-card-wa"
+            onClick={(e) => e.stopPropagation()}
           >
             <MessageCircle size={13} />
             <span>WA</span>
