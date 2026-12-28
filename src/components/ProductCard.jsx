@@ -37,13 +37,22 @@ export default function ProductCard({
         }}
       >
         <SmartImage src={currentImg.src} alt={item.name} />
+
+        {/* Subtle corner tag only — zero loud SaaS stickers */}
         <div className="card-top-overlay">
           <span className="piece-code">{item.code}</span>
-          {(item.badge?.[lang] || item.badge?.en) && (
-            <span className={`piece-badge tone-${item.badgeTone || 'chartreuse'}`}>
-              {item.badge[lang] || item.badge.en}
-            </span>
-          )}
+          <button
+            type="button"
+            className={`card-float-save ${isSaved ? 'is-saved' : ''}`}
+            onClick={(e) => {
+              e.stopPropagation()
+              onToggleSave(item.id)
+            }}
+            aria-label={isSaved ? t.savedBtn : t.saveBtn}
+            title={isSaved ? t.savedBtn : t.saveBtn}
+          >
+            {isSaved ? <Check size={13} /> : <Bookmark size={13} />}
+          </button>
         </div>
 
         {hasMultipleAngles && (
@@ -70,34 +79,31 @@ export default function ProductCard({
         )}
       </div>
 
+      {/* Frameless Editorial Metadata directly below image */}
       <div className="card-body">
-        <div>
-          <div className="card-room-tag">
-            <Link
-              to={`/category/${item.room}`}
-              className="card-room-link"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {roomLabel}
-            </Link>
-            <span> · {item.material?.[lang] || item.material?.en}</span>
-          </div>
+        <div className="card-meta-top">
+          <Link
+            to={`/category/${item.room}`}
+            className="card-room-link"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {roomLabel}
+          </Link>
+          <span className="card-dim">{item.dimensions}</span>
+        </div>
 
-          <h2 className="card-title-wrap">
+        <div className="card-title-row">
+          <h3 className="card-title-wrap">
             <Link
               to={`/product/${item.id}`}
               className="card-title"
               onClick={(e) => e.stopPropagation()}
             >
               <span>{item.name}</span>
-              <ArrowUpRight size={15} className="card-title-arrow" />
+              <ArrowUpRight size={14} className="card-title-arrow" />
             </Link>
-          </h2>
-
-          <div className="card-price-row">
-            <span className="card-dim">{item.dimensions}</span>
-            <span className="card-price">{item.price}</span>
-          </div>
+          </h3>
+          <span className="card-price">{item.price}</span>
         </div>
 
         <div className="card-actions" onClick={(e) => e.stopPropagation()}>
@@ -111,19 +117,6 @@ export default function ProductCard({
           >
             <Eye size={13} />
             <span>{t.quickViewBtn}</span>
-          </button>
-
-          <button
-            type="button"
-            className={`btn-card-save ${isSaved ? 'is-saved' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation()
-              onToggleSave(item.id)
-            }}
-            aria-label={isSaved ? t.savedBtn : t.saveBtn}
-            title={isSaved ? t.savedBtn : t.saveBtn}
-          >
-            {isSaved ? <Check size={13} /> : <Bookmark size={13} />}
           </button>
 
           <a
