@@ -5,12 +5,14 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  Link2,
   Maximize2,
   MessageCircle,
   Play,
   X,
 } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
+import SmartImage from '../components/SmartImage'
 import { useStore } from '../context/StoreContext'
 import { FINISH_SWATCHES, buildWaLink, getProductUrl } from '../data/catalog'
 import { Link } from '../utils/router'
@@ -24,6 +26,7 @@ export default function ProductDetailPage({
   onSetAngle,
   onToggleSave,
   onQuickView,
+  onNotify,
 }) {
   const { products, publishedProducts, categories, studio } = useStore()
   const item = products.find((p) => p.id === productId) || publishedProducts[0] || products[0]
@@ -33,7 +36,22 @@ export default function ProductDetailPage({
   const [selectedFinishId, setSelectedFinishId] = useState(item.defaultFinishId || 'honey')
   const [slideIdx, setSlideIdx] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
+  const [copiedLink, setCopiedLink] = useState(false)
   const touchStartX = useRef(null)
+
+  const handleCopyLink = async () => {
+    const url = getProductUrl(item.id)
+    try {
+      await navigator.clipboard.writeText(url)
+      setCopiedLink(true)
+      window.setTimeout(() => setCopiedLink(false), 2000)
+      if (onNotify) {
+        onNotify(lang === 'id' ? 'Link produk tersalin' : 'Product link copied')
+      }
+    } catch {
+      if (onNotify) onNotify(url)
+    }
+  }
 
   const slides = useMemo(() => {
     const imgs = (item.images && item.images.length > 0
@@ -169,7 +187,11 @@ export default function ProductDetailPage({
                         onClick={(e) => e.stopPropagation()}
                       />
                     ) : (
-                      <img src={slide.src} alt={`${item.name} — ${slide.label}`} />
+                      <SmartImage
+                        src={slide.src}
+                        alt={`${item.name} — ${slide.label}`}
+                        priority={idx === 0}
+                      />
                     )}
                   </div>
                 ))}
@@ -264,7 +286,11 @@ export default function ProductDetailPage({
                         <Play size={20} />
                       </div>
                     ) : (
-                      <img src={slide.src} alt={`${item.name} — ${slide.label}`} />
+                      <SmartImage
+                        src={slide.src}
+                        alt={`${item.name} — ${slide.label}`}
+                        priority={idx === 0}
+                      />
                     )}
                     <span className="pdp-thumb-label">{slide.label}</span>
                   </button>
@@ -350,6 +376,16 @@ export default function ProductDetailPage({
               >
                 {isSaved ? <Check size={15} /> : <Bookmark size={15} />}
                 <span>{isSaved ? t.savedBtn : t.saveBtn}</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn-outline pdp-copy-btn"
+                onClick={handleCopyLink}
+                title={lang === 'id' ? 'Salin link produk' : 'Copy product link'}
+                aria-label={lang === 'id' ? 'Salin link produk' : 'Copy product link'}
+              >
+                {copiedLink ? <Check size={15} /> : <Link2 size={15} />}
               </button>
             </div>
 
@@ -485,6 +521,41 @@ export default function ProductDetailPage({
           )}
         </div>
       )}
+
+      {/* Mobile Sticky Bottom Action Bar (<= 640px) */}
+      <div className="pdp-mobile-sticky-bar" aria-label="Quick product actions">
+        <div className="pdp-sticky-meta">
+          <strong className="pdp-sticky-price">{item.price}</strong>
+          <span className="pdp-sticky-finish">{selectedFinish.name}</span>
+        </div>
+        <div className="pdp-sticky-actions">
+          <button
+            type="button"
+            className={`btn-card-save ${isSaved ? 'is-saved' : ''}`}
+            onClick={() => onToggleSave(item.id)}
+            aria-label={isSaved ? t.savedBtn : t.saveBtn}
+          >
+            {isSaved ? <Check size={15} /> : <Bookmark size={15} />}
+          </button>
+          <a
+            href={buildWaLink(
+              t.waSingleIntro(
+                item,
+                selectedFinish.name,
+                getProductUrl(item.id),
+                studio.brand
+              ),
+              studio.whatsappNumber
+            )}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-primary pdp-sticky-wa"
+          >
+            <MessageCircle size={15} />
+            <span>{t.inquireBtn}</span>
+          </a>
+        </div>
+      </div>
     </main>
   )
 }

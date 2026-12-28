@@ -1,5 +1,6 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
+import SmartImage from '../components/SmartImage'
 import { useStore } from '../context/StoreContext'
 import { FINISH_SWATCHES, buildWaLink } from '../data/catalog'
 import { Link } from '../utils/router'
@@ -22,9 +23,10 @@ export default function HomePage({
       {/* 1. Controlled Editorial Split Hero */}
       <section id="top" className="hero-grid">
         <div className="hero-visual">
-          <img
+          <SmartImage
             src={hero.image || '/images/hero-credenza.jpg'}
             alt={hero.caption?.[lang] || hero.caption?.en || 'Creative Teak Hero'}
+            priority
           />
           <div className="hero-caption-bar">
             <span>
@@ -118,7 +120,7 @@ export default function HomePage({
                   className="category-card"
                 >
                   <div className="category-thumb">
-                    <img src={cat.cover} alt={cat.name[lang] || cat.name.en} />
+                    <SmartImage src={cat.cover} alt={cat.name[lang] || cat.name.en} />
                     <span className={`category-pill tone-${cat.tone}`}>{cat.code}</span>
                   </div>
                   <div className="category-card-body">

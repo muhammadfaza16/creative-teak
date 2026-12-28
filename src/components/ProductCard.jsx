@@ -1,4 +1,5 @@
 import { ArrowUpRight, Bookmark, Check, Eye, MessageCircle } from 'lucide-react'
+import SmartImage from './SmartImage'
 import { useStore } from '../context/StoreContext'
 import { buildWaLink, getProductUrl } from '../data/catalog'
 import { Link, navigate } from '../utils/router'
@@ -35,7 +36,7 @@ export default function ProductCard({
           if (hasMultipleAngles) onSetAngle(item.id, 0)
         }}
       >
-        <img src={currentImg.src} alt={item.name} />
+        <SmartImage src={currentImg.src} alt={item.name} />
         <div className="card-top-overlay">
           <span className="piece-code">{item.code}</span>
           {(item.badge?.[lang] || item.badge?.en) && (
