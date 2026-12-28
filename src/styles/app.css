@@ -81,9 +81,9 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  background: rgba(245, 239, 228, 0.95);
+  background: rgba(239, 232, 218, 0.96);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--ink);
   min-height: 64px;
 }
 
@@ -224,7 +224,7 @@
 .hero-grid {
   display: grid;
   grid-template-columns: 1.22fr 1fr;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1.5px solid var(--ink);
   height: clamp(470px, 68vh, 640px);
 }
 
@@ -458,14 +458,15 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-paper);
-  border: 1px solid var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(20, 17, 14, 0.14);
   transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
   min-width: 0;
 }
 
 .product-card:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 .card-media {
@@ -640,13 +641,14 @@
   align-items: center;
   justify-content: center;
   padding: 8px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   background: var(--bg-canvas);
+  color: var(--ink);
   transition: border-color 140ms ease, background 140ms ease;
 }
 
@@ -708,7 +710,8 @@
 
 .craft-card {
   padding: 24px 22px;
-  border: 1px solid var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(20, 17, 14, 0.14);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -795,7 +798,8 @@
 
 /* ---------- Compact Editorial Footer ---------- */
 .studio-footer {
-  background: var(--bg-canvas);
+  background: var(--bg-paper);
+  border-top: 1.5px solid var(--ink);
 }
 
 .footer-inner {
@@ -1279,14 +1283,15 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-paper);
-  border: 1px solid var(--ink);
+  border: 1.5px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(20, 17, 14, 0.14);
   transition: transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
   min-width: 0;
 }
 
 .category-card:hover {
   transform: translate(-3px, -3px);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
 .category-thumb {

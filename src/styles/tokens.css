@@ -1,22 +1,22 @@
 :root {
-  /* Warm Sunlit Editorial Canvas */
-  --bg-canvas: #f5efe4;
-  --bg-sand: #eae2d3;
-  --bg-paper: #fbf8f2;
+  /* Stronger, Balanced Warm Editorial Canvas & Surfaces */
+  --bg-canvas: #efe8da;
+  --bg-sand: #e3d9c7;
+  --bg-paper: #fcf9f4;
 
-  /* Ink & Architectural Hairlines */
-  --ink: #1b1815;
-  --ink-muted: #655d52;
-  --line: #bfb4a3;
-  --line-dark: #1b1815;
+  /* Deeper Ink & Crisper Architectural Hairlines */
+  --ink: #14110e;
+  --ink-muted: #4c453c;
+  --line: #9d917f;
+  --line-dark: #14110e;
 
-  /* Vibrant Young-Gen Accents (tuned to elevate teak wood) */
-  --vermilion: #f2542d;
-  --vermilion-hover: #d8431e;
-  --chartreuse: #e8f853;
-  --cobalt: #2046b8;
-  --cobalt-deep: #183694;
-  --sage-tint: #dde6d8;
+  /* Higher-Contrast Vibrant Accents (tuned to elevate teak wood) */
+  --vermilion: #e8451e;
+  --vermilion-hover: #c93512;
+  --chartreuse: #e5f73c;
+  --cobalt: #1b3fa8;
+  --cobalt-deep: #132e82;
+  --sage-tint: #d1dec9;
 
   /* Typography */
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
