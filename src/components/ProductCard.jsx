@@ -1,4 +1,12 @@
-import { ArrowUpRight, Bookmark, Check, Eye, MessageCircle } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Bookmark,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Eye,
+  MessageCircle,
+} from 'lucide-react'
 import SmartImage from './SmartImage'
 import { useStore } from '../context/StoreContext'
 import { buildWaLink, getProductUrl } from '../data/catalog'
@@ -16,7 +24,8 @@ export default function ProductCard({
 }) {
   const { categories, studio } = useStore()
   const currentImg = item.images[angleIdx] || item.images[0] || { src: '/images/nightstand.jpg' }
-  const hasMultipleAngles = item.images.length > 1
+  const totalImages = item.images.length
+  const hasMultipleAngles = totalImages > 1
   const cat = categories.find((c) => c.slug === item.room)
   const roomLabel = cat ? cat.name[lang] || cat.name.en : item.room
 
@@ -25,17 +34,15 @@ export default function ProductCard({
     navigate(`/product/${item.id}`)
   }
 
+  const stepAngle = (e, dir) => {
+    e.stopPropagation()
+    const next = ((angleIdx + dir) % totalImages + totalImages) % totalImages
+    onSetAngle(item.id, next)
+  }
+
   return (
     <article className="product-card product-card--clickable" onClick={handleCardClick}>
-      <div
-        className="card-media"
-        onMouseEnter={() => {
-          if (hasMultipleAngles) onSetAngle(item.id, 1)
-        }}
-        onMouseLeave={() => {
-          if (hasMultipleAngles) onSetAngle(item.id, 0)
-        }}
-      >
+      <div className="card-media">
         <SmartImage src={currentImg.src} alt={item.name} />
 
         {/* Subtle corner tag only — zero loud SaaS stickers */}
@@ -56,26 +63,39 @@ export default function ProductCard({
         </div>
 
         {hasMultipleAngles && (
-          <div
-            className="angle-toggle"
-            onClick={(e) => e.stopPropagation()}
-            role="group"
-            aria-label="Toggle angle"
-          >
-            {item.images.map((img, idx) => (
-              <button
-                key={`${img.src}-${idx}`}
-                type="button"
-                className={`angle-btn ${angleIdx === idx ? 'is-active' : ''}`}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onSetAngle(item.id, idx)
-                }}
-              >
-                {img.label && t[img.label] ? t[img.label] : img.customLabel || `View ${idx + 1}`}
-              </button>
-            ))}
-          </div>
+          <>
+            <button
+              type="button"
+              className="card-arrow-btn card-arrow-prev"
+              onClick={(e) => stepAngle(e, -1)}
+              aria-label="Previous photo"
+            >
+              <ChevronLeft size={15} />
+            </button>
+            <button
+              type="button"
+              className="card-arrow-btn card-arrow-next"
+              onClick={(e) => stepAngle(e, 1)}
+              aria-label="Next photo"
+            >
+              <ChevronRight size={15} />
+            </button>
+
+            <div className="card-slide-dots" onClick={(e) => e.stopPropagation()}>
+              {item.images.map((img, idx) => (
+                <button
+                  key={`${img.src}-${idx}`}
+                  type="button"
+                  className={`card-slide-dot ${angleIdx === idx ? 'is-active' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onSetAngle(item.id, idx)
+                  }}
+                  aria-label={`Photo ${idx + 1}`}
+                />
+              ))}
+            </div>
+          </>
         )}
       </div>
 

@@ -2971,3 +2971,74 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Subtle Multi-Image Arrow Nav & Dots on Product Card */
+.card-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 2px;
+  background: rgba(250, 248, 244, 0.86);
+  backdrop-filter: blur(6px);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 180ms ease, background 140ms ease;
+}
+
+.product-card:hover .card-arrow-btn,
+.card-arrow-btn:focus-visible {
+  opacity: 1;
+}
+
+.card-arrow-btn:hover {
+  background: #ffffff;
+}
+
+.card-arrow-prev {
+  left: 8px;
+}
+
+.card-arrow-next {
+  right: 8px;
+}
+
+.card-slide-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(29, 25, 22, 0.42);
+  backdrop-filter: blur(6px);
+}
+
+.card-slide-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(250, 248, 244, 0.48);
+  transition: background 160ms ease, width 180ms var(--ease-out);
+}
+
+.card-slide-dot.is-active {
+  width: 14px;
+  background: #faf8f4;
+}
+
+@media (hover: none), (max-width: 768px) {
+  .card-arrow-btn {
+    opacity: 0.9;
+  }
+}
