@@ -23,7 +23,7 @@ export default function HomePage({
   const activeCategory =
     categories.find((c) => c.slug === hoveredCatSlug) || categories[0]
   const activeFinishObj =
-    FINISH_SWATCHES.find((s) => s.id === activeSwatch) || FINISH_SWATCHES[1]
+    FINISH_SWATCHES.find((s) => s.id === activeSwatch) || FINISH_SWATCHES[4]
 
   const rawTitle = hero.title?.[lang] || hero.title?.en || ''
   const [heroLine1, ...heroRest] = rawTitle.split('\n')
@@ -230,7 +230,7 @@ export default function HomePage({
                           >
                             <span
                               className="swatch-dot"
-                              style={{ backgroundColor: swatch.hex }}
+                              style={{ background: swatch.grain || swatch.hex }}
                             />
                             <span>{swatch.name}</span>
                           </button>

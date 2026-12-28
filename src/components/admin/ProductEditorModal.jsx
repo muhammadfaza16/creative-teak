@@ -11,7 +11,7 @@ function createBlankProduct(categories, nextIndex) {
     name: '',
     room: categories[0]?.slug || 'bedroom',
     status: 'published',
-    defaultFinishId: 'honey',
+    defaultFinishId: 'natural',
     badge: { en: 'NEW PIECE', id: 'BARU' },
     badgeTone: 'chartreuse',
     dimensions: '60 × 45 × 75 CM',

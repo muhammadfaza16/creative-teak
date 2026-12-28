@@ -35,7 +35,7 @@ export default function ProductDetailPage({
   const category = categories.find((c) => c.slug === item.room)
   const related = publishedProducts.filter((p) => p.id !== item.id).slice(0, 3)
 
-  const [selectedFinishId, setSelectedFinishId] = useState(item.defaultFinishId || 'honey')
+  const [selectedFinishId, setSelectedFinishId] = useState(item.defaultFinishId || 'natural')
   const [slideIdx, setSlideIdx] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
@@ -83,7 +83,7 @@ export default function ProductDetailPage({
   const currentSlide = slides[safeIdx] || slides[0]
 
   useEffect(() => {
-    setSelectedFinishId(item.defaultFinishId || 'honey')
+    setSelectedFinishId(item.defaultFinishId || 'natural')
     setSlideIdx(0)
     setZoomOpen(false)
   }, [item.id, item.defaultFinishId])
@@ -133,7 +133,7 @@ export default function ProductDetailPage({
 
   const isSaved = savedIds.includes(item.id)
   const selectedFinish =
-    FINISH_SWATCHES.find((s) => s.id === selectedFinishId) || FINISH_SWATCHES[1]
+    FINISH_SWATCHES.find((s) => s.id === selectedFinishId) || FINISH_SWATCHES[4]
   const highlights = item.highlights?.[lang] || item.highlights?.en || []
 
   return (
@@ -345,7 +345,7 @@ export default function ProductDetailPage({
                   >
                     <span
                       className="pdp-swatch-block"
-                      style={{ backgroundColor: swatch.hex }}
+                      style={{ background: swatch.grain || swatch.hex }}
                     />
                     <span className="pdp-swatch-name">{swatch.name}</span>
                   </button>

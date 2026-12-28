@@ -35,7 +35,7 @@ export default function App() {
   const [showSavedDrawer, setShowSavedDrawer] = useState(false)
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [angleMap, setAngleMap] = useState({})
-  const [activeSwatch, setActiveSwatch] = useState('honey')
+  const [activeSwatch, setActiveSwatch] = useState('natural')
   const [toast, setToast] = useState(null) // { message, actionLabel?, onAction? }
   const toastTimerRef = useRef(null)
 
