@@ -2655,3 +2655,319 @@
     width: 100vw;
   }
 }
+
+
+/* ==========================================================================
+   EDITORIAL NUANCE PASS: Instrument Serif Accent, Room Index Thumbnails,
+   & Unslopped Architectural Product Detail Page
+   ========================================================================== */
+
+/* Hero Editorial Serif Italic Second Line */
+.hero-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-title-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  line-height: 0.96;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+/* Section Display Titles — Editorial Serif Nuance */
+.section-title-display {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(2rem, 2.8vw, 2.65rem);
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+/* Room Index with Clean-Edged Architectural Thumbnails */
+.room-index-row {
+  grid-template-columns: 32px 78px 1fr auto;
+  gap: 18px;
+  padding: 16px 12px;
+}
+
+.room-index-thumb {
+  width: 78px;
+  height: 58px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--bg-sand);
+  border: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.room-index-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease-out);
+}
+
+.room-index-row:hover .room-index-thumb img,
+.room-index-row.is-active .room-index-thumb img {
+  transform: scale(1.06);
+}
+
+.room-index-name {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.3vw, 2.15rem);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.room-index-row.is-active .room-index-name {
+  font-style: italic;
+  color: var(--vermilion);
+}
+
+/* Sticky Left Gallery on Desktop PDP */
+@media (min-width: 961px) {
+  .pdp-gallery {
+    position: sticky;
+    top: 86px;
+  }
+}
+
+/* Editorial PDP Right Column (Zero AI Pills / Generic Bullets) */
+.pdp-editorial-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pdp-meta-code {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pdp-meta-cat {
+  color: var(--olive);
+  font-weight: 600;
+}
+
+.pdp-meta-cat:hover {
+  color: var(--vermilion);
+}
+
+.pdp-meta-dot {
+  opacity: 0.45;
+}
+
+.pdp-heading-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pdp-title {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 3.8vw, 3.55rem);
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+.pdp-price-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pdp-price {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pdp-lead-inline {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.pdp-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.pdp-block-head .pdp-block-label {
+  margin-bottom: 0;
+}
+
+.pdp-block-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pdp-block-val {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Tactile Timber Swatch Sample Tiles */
+.pdp-swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pdp-swatch-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.pdp-swatch-tile:hover {
+  border-color: var(--line-strong);
+}
+
+.pdp-swatch-tile.is-active {
+  border-color: var(--ink);
+  background: var(--bg-canvas);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.pdp-swatch-block {
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  border: 1px solid rgba(29, 25, 22, 0.25);
+  flex-shrink: 0;
+}
+
+.pdp-swatch-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Numbered Editorial Construction Callouts */
+.pdp-numbered-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.pdp-numbered-list li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.pdp-num-idx {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--vermilion);
+  padding-top: 2px;
+}
+
+/* Architectural 2-Column Technical Specification Grid */
+.pdp-spec-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: var(--bg-paper);
+}
+
+.pdp-spec-cell {
+  padding: 12px 14px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdp-spec-k {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.pdp-spec-v {
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Editorial Category Page Title */
+.cat-hero-title {
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .room-index-row {
+    grid-template-columns: 24px 58px 1fr auto;
+    gap: 12px;
+    padding: 12px 4px;
+  }
+
+  .room-index-thumb {
+    width: 58px;
+    height: 44px;
+  }
+
+  .pdp-swatch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}

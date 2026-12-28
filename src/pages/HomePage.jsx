@@ -25,6 +25,10 @@ export default function HomePage({
   const activeFinishObj =
     FINISH_SWATCHES.find((s) => s.id === activeSwatch) || FINISH_SWATCHES[1]
 
+  const rawTitle = hero.title?.[lang] || hero.title?.en || ''
+  const [heroLine1, ...heroRest] = rawTitle.split('\n')
+  const heroLine2 = heroRest.join('\n')
+
   return (
     <>
       {/* 1. Architectural Open-Canvas Split Hero (Zero Boxed SaaS Container) */}
@@ -48,7 +52,10 @@ export default function HomePage({
           <div className="hero-panel">
             <div className="hero-content">
               <span className="hero-stamp">{hero.stamp}</span>
-              <h1 className="hero-title">{hero.title?.[lang] || hero.title?.en}</h1>
+              <h1 className="hero-title">
+                <span>{heroLine1}</span>
+                {heroLine2 && <em className="hero-title-italic">{heroLine2}</em>}
+              </h1>
               <p className="hero-sub">{hero.sub?.[lang] || hero.sub?.en}</p>
 
               <div className="hero-ctas">
@@ -142,6 +149,12 @@ export default function HomePage({
                       <span className="room-index-num">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
+                      <span className="room-index-thumb">
+                        <SmartImage
+                          src={cat.cover}
+                          alt={cat.name[lang] || cat.name.en}
+                        />
+                      </span>
                       <div className="room-index-main">
                         <span className="room-index-name">{cat.name[lang] || cat.name.en}</span>
                         <span className="room-index-sub">{cat.desc[lang] || cat.desc.en}</span>
@@ -151,7 +164,7 @@ export default function HomePage({
                           {String(count).padStart(2, '0')}{' '}
                           {count === 1 ? t.pieceSingle : t.piecesUnit}
                         </span>
-                        <ArrowRight size={16} className="room-index-arrow" />
+                        <ArrowRight size={15} className="room-index-arrow" />
                       </span>
                     </Link>
                   )

@@ -22,15 +22,16 @@
   --chartreuse: #e8bc4a;        /* Sunlit Ochre / Marigold */
   --ochre-tint: #f4e6be;
 
-  /* Architectural Modern Radii (neither 0px retro nor 999px SaaS pill) */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Clean-Edge Editorial Radii (architectural precision, zero SaaS roundness) */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
   --shadow-card: none;
-  --shadow-hover: 0 14px 32px -16px rgba(29, 25, 22, 0.16);
+  --shadow-hover: 0 16px 36px -18px rgba(29, 25, 22, 0.18);
   --shadow-modal: 0 24px 60px -16px rgba(29, 25, 22, 0.28);
 
-  /* Typography */
+  /* Editorial Typography Pairing */
+  --font-editorial: 'Instrument Serif', Georgia, serif;
   --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;

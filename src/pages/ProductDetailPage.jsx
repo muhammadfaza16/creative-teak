@@ -301,57 +301,60 @@ export default function ProductDetailPage({
             )}
           </div>
 
-          {/* Right: Honest Specs, Interactive Finish Picker, Direct WA */}
+          {/* Right: Editorial Monograph Info Panel (Unslopped, Architectural) */}
           <div className="pdp-info">
-            <div className="pdp-meta-top">
+            <div className="pdp-editorial-meta">
+              <span className="pdp-meta-code">{item.code}</span>
+              <span className="pdp-meta-dot">·</span>
               {category && (
-                <Link to={`/category/${category.slug}`} className="pdp-cat-chip">
-                  {category.name[lang] || category.name.en}
-                </Link>
+                <>
+                  <Link to={`/category/${category.slug}`} className="pdp-meta-cat">
+                    {category.name[lang] || category.name.en}
+                  </Link>
+                  <span className="pdp-meta-dot">·</span>
+                </>
               )}
-              <span className="pdp-dim-pill">{item.dimensions}</span>
+              <span className="pdp-meta-dim">{item.dimensions}</span>
             </div>
 
-            <h1 className="pdp-title">{item.name}</h1>
-            <div className="pdp-price">{item.price}</div>
+            <div className="pdp-heading-block">
+              <h1 className="pdp-title">{item.name}</h1>
+              <div className="pdp-price-line">
+                <span className="pdp-price">{item.price}</span>
+                <span className="pdp-lead-inline">
+                  {item.leadTime?.[lang] || item.leadTime?.en}
+                </span>
+              </div>
+            </div>
+
             <p className="pdp-desc">{item.note?.[lang] || item.note?.en}</p>
 
-            {highlights.length > 0 && (
-              <div className="pdp-block">
-                <div className="pdp-block-label">{t.highlightsLabel}</div>
-                <ul className="pdp-highlights">
-                  {highlights.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* Interactive Timber Finish Selector */}
+            {/* Tactile Timber Finish Sample Picker */}
             <div className="pdp-block">
-              <div className="pdp-block-label">
-                {t.selectFinish} — <strong>{selectedFinish.name}</strong>
+              <div className="pdp-block-head">
+                <span className="pdp-block-label">{t.selectFinish}</span>
+                <span className="pdp-block-val">{selectedFinish.name}</span>
               </div>
-              <div className="swatch-row">
+              <div className="pdp-swatch-grid">
                 {FINISH_SWATCHES.map((swatch) => (
                   <button
                     key={swatch.id}
                     type="button"
-                    className={`swatch-chip ${selectedFinishId === swatch.id ? 'is-active' : ''}`}
+                    className={`pdp-swatch-tile ${selectedFinishId === swatch.id ? 'is-active' : ''}`}
                     onClick={() => setSelectedFinishId(swatch.id)}
                   >
                     <span
-                      className="swatch-dot"
+                      className="pdp-swatch-block"
                       style={{ backgroundColor: swatch.hex }}
                     />
-                    <span>{swatch.name}</span>
+                    <span className="pdp-swatch-name">{swatch.name}</span>
                   </button>
                 ))}
               </div>
               <p className="pdp-finish-note">{selectedFinish.note[lang]}</p>
             </div>
 
-            {/* Direct WA Tunneling + Save Actions */}
+            {/* Clean Primary Action Row */}
             <div className="pdp-cta-row">
               <a
                 href={buildWaLink(
@@ -367,7 +370,7 @@ export default function ProductDetailPage({
                 rel="noreferrer"
                 className="btn-primary pdp-wa-btn"
               >
-                <MessageCircle size={16} />
+                <MessageCircle size={15} />
                 <span>{t.inquireBtn}</span>
               </a>
 
@@ -376,7 +379,7 @@ export default function ProductDetailPage({
                 className={`btn-outline pdp-save-btn ${isSaved ? 'is-saved-outline' : ''}`}
                 onClick={() => onToggleSave(item.id)}
               >
-                {isSaved ? <Check size={15} /> : <Bookmark size={15} />}
+                {isSaved ? <Check size={14} /> : <Bookmark size={14} />}
                 <span>{isSaved ? t.savedBtn : t.saveBtn}</span>
               </button>
 
@@ -387,44 +390,57 @@ export default function ProductDetailPage({
                 title={lang === 'id' ? 'Salin link produk' : 'Copy product link'}
                 aria-label={lang === 'id' ? 'Salin link produk' : 'Copy product link'}
               >
-                {copiedLink ? <Check size={15} /> : <Link2 size={15} />}
+                {copiedLink ? <Check size={14} /> : <Link2 size={14} />}
               </button>
             </div>
 
-            {/* Full Technical Spec Sheet */}
+            {/* Numbered Construction Callouts (No Generic Browser Bullets) */}
+            {highlights.length > 0 && (
+              <div className="pdp-block">
+                <div className="pdp-block-label">{t.highlightsLabel}</div>
+                <ol className="pdp-numbered-list">
+                  {highlights.map((line, idx) => (
+                    <li key={line}>
+                      <span className="pdp-num-idx">0{idx + 1}</span>
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {/* Architectural 2-Column Technical Specification Grid */}
             <div className="pdp-block">
               <div className="pdp-block-label">{t.specsHeading}</div>
-              <div className="sheet-specs" style={{ marginTop: 10 }}>
-                <div className="spec-row-mini">
-                  <span>{t.specLabels.dimensions}</span>
-                  <span>{item.dimensions}</span>
+              <div className="pdp-spec-grid">
+                <div className="pdp-spec-cell">
+                  <span className="pdp-spec-k">{t.specLabels.dimensions}</span>
+                  <span className="pdp-spec-v">{item.dimensions}</span>
                 </div>
-                <div className="spec-row-mini">
-                  <span>{t.specLabels.material}</span>
-                  <span>{item.material?.[lang] || item.material?.en}</span>
+                <div className="pdp-spec-cell">
+                  <span className="pdp-spec-k">{t.specLabels.material}</span>
+                  <span className="pdp-spec-v">{item.material?.[lang] || item.material?.en}</span>
                 </div>
-                <div className="spec-row-mini">
-                  <span>{t.specLabels.finish}</span>
-                  <span>{item.finish?.[lang] || item.finish?.en}</span>
+                <div className="pdp-spec-cell">
+                  <span className="pdp-spec-k">{t.specLabels.finish}</span>
+                  <span className="pdp-spec-v">{item.finish?.[lang] || item.finish?.en}</span>
                 </div>
-                <div className="spec-row-mini">
-                  <span>{t.specLabels.hardware}</span>
-                  <span>{item.hardware?.[lang] || item.hardware?.en}</span>
-                </div>
-                <div className="spec-row-mini">
-                  <span>{t.specLabels.leadTime}</span>
-                  <span>{item.leadTime?.[lang] || item.leadTime?.en}</span>
+                <div className="pdp-spec-cell">
+                  <span className="pdp-spec-k">{t.specLabels.hardware}</span>
+                  <span className="pdp-spec-v">{item.hardware?.[lang] || item.hardware?.en}</span>
                 </div>
                 {(item.customSizing?.[lang] || item.customSizing?.en) && (
-                  <div className="spec-row-mini">
-                    <span>{t.specLabels.customSizing}</span>
-                    <span>{item.customSizing?.[lang] || item.customSizing?.en}</span>
+                  <div className="pdp-spec-cell">
+                    <span className="pdp-spec-k">{t.specLabels.customSizing}</span>
+                    <span className="pdp-spec-v">
+                      {item.customSizing?.[lang] || item.customSizing?.en}
+                    </span>
                   </div>
                 )}
                 {(item.care?.[lang] || item.care?.en) && (
-                  <div className="spec-row-mini">
-                    <span>{t.specLabels.care}</span>
-                    <span>{item.care?.[lang] || item.care?.en}</span>
+                  <div className="pdp-spec-cell">
+                    <span className="pdp-spec-k">{t.specLabels.care}</span>
+                    <span className="pdp-spec-v">{item.care?.[lang] || item.care?.en}</span>
                   </div>
                 )}
               </div>
