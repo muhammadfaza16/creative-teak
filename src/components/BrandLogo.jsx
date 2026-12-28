@@ -1,7 +1,6 @@
 /**
  * Bespoke architectural joinery monogram + wordmark for Creative Teak.
- * Geometry references interlocking mortise-and-tenon teak joinery (C + T)
- * with a vermilion dowel key — zero generic leaf/house tropes.
+ * Interlocking mortise-and-tenon (C + T) with a vermilion dowel key.
  */
 export default function BrandLogo({ size = 'md', showTagline = false, tagline = '' }) {
   const isLg = size === 'lg'
@@ -10,33 +9,27 @@ export default function BrandLogo({ size = 'md', showTagline = false, tagline = 
     <span className={`ct-logo ${isLg ? 'ct-logo--lg' : ''}`}>
       <svg
         className="ct-logo-mark"
-        width={isLg ? 44 : 32}
-        height={isLg ? 44 : 32}
+        width={isLg ? 42 : 32}
+        height={isLg ? 42 : 32}
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
       >
-        {/* Crisp warm paper backing inside hairline frame */}
-        <rect x="0.75" y="0.75" width="34.5" height="34.5" fill="#FBF8F2" stroke="#1B1815" strokeWidth="1.5" />
-
-        {/* Architectural C beam (left + top/bottom mortise arms) */}
-        <path
-          d="M6.5 7.5H19V11.8H11V24.2H19V28.5H6.5V7.5Z"
-          fill="#1B1815"
+        <rect
+          x="1"
+          y="1"
+          width="34"
+          height="34"
+          rx="8"
+          fill="#FFFFFF"
+          stroke="#161412"
+          strokeWidth="1.5"
         />
-
-        {/* Interlocking T teak timber post + crossbar */}
-        <path
-          d="M16 14.2H29.5V18.4H24.9V28.5H20.6V18.4H16V14.2Z"
-          fill="#1B1815"
-        />
-
-        {/* Vermilion joinery tenon key (signature vibrant mark) */}
-        <rect x="21.5" y="7.5" width="8" height="4.3" fill="#F2542D" />
-
-        {/* Subtle fluted vertical grain groove inside left beam */}
-        <line x1="8.8" y1="10" x2="8.8" y2="26" stroke="#F5EFE4" strokeWidth="0.9" />
+        <path d="M7 8H19V12H11.2V24H19V28H7V8Z" fill="#161412" />
+        <path d="M16 14.4H29V18.4H24.6V28H20.4V18.4H16V14.4Z" fill="#161412" />
+        <rect x="21.4" y="8" width="7.6" height="4" rx="1.2" fill="#EA4B24" />
+        <line x1="9.1" y1="10.2" x2="9.1" y2="25.8" stroke="#F8F6F2" strokeWidth="0.9" />
       </svg>
 
       <span className="ct-logo-text">
