@@ -1,0 +1,74 @@
+:root {
+  /* Warm Sunlit Editorial Canvas */
+  --bg-canvas: #f5efe4;
+  --bg-sand: #eae2d3;
+  --bg-paper: #fbf8f2;
+
+  /* Ink & Architectural Hairlines */
+  --ink: #1b1815;
+  --ink-muted: #655d52;
+  --line: #bfb4a3;
+  --line-dark: #1b1815;
+
+  /* Vibrant Young-Gen Accents (tuned to elevate teak wood) */
+  --vermilion: #f2542d;
+  --vermilion-hover: #d8431e;
+  --chartreuse: #e8f853;
+  --cobalt: #2046b8;
+  --cobalt-deep: #183694;
+  --sage-tint: #dde6d8;
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--chartreuse);
+  color: var(--ink);
+}
