@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Bookmark,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Link2,
@@ -39,6 +40,7 @@ export default function ProductDetailPage({
   const [slideIdx, setSlideIdx] = useState(0)
   const [zoomOpen, setZoomOpen] = useState(false)
   const [copiedLink, setCopiedLink] = useState(false)
+  const [openAcc, setOpenAcc] = useState('details')
   const touchStartX = useRef(null)
 
   const handleCopyLink = async () => {
@@ -141,9 +143,9 @@ export default function ProductDetailPage({
       {/* Breadcrumb Bar */}
       <div className="pdp-breadcrumb-bar">
         <div className="page-wrap breadcrumb-row">
-          <Link to="/" className="breadcrumb-back">
+          <Link to="/catalog" className="breadcrumb-back">
             <ArrowLeft size={14} />
-            <span>{t.home}</span>
+            <span>{lang === 'id' ? 'Katalog' : 'Catalog'}</span>
           </Link>
           <span className="breadcrumb-sep">/</span>
           {category && (
@@ -199,14 +201,7 @@ export default function ProductDetailPage({
                 ))}
               </div>
 
-              <div className="card-top-overlay">
-                <span className="piece-code">{item.code}</span>
-                {(item.badge?.[lang] || item.badge?.en) && (
-                  <span className={`piece-badge tone-${item.badgeTone || 'chartreuse'}`}>
-                    {item.badge[lang] || item.badge.en}
-                  </span>
-                )}
-              </div>
+              {/* Clean gallery stage — metadata stays cleanly in right column */}
 
               {/* Carousel Prev / Next Arrows */}
               {totalSlides > 1 && (
@@ -304,8 +299,6 @@ export default function ProductDetailPage({
           {/* Right: Editorial Monograph Info Panel (Unslopped, Architectural) */}
           <div className="pdp-info">
             <div className="pdp-editorial-meta">
-              <span className="pdp-meta-code">{item.code}</span>
-              <span className="pdp-meta-dot">·</span>
               {category && (
                 <>
                   <Link to={`/category/${category.slug}`} className="pdp-meta-cat">
@@ -394,53 +387,163 @@ export default function ProductDetailPage({
               </button>
             </div>
 
-            {/* Numbered Construction Callouts (No Generic Browser Bullets) */}
+            {/* Quiet 4-Point Trust Line (Objection-First Reassurance) */}
+            <ul className="pdp-trust-list">
+              {(t.pdpTrustBadges || []).map((badge) => (
+                <li key={badge}>
+                  <Check size={12} />
+                  <span>{badge}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Transparent 4-Step Order Timeline */}
+            <div className="pdp-timeline-block">
+              <span className="pdp-block-label">{t.pdpTimelineTitle}</span>
+              <ol className="pdp-timeline-grid">
+                {(t.pdpTimelineSteps || []).map((step) => (
+                  <li key={step.title} className="pdp-timeline-step">
+                    <strong>{step.title}</strong>
+                    <span>{step.sub}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Numbered Everyday Highlights */}
             {highlights.length > 0 && (
               <div className="pdp-block">
                 <div className="pdp-block-label">{t.highlightsLabel}</div>
-                <ol className="pdp-numbered-list">
-                  {highlights.map((line, idx) => (
+                <ul className="pdp-numbered-list">
+                  {highlights.map((line) => (
                     <li key={line}>
-                      <span className="pdp-num-idx">0{idx + 1}</span>
+                      <span className="pdp-bullet-dot" aria-hidden="true" />
                       <span>{line}</span>
                     </li>
                   ))}
-                </ol>
+                </ul>
               </div>
             )}
 
-            {/* Architectural 2-Column Technical Specification Grid */}
-            <div className="pdp-block">
-              <div className="pdp-block-label">{t.specsHeading}</div>
-              <div className="pdp-spec-grid">
-                <div className="pdp-spec-cell">
-                  <span className="pdp-spec-k">{t.specLabels.dimensions}</span>
-                  <span className="pdp-spec-v">{item.dimensions}</span>
-                </div>
-                <div className="pdp-spec-cell">
-                  <span className="pdp-spec-k">{t.specLabels.material}</span>
-                  <span className="pdp-spec-v">{item.material?.[lang] || item.material?.en}</span>
-                </div>
-                <div className="pdp-spec-cell">
-                  <span className="pdp-spec-k">{t.specLabels.finish}</span>
-                  <span className="pdp-spec-v">{item.finish?.[lang] || item.finish?.en}</span>
-                </div>
-                <div className="pdp-spec-cell">
-                  <span className="pdp-spec-k">{t.specLabels.hardware}</span>
-                  <span className="pdp-spec-v">{item.hardware?.[lang] || item.hardware?.en}</span>
-                </div>
-                {(item.customSizing?.[lang] || item.customSizing?.en) && (
-                  <div className="pdp-spec-cell">
-                    <span className="pdp-spec-k">{t.specLabels.customSizing}</span>
-                    <span className="pdp-spec-v">
-                      {item.customSizing?.[lang] || item.customSizing?.en}
-                    </span>
+            {/* 4 Standardized Transparency Accordions (Nichi-Nichi-Inspired Clarity) */}
+            <div className="pdp-accordions">
+              {/* 1. Product Details & Dimensions */}
+              <div className={`pdp-acc-item ${openAcc === 'details' ? 'is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="pdp-acc-trigger"
+                  onClick={() => setOpenAcc(openAcc === 'details' ? '' : 'details')}
+                  aria-expanded={openAcc === 'details'}
+                >
+                  <span>{t.pdpAccordions.details}</span>
+                  <ChevronDown size={15} className="pdp-acc-chevron" />
+                </button>
+                {openAcc === 'details' && (
+                  <div className="pdp-acc-body">
+                    <div className="pdp-spec-grid">
+                      <div className="pdp-spec-cell">
+                        <span className="pdp-spec-k">{t.specLabels.dimensions}</span>
+                        <span className="pdp-spec-v">{item.dimensions}</span>
+                      </div>
+                      <div className="pdp-spec-cell">
+                        <span className="pdp-spec-k">{t.specLabels.material}</span>
+                        <span className="pdp-spec-v">
+                          {item.material?.[lang] || item.material?.en}
+                        </span>
+                      </div>
+                      <div className="pdp-spec-cell">
+                        <span className="pdp-spec-k">{t.specLabels.finish}</span>
+                        <span className="pdp-spec-v">
+                          {item.finish?.[lang] || item.finish?.en}
+                        </span>
+                      </div>
+                      <div className="pdp-spec-cell">
+                        <span className="pdp-spec-k">{t.specLabels.hardware}</span>
+                        <span className="pdp-spec-v">
+                          {item.hardware?.[lang] || item.hardware?.en}
+                        </span>
+                      </div>
+                      {(item.customSizing?.[lang] || item.customSizing?.en) && (
+                        <div className="pdp-spec-cell pdp-spec-cell--wide">
+                          <span className="pdp-spec-k">{t.specLabels.customSizing}</span>
+                          <span className="pdp-spec-v">
+                            {item.customSizing?.[lang] || item.customSizing?.en}
+                          </span>
+                        </div>
+                      )}
+                    </div>
                   </div>
                 )}
-                {(item.care?.[lang] || item.care?.en) && (
-                  <div className="pdp-spec-cell">
-                    <span className="pdp-spec-k">{t.specLabels.care}</span>
-                    <span className="pdp-spec-v">{item.care?.[lang] || item.care?.en}</span>
+              </div>
+
+              {/* 2. Production & Crated Delivery */}
+              <div className={`pdp-acc-item ${openAcc === 'shipping' ? 'is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="pdp-acc-trigger"
+                  onClick={() => setOpenAcc(openAcc === 'shipping' ? '' : 'shipping')}
+                  aria-expanded={openAcc === 'shipping'}
+                >
+                  <span>{t.pdpAccordions.shipping}</span>
+                  <ChevronDown size={15} className="pdp-acc-chevron" />
+                </button>
+                {openAcc === 'shipping' && (
+                  <div className="pdp-acc-body">
+                    <p className="pdp-acc-text">
+                      {t.pdpShippingNote(item.leadTime?.[lang] || item.leadTime?.en || '3–6 weeks')}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* 3. Good to Know Before Ordering (Solid Wood Patina & Natural Variation) */}
+              <div className={`pdp-acc-item ${openAcc === 'goodToKnow' ? 'is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="pdp-acc-trigger"
+                  onClick={() => setOpenAcc(openAcc === 'goodToKnow' ? '' : 'goodToKnow')}
+                  aria-expanded={openAcc === 'goodToKnow'}
+                >
+                  <span>{t.pdpAccordions.goodToKnow}</span>
+                  <ChevronDown size={15} className="pdp-acc-chevron" />
+                </button>
+                {openAcc === 'goodToKnow' && (
+                  <div className="pdp-acc-body">
+                    <p className="pdp-acc-text">{t.pdpGoodToKnowIntro}</p>
+                    <div className="pdp-patina-mini">
+                      <span className="pdp-spec-k">{t.pdpPatinaLabel}</span>
+                      <div className="pdp-patina-bar">
+                        {['#D2B081', '#BC8348', '#9C5C2E'].map((hex, i) => (
+                          <div key={hex} className="pdp-patina-stop">
+                            <span className="pdp-patina-swatch" style={{ background: hex }} />
+                            <span className="pdp-patina-stage">{t.pdpPatinaStages[i]}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 4. Care & 1-Year Warranty */}
+              <div className={`pdp-acc-item ${openAcc === 'care' ? 'is-open' : ''}`}>
+                <button
+                  type="button"
+                  className="pdp-acc-trigger"
+                  onClick={() => setOpenAcc(openAcc === 'care' ? '' : 'care')}
+                  aria-expanded={openAcc === 'care'}
+                >
+                  <span>{t.pdpAccordions.care}</span>
+                  <ChevronDown size={15} className="pdp-acc-chevron" />
+                </button>
+                {openAcc === 'care' && (
+                  <div className="pdp-acc-body">
+                    <ul className="pdp-care-list">
+                      {(t.pdpCareBullets || []).map((tip) => (
+                        <li key={tip}>{tip}</li>
+                      ))}
+                    </ul>
+                    <p className="pdp-acc-note">{t.pdpWarrantyNote}</p>
                   </div>
                 )}
               </div>

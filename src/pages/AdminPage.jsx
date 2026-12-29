@@ -257,7 +257,7 @@ export default function AdminPage() {
                     type="email"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="studio@creativeteak.id"
+                    placeholder="studio@rindurumah.id"
                     required
                     autoFocus
                   />
@@ -411,7 +411,7 @@ export default function AdminPage() {
         <header className="admin-topbar">
           <div className="admin-topbar-left">
             <span className="admin-breadcrumb-tag">
-              CREATIVE TEAK / ADMIN · {mode === 'supabase' ? 'SUPABASE POSTGRES' : 'LOCAL MODE'}
+              RINDURUMAH / ADMIN · {mode === 'supabase' ? 'SUPABASE POSTGRES' : 'LOCAL MODE'}
             </span>
             <h1 className="admin-page-title">
               {activeTab === 'overview'
@@ -920,7 +920,7 @@ export default function AdminPage() {
                             onChange={(e) =>
                               setReplyDrafts((prev) => ({ ...prev, [c.id]: e.target.value }))
                             }
-                            placeholder="Write official Creative Teak Studio reply..."
+                            placeholder="Write official rindurumah Studio reply..."
                           />
                           <button
                             type="button"
@@ -1082,8 +1082,20 @@ export default function AdminPage() {
                     <span>Stamp Tag</span>
                     <input
                       type="text"
-                      value={heroDraft.stamp}
-                      onChange={(e) => setHeroDraft((prev) => ({ ...prev, stamp: e.target.value }))}
+                      value={
+                        typeof heroDraft.stamp === 'string'
+                          ? heroDraft.stamp
+                          : heroDraft.stamp?.[heroLang] || ''
+                      }
+                      onChange={(e) =>
+                        setHeroDraft((prev) => ({
+                          ...prev,
+                          stamp:
+                            typeof prev.stamp === 'string'
+                              ? { en: prev.stamp, id: prev.stamp, [heroLang]: e.target.value }
+                              : { ...(prev.stamp || {}), [heroLang]: e.target.value },
+                        }))
+                      }
                     />
                   </label>
 

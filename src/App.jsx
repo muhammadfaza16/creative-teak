@@ -7,13 +7,31 @@ import QuickViewModal from './components/QuickViewModal'
 import SavedDrawer from './components/SavedDrawer'
 import { useStore } from './context/StoreContext'
 import { COPY } from './data/catalog'
+import { NAV_COPY } from './data/pagesData'
+import AboutPage from './pages/AboutPage'
 import AdminPage from './pages/AdminPage'
+import CatalogPage from './pages/CatalogPage'
 import CategoryPage from './pages/CategoryPage'
+import ContactPage from './pages/ContactPage'
+import CustomPage from './pages/CustomPage'
 import HomePage from './pages/HomePage'
+import MaterialsPage from './pages/MaterialsPage'
 import ProductDetailPage from './pages/ProductDetailPage'
+import ReviewsPage from './pages/ReviewsPage'
 import { usePathname } from './utils/router'
 
 const SAVED_STORAGE_KEY = 'creative_teak_saved_v1'
+const LANG_STORAGE_KEY = 'creative_teak_lang_v1'
+
+function loadLang() {
+  if (typeof window === 'undefined') return 'en'
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY)
+    return saved === 'id' ? 'id' : 'en'
+  } catch {
+    return 'en'
+  }
+}
 
 function loadSavedIds() {
   if (typeof window === 'undefined') return []
@@ -29,14 +47,14 @@ function loadSavedIds() {
 export default function App() {
   const pathname = usePathname()
   const { products, categories, studio, signOut } = useStore()
-  const [lang, setLang] = useState('en')
+  const [lang, setLang] = useState(loadLang)
   const [savedIds, setSavedIds] = useState(loadSavedIds)
   const [quickViewPiece, setQuickViewPiece] = useState(null)
   const [showSavedDrawer, setShowSavedDrawer] = useState(false)
   const [showAuthModal, setShowAuthModal] = useState(false)
   const [angleMap, setAngleMap] = useState({})
   const [activeSwatch, setActiveSwatch] = useState('natural')
-  const [toast, setToast] = useState(null) // { message, actionLabel?, onAction? }
+  const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
 
   const t = COPY[lang]
@@ -49,6 +67,11 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang)
+    } catch {
+      // ignore storage errors
+    }
   }, [lang])
 
   useEffect(() => {
@@ -59,12 +82,16 @@ export default function App() {
     }
   }, [savedIds])
 
-  // Parse route cleanly: /, /admin, /category/:slug, /product/:id
+  // Parse all storefront & admin routes cleanly
   const route = useMemo(() => {
     const clean = pathname.replace(/\/+$/, '') || '/'
-    if (clean === '/admin' || clean.startsWith('/admin/')) {
-      return { page: 'admin' }
-    }
+    if (clean === '/admin' || clean.startsWith('/admin/')) return { page: 'admin' }
+    if (clean === '/catalog') return { page: 'catalog' }
+    if (clean === '/custom') return { page: 'custom' }
+    if (clean === '/materials') return { page: 'materials' }
+    if (clean === '/about') return { page: 'about' }
+    if (clean === '/reviews') return { page: 'reviews' }
+    if (clean === '/contact') return { page: 'contact' }
     if (clean.startsWith('/category/')) {
       return { page: 'category', slug: clean.slice('/category/'.length) }
     }
@@ -76,9 +103,34 @@ export default function App() {
 
   // Dynamic browser tab title per route
   useEffect(() => {
-    const brand = studio.brand || 'Creative Teak'
+    const brand = studio.brand || 'rindurumah'
+    const nav = NAV_COPY[lang]
     if (route.page === 'admin') {
       document.title = `Studio Admin — ${brand}`
+      return
+    }
+    if (route.page === 'catalog') {
+      document.title = `${nav.catalog} — ${brand}`
+      return
+    }
+    if (route.page === 'custom') {
+      document.title = `${nav.custom} — ${brand}`
+      return
+    }
+    if (route.page === 'materials') {
+      document.title = `${nav.materials} — ${brand}`
+      return
+    }
+    if (route.page === 'about') {
+      document.title = `${nav.about} — ${brand}`
+      return
+    }
+    if (route.page === 'reviews') {
+      document.title = `${nav.reviews} — ${brand}`
+      return
+    }
+    if (route.page === 'contact') {
+      document.title = `${nav.contact} — ${brand}`
       return
     }
     if (route.page === 'category') {
@@ -94,18 +146,9 @@ export default function App() {
     }
     document.title =
       lang === 'id'
-        ? `${brand} — Lookbook Furniture Jati Modern`
-        : `${brand} — Modern Solid Teak Lookbook`
+        ? `${brand} — Furnitur Jati Solid untuk Keseharian Rumah`
+        : `${brand} — Solid Teak Furniture for Everyday Living`
   }, [route, lang, studio.brand, categories, products])
-
-  const activeCategorySlug = useMemo(() => {
-    if (route.page === 'category') return route.slug
-    if (route.page === 'product') {
-      const found = products.find((p) => p.id === route.id)
-      return found ? found.room : null
-    }
-    return null
-  }, [route, products])
 
   const savedProducts = useMemo(
     () => products.filter((p) => savedIds.includes(p.id) && p.status !== 'draft'),
@@ -152,7 +195,6 @@ export default function App() {
         setLang={setLang}
         t={t}
         pathname={pathname}
-        activeCategorySlug={activeCategorySlug}
         savedCount={savedProducts.length}
         onOpenSaved={() => setShowSavedDrawer(true)}
         onOpenAuth={() => setShowAuthModal(true)}
@@ -162,7 +204,27 @@ export default function App() {
         }}
       />
 
-      {route.page === 'category' ? (
+      {route.page === 'catalog' ? (
+        <CatalogPage
+          lang={lang}
+          t={t}
+          savedIds={savedIds}
+          angleMap={angleMap}
+          onSetAngle={setAngleIndex}
+          onToggleSave={toggleSave}
+          onQuickView={setQuickViewPiece}
+        />
+      ) : route.page === 'custom' ? (
+        <CustomPage lang={lang} />
+      ) : route.page === 'materials' ? (
+        <MaterialsPage lang={lang} />
+      ) : route.page === 'about' ? (
+        <AboutPage lang={lang} />
+      ) : route.page === 'reviews' ? (
+        <ReviewsPage lang={lang} />
+      ) : route.page === 'contact' ? (
+        <ContactPage lang={lang} t={t} />
+      ) : route.page === 'category' ? (
         <CategoryPage
           slug={route.slug}
           lang={lang}
@@ -229,7 +291,6 @@ export default function App() {
         onSuccess={(msg) => showToast(msg)}
       />
 
-      {/* Storefront Micro-Toast */}
       {toast && (
         <div className="store-toast" role="status">
           <Check size={14} />

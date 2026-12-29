@@ -70,6 +70,31 @@ function rowToComment(row) {
   }
 }
 
+function mergeMissingDefaultProducts(existingProducts) {
+  const list = Array.isArray(existingProducts) ? existingProducts : []
+  const existingIds = new Set(list.map((p) => p.id))
+  const missingDefaults = DEFAULT_PRODUCTS.filter((p) => !existingIds.has(p.id))
+  return missingDefaults.length > 0 ? [...list, ...missingDefaults] : list
+}
+
+function resolveStudioSettings(remoteStudio) {
+  if (!remoteStudio || typeof remoteStudio !== 'object') return DEFAULT_STUDIO
+  const merged = { ...DEFAULT_STUDIO, ...remoteStudio }
+  if (merged.brand === 'Creative Teak') merged.brand = DEFAULT_STUDIO.brand
+  if (merged.instagram === '@creativeteak.id') merged.instagram = DEFAULT_STUDIO.instagram
+  return merged
+}
+
+function resolveHeroSettings(remoteHero) {
+  if (!remoteHero || typeof remoteHero !== 'object') return DEFAULT_HERO
+  const isLegacySeed =
+    remoteHero.stamp === 'LOOKBOOK 01 — 2026' ||
+    remoteHero.stamp === 'LOOKBOOK 01 — JEPARA WORKSHOP' ||
+    String(remoteHero.title?.en || '').includes('minus the nostalgia')
+  if (isLegacySeed) return DEFAULT_HERO
+  return { ...DEFAULT_HERO, ...remoteHero }
+}
+
 function loadLocalFallback() {
   if (typeof window === 'undefined') {
     return {
@@ -84,13 +109,15 @@ function loadLocalFallback() {
     if (!raw) throw new Error('empty')
     const parsed = JSON.parse(raw)
     return {
-      studio: { ...DEFAULT_STUDIO, ...(parsed.studio || {}) },
-      hero: { ...DEFAULT_HERO, ...(parsed.hero || {}) },
+      studio: resolveStudioSettings(parsed.studio),
+      hero: resolveHeroSettings(parsed.hero),
       categories:
         Array.isArray(parsed.categories) && parsed.categories.length > 0
           ? parsed.categories
           : DEFAULT_CATEGORIES,
-      products: Array.isArray(parsed.products) ? parsed.products : DEFAULT_PRODUCTS,
+      products: Array.isArray(parsed.products)
+        ? mergeMissingDefaultProducts(parsed.products)
+        : DEFAULT_PRODUCTS,
     }
   } catch {
     return {
@@ -175,13 +202,15 @@ export function StoreProvider({ children }) {
       }
 
       setState({
-        studio: { ...DEFAULT_STUDIO, ...(settingsMap.studio || {}) },
-        hero: { ...DEFAULT_HERO, ...(settingsMap.hero || {}) },
+        studio: resolveStudioSettings(settingsMap.studio),
+        hero: resolveHeroSettings(settingsMap.hero),
         categories:
           catRes.data && catRes.data.length > 0
             ? catRes.data.map(rowToCategory)
             : DEFAULT_CATEGORIES,
-        products: prodRes.data ? prodRes.data.map(rowToProduct) : [],
+        products: prodRes.data
+          ? mergeMissingDefaultProducts(prodRes.data.map(rowToProduct))
+          : DEFAULT_PRODUCTS,
       })
 
       if (!commRes.error && Array.isArray(commRes.data)) {
@@ -612,7 +641,7 @@ export function StoreProvider({ children }) {
       importJson: async (jsonString) => {
         const parsed = JSON.parse(jsonString)
         if (!Array.isArray(parsed.products) || !Array.isArray(parsed.categories)) {
-          throw new Error('Invalid Creative Teak backup JSON')
+          throw new Error('Invalid rindurumah backup JSON')
         }
         if (supabase) {
           const catRows = parsed.categories.map((c, idx) => categoryToRow(c, idx + 1))
@@ -639,7 +668,7 @@ export function StoreProvider({ children }) {
           return
         }
         setState({
-          studio: { ...DEFAULT_STUDIO, ...(parsed.studio || {}) },
+          studio: resolveStudioSettings(parsed.studio),
           hero: { ...DEFAULT_HERO, ...(parsed.hero || {}) },
           categories: parsed.categories,
           products: parsed.products,

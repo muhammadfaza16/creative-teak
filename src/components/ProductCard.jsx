@@ -1,15 +1,6 @@
-import {
-  ArrowUpRight,
-  Bookmark,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  MessageCircle,
-} from 'lucide-react'
+import { Bookmark, Check, ChevronLeft, ChevronRight } from 'lucide-react'
 import SmartImage from './SmartImage'
 import { useStore } from '../context/StoreContext'
-import { buildWaLink, getProductUrl } from '../data/catalog'
 import { Link, navigate } from '../utils/router'
 
 export default function ProductCard({
@@ -20,9 +11,8 @@ export default function ProductCard({
   angleIdx,
   onSetAngle,
   onToggleSave,
-  onQuickView,
 }) {
-  const { categories, studio } = useStore()
+  const { categories } = useStore()
   const currentImg = item.images[angleIdx] || item.images[0] || { src: '/images/nightstand.jpg' }
   const totalImages = item.images.length
   const hasMultipleAngles = totalImages > 1
@@ -45,22 +35,19 @@ export default function ProductCard({
       <div className="card-media">
         <SmartImage src={currentImg.src} alt={item.name} />
 
-        {/* Subtle corner tag only — zero loud SaaS stickers */}
-        <div className="card-top-overlay">
-          <span className="piece-code">{item.code}</span>
-          <button
-            type="button"
-            className={`card-float-save ${isSaved ? 'is-saved' : ''}`}
-            onClick={(e) => {
-              e.stopPropagation()
-              onToggleSave(item.id)
-            }}
-            aria-label={isSaved ? t.savedBtn : t.saveBtn}
-            title={isSaved ? t.savedBtn : t.saveBtn}
-          >
-            {isSaved ? <Check size={13} /> : <Bookmark size={13} />}
-          </button>
-        </div>
+        {/* Single quiet hover bookmark — zero visual clutter over product photos */}
+        <button
+          type="button"
+          className={`card-float-save card-hover-save ${isSaved ? 'is-saved' : ''}`}
+          onClick={(e) => {
+            e.stopPropagation()
+            onToggleSave(item.id)
+          }}
+          aria-label={isSaved ? t.savedBtn : t.saveBtn}
+          title={isSaved ? t.savedBtn : t.saveBtn}
+        >
+          {isSaved ? <Check size={13} /> : <Bookmark size={13} />}
+        </button>
 
         {hasMultipleAngles && (
           <>
@@ -99,59 +86,28 @@ export default function ProductCard({
         )}
       </div>
 
-      {/* Frameless Editorial Metadata directly below image */}
+      {/* Proper Pareto Hierarchy: Bold Title -> Crisp Price -> Whisper Supporting Spec */}
       <div className="card-body">
-        <div className="card-meta-top">
+        <h3 className="card-title-wrap">
           <Link
-            to={`/category/${item.room}`}
-            className="card-room-link"
+            to={`/product/${item.id}`}
+            className="card-title"
             onClick={(e) => e.stopPropagation()}
           >
-            {roomLabel}
+            {item.name}
           </Link>
-          <span className="card-dim">{item.dimensions}</span>
-        </div>
+        </h3>
 
-        <div className="card-title-row">
-          <h3 className="card-title-wrap">
-            <Link
-              to={`/product/${item.id}`}
-              className="card-title"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span>{item.name}</span>
-              <ArrowUpRight size={14} className="card-title-arrow" />
-            </Link>
-          </h3>
-          <span className="card-price">{item.price}</span>
-        </div>
+        <span className="card-price">{item.price}</span>
 
-        <div className="card-actions" onClick={(e) => e.stopPropagation()}>
-          <button
-            type="button"
-            className="btn-card-inspect"
-            onClick={(e) => {
-              e.stopPropagation()
-              onQuickView(item)
-            }}
-          >
-            <Eye size={13} />
-            <span>{t.quickViewBtn}</span>
-          </button>
-
-          <a
-            href={buildWaLink(
-              t.waSingleIntro(item, null, getProductUrl(item.id), studio.brand),
-              studio.whatsappNumber
-            )}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-card-wa"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <MessageCircle size={13} />
-            <span>WA</span>
-          </a>
+        <div className="card-meta-line">
+          <span>{roomLabel}</span>
+          {item.dimensions && (
+            <>
+              <span className="card-meta-sep">·</span>
+              <span>{item.dimensions.split(' · ')[0]}</span>
+            </>
+          )}
         </div>
       </div>
     </article>

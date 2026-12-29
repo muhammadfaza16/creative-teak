@@ -1,40 +1,56 @@
 :root {
-  /* Architectural Plaster & Limestone Surfaces (warm, tactile, non-SaaS) */
-  --bg-canvas: #f4f0e8;
-  --bg-sand: #e9e3d7;
-  --bg-paper: #faf8f4;
+  /* Nichi-Nichi-Inspired Warm Cream Surfaces × rindurumah Heritage Pine Identity */
+  --bg-canvas: #fff5e4;          /* Luminous warm buttercream (nichinichi --cream spirit) */
+  --bg-paper: #fbf6ec;           /* Soft warm paper for alternating collection & review bands */
+  --bg-morning: #f3e3c3;         /* Warm morning honey-cream for Lookbook feature band */
+  --bg-sand: #f4ead7;            /* Soft warm studio image backing */
+  --bg-surface: #ffffff;         /* Crisp white surface for focal cards & forms */
+  --bar-sand: #bca683;           /* Calm warm sandstone announcement bar */
 
-  /* Warm Umber Ink & Refined Hairlines */
-  --ink: #1d1916;
-  --ink-muted: #625a51;
-  --line: rgba(29, 25, 22, 0.13);
-  --line-strong: rgba(29, 25, 22, 0.28);
-  --line-dark: #1d1916;
+  /* Warm Espresso Ink & Wheat Hairlines */
+  --ink: #1d1a16;
+  --ink-muted: #5c544a;
+  --line: #e4d8c2;
+  --line-strong: rgba(29, 26, 22, 0.3);
+  --line-dark: #244234;
 
-  /* Fresh Contemporary Interior Pigments (vibrant yet authentic to teak wood) */
-  --vermilion: #c84b2a;         /* Sunbaked Terracotta / Clay */
-  --vermilion-hover: #ab3c1e;
-  --olive: #355442;             /* Deep Botanical Olive */
-  --olive-deep: #274031;
-  --sage-tint: #dde6dc;         /* Fresh Sage Wash */
-  --cobalt: #2c4f7c;            /* Ceramic Aegean Blue */
-  --cobalt-deep: #213d61;
-  --chartreuse: #e8bc4a;        /* Sunlit Ochre / Marigold */
-  --ochre-tint: #f4e6be;
+  /* rindurumah Signature Heritage Pine + Warm Teak Wood Accents */
+  --brand-pine: #244234;         /* Signature Botanical Pine (our distinct brand anchor) */
+  --brand-pine-hover: #8a5a36;   /* Warm wood hover shift (nichinichi tactile warmth) */
+  --brand-pine-deep: #1b3127;    /* Grounded Deep Pine footer */
+  --brand-pine-tint: #e8efe9;
+  --brand-wood: #8a5a36;         /* Warm walnut/teak editorial accent */
+  --brand-terracotta: #8a5a36;
+  --brand-honey: #c88d38;
+  --brand-honey-tint: #f5e9d4;
 
-  /* Clean-Edge Editorial Radii (architectural precision, zero SaaS roundness) */
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
+  /* Harmonized Utility Aliases */
+  --vermilion: #8a5a36;
+  --vermilion-hover: #714829;
+  --olive: #244234;
+  --olive-deep: #1a3327;
+  --sage-tint: #e8efe9;
+  --cobalt: #2e4f68;
+  --cobalt-deep: #213a4d;
+  --chartreuse: #c88d38;
+  --ochre-tint: #f5e9d4;
+
+  /* Sharp Architectural 0px Structural Corners (Contrasted with 999px Frosted Photo Pills) */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
   --shadow-card: none;
-  --shadow-hover: 0 16px 36px -18px rgba(29, 25, 22, 0.18);
-  --shadow-modal: 0 24px 60px -16px rgba(29, 25, 22, 0.28);
+  --shadow-hover: none;
+  --shadow-modal: 0 24px 60px -20px rgba(29, 26, 22, 0.22);
 
-  /* Editorial Typography Pairing */
-  --font-editorial: 'Instrument Serif', Georgia, serif;
-  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Typography: Fraunces for rindurumah mark, Shippori Mincho for serene headings,
+     Homemade Apple for warm handwritten accent, Plus Jakarta Sans for body */
+  --font-brand: 'Fraunces', Georgia, serif;
+  --font-editorial: 'Shippori Mincho', Georgia, serif;
+  --font-display: 'Shippori Mincho', Georgia, serif;
+  --font-script: 'Homemade Apple', cursive;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-mono: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -82,6 +98,6 @@ a {
 }
 
 ::selection {
-  background: var(--ochre-tint);
+  background: var(--bg-morning);
   color: var(--ink);
 }

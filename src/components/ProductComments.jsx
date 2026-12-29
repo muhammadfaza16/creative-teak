@@ -77,20 +77,15 @@ export default function ProductComments({
       <div className="page-wrap">
         <div className="section-head">
           <span className="section-title-mono">
-            <span>{lang === 'id' ? 'DISKUSI & CATATAN PRODUK' : 'QUESTIONS & NOTES'}</span>
+            <span>{lang === 'id' ? 'Diskusi & Pertanyaan' : 'Questions & Notes'}</span>
             <span className="section-count-tag">
-              {String(itemComments.length).padStart(2, '0')}{' '}
-              {lang === 'id'
-                ? 'KOMENTAR'
-                : itemComments.length === 1
-                  ? 'NOTE'
-                  : 'NOTES'}
+              {String(itemComments.length).padStart(2, '0')}
             </span>
           </span>
           <span className="section-hint">
             {lang === 'id'
-              ? 'BISA KOMEN LANGSUNG SEBAGAI TAMU ATAU MASUK AKUN'
-              : 'COMMENT AS GUEST OR SIGN IN — ZERO FRICTION'}
+              ? 'Tanya langsung tanpa perlu login'
+              : 'Ask as a guest or sign in'}
           </span>
         </div>
 
@@ -263,7 +258,7 @@ export default function ProductComments({
                       <div className="studio-reply-box">
                         <div className="studio-reply-head">
                           <CornerDownRight size={13} />
-                          <span className="studio-reply-badge">CREATIVE TEAK STUDIO</span>
+                          <span className="studio-reply-badge">RINDURUMAH STUDIO</span>
                           {c.repliedAt && (
                             <time className="studio-reply-date">
                               {formatCommentDate(c.repliedAt, lang)}
