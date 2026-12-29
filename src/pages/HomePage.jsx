@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { ArrowRight, Star } from 'lucide-react'
+import { ArrowRight, CheckCircle2, Star } from 'lucide-react'
 import ProductCard from '../components/ProductCard'
 import SmartImage from '../components/SmartImage'
 import { useStore } from '../context/StoreContext'
@@ -391,21 +391,45 @@ export default function HomePage({
 
           <div className="reviews-preview-grid">
             {REVIEWS_DATA.slice(0, 3).map((rev) => (
-              <article key={rev.id} className="review-card review-card--white">
-                <div className="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
-                  {Array.from({ length: rev.rating }).map((_, i) => (
-                    <Star key={i} size={12} fill="currentColor" />
-                  ))}
-                </div>
-                <p className="review-quote">“{rev.quote[lang] || rev.quote.en}”</p>
-                <div className="review-foot">
-                  <div>
-                    <strong className="review-author">{rev.author}</strong>
-                    <span className="review-city">{rev.city}</span>
-                  </div>
-                  <Link to={`/product/${rev.productId}`} className="review-piece-link">
-                    {rev.productName}
+              <article
+                key={rev.id}
+                className={`testi-card ${rev.photo ? 'testi-card--with-photo' : 'testi-card--text-only'}`}
+              >
+                {rev.photo && (
+                  <Link
+                    to={`/product/${rev.productId}`}
+                    className="testi-photo-btn testi-photo--home"
+                    aria-label={rev.productName}
+                  >
+                    <SmartImage
+                      src={rev.photo}
+                      alt={`${rev.productName} in ${rev.author}'s home`}
+                    />
                   </Link>
+                )}
+                <div className="testi-card-body">
+                  <div className="testi-author-row">
+                    <div className="testi-author-id">
+                      <strong className="testi-author-name">{rev.author}</strong>
+                      <span className="testi-verified">
+                        <CheckCircle2 size={12} />
+                        <span>{lang === 'id' ? 'Terverifikasi' : 'Verified'}</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div className="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
+                    {Array.from({ length: rev.rating }).map((_, i) => (
+                      <Star key={i} size={12} fill="currentColor" />
+                    ))}
+                  </div>
+                  <p className="testi-quote">“{rev.quote[lang] || rev.quote.en}”</p>
+                  <div className="testi-card-foot">
+                    <span className="testi-location">{rev.city}</span>
+                    <Link to={`/product/${rev.productId}`} className="testi-piece-link">
+                      <span>{rev.productName}</span>
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
                 </div>
               </article>
             ))}

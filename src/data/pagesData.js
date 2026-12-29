@@ -636,10 +636,14 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-1',
     author: 'Nadia P.',
+    handle: '@nadiaputri',
     city: 'Kebayoran Baru, Jakarta',
     room: 'bedroom',
     productId: 'krepyak-wardrobe',
     productName: 'Krepyak 2-Door Wardrobe',
+    finish: 'Natural',
+    photo: '/images/curated/krepyak-wardrobe-1.jpg',
+    photoAspect: 'portrait',
     rating: 5,
     date: 'Nov 2026',
     quote: {
@@ -650,10 +654,14 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-2',
     author: 'Raka & Mentari',
+    handle: '@rakamentari',
     city: 'BSD City, Tangerang',
     room: 'living',
     productId: 'safa-marwa-coffee-table',
     productName: 'Safa Marwa 2-in-1 Coffee Table',
+    finish: 'Natural',
+    photo: '/images/curated/safa-marwa-1.jpg',
+    photoAspect: 'landscape',
     rating: 5,
     date: 'Oct 2026',
     quote: {
@@ -664,10 +672,13 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-3',
     author: 'Bima Pratama Studio',
+    handle: '@bimapratamastudio',
     city: 'Kemang, Jakarta',
     room: 'living',
     productId: 'danish-multi-desk',
     productName: 'Danish Ladder Multi-Desk',
+    finish: 'Natural',
+    photo: null,
     rating: 5,
     date: 'Dec 2026',
     quote: {
@@ -678,10 +689,14 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-4',
     author: 'Dina Kusuma',
+    handle: '@dinakusuma',
     city: 'Menteng, Jakarta',
     room: 'bath',
     productId: 'nara-cabinet',
     productName: 'Nara Scallop Cabinet',
+    finish: 'Dark Brown',
+    photo: '/images/cabinet-closed.jpg',
+    photoAspect: 'portrait',
     rating: 5,
     date: 'Nov 2026',
     quote: {
@@ -692,10 +707,14 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-5',
     author: 'Hendra Wijaya',
+    handle: '@hendrawjy',
     city: 'Canggu, Bali',
     room: 'dining',
     productId: 'o-round-dining-set',
     productName: 'O Round 4-Seater Dining Set',
+    finish: 'Natural',
+    photo: '/images/curated/o-dining-1.jpg',
+    photoAspect: 'landscape',
     rating: 5,
     date: 'Sep 2026',
     quote: {
@@ -706,10 +725,14 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-6',
     author: 'Siti & Arman',
+    handle: '@sitiarman.home',
     city: 'Bandung',
     room: 'bedroom',
     productId: 'asher-bed-frame',
     productName: 'Asher Solid Teak Bed Frame',
+    finish: 'Natural',
+    photo: '/images/curated/asher-bed-1.jpg',
+    photoAspect: 'landscape',
     rating: 5,
     date: 'Oct 2026',
     quote: {
@@ -720,10 +743,13 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-7',
     author: 'Clara Tan',
+    handle: '@claratan.id',
     city: 'Surabaya',
     room: 'dining',
     productId: 'hiro-dining-chair',
     productName: 'Hiro Sculpted Dining Chair',
+    finish: 'Black',
+    photo: null,
     rating: 5,
     date: 'Dec 2026',
     quote: {
@@ -734,10 +760,14 @@ export const REVIEWS_DATA = [
   {
     id: 'rev-8',
     author: 'Putri Larasati',
+    handle: '@putrilaras.home',
     city: 'Yogyakarta',
     room: 'bedroom',
     productId: 'vani-vanity-set',
     productName: 'Vani Flip-Top Vanity Set',
+    finish: 'Walnut B',
+    photo: '/images/curated/vani-vanity-1.jpg',
+    photoAspect: 'portrait',
     rating: 5,
     date: 'Nov 2026',
     quote: {

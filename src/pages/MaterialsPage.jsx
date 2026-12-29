@@ -1,7 +1,23 @@
 import { ArrowUpRight } from 'lucide-react'
+import SmartImage from '../components/SmartImage'
 import { useStore } from '../context/StoreContext'
 import { FINISH_SWATCHES, buildWaLink } from '../data/catalog'
 import { MATERIALS_PAGE_COPY } from '../data/pagesData'
+
+const MATERIAL_IN_SITU = [
+  {
+    src: '/images/lounge-chair.jpg',
+    caption: { en: 'Heavy Bouclé · Walnut B Teak', id: 'Heavy Bouclé · Jati Walnut B' },
+  },
+  {
+    src: '/images/curated/golden-sofa-1.jpg',
+    caption: { en: 'Performance Velvet · Natural Teak', id: 'Performance Velvet · Jati Natural' },
+  },
+  {
+    src: '/images/curated/hiro-chair-1.jpg',
+    caption: { en: 'Open-Pore Matte Black Teak', id: 'Jati Hitam Doff Pori Terbuka' },
+  },
+]
 
 export default function MaterialsPage({ lang }) {
   const { studio } = useStore()
@@ -9,16 +25,32 @@ export default function MaterialsPage({ lang }) {
 
   return (
     <main className="subpage-main">
+      {/* Warm Visual Hero Split */}
       <section className="page-header-band">
         <div className="page-wrap">
-          <span className="section-kicker">{copy.kicker}</span>
-          <h1 className="page-title-serif">{copy.title}</h1>
-          <p className="page-subtitle">{copy.subtitle}</p>
+          <div className="visual-hero-split">
+            <div>
+              <span className="section-kicker">{copy.kicker}</span>
+              <h1 className="page-title-serif">{copy.title}</h1>
+              <p className="page-subtitle">{copy.subtitle}</p>
+            </div>
+            <div className="visual-hero-photo">
+              <SmartImage
+                src="/images/curated/safa-marwa-3.jpg"
+                alt="Natural solid teak wood grain"
+                priority
+              />
+              <div className="hero-photo-caption">
+                <span>{lang === 'id' ? 'SERAT JATI SOLID OVEN' : 'OVEN-DRIED SOLID TEAK GRAIN'}</span>
+                <span>NC NATURAL MATTE</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 01 / Seven Matte Teak Finishes */}
-      <section className="editorial-section">
+      {/* Seven Matte Teak Finishes — Tactile Specimen Cards */}
+      <section className="editorial-section editorial-section--tinted">
         <div className="page-wrap">
           <div className="section-head">
             <div className="section-title-group">
@@ -30,7 +62,7 @@ export default function MaterialsPage({ lang }) {
 
           <div className="materials-finish-grid">
             {FINISH_SWATCHES.map((swatch) => (
-              <article key={swatch.id} className="material-swatch-card">
+              <article key={swatch.id} className="material-swatch-card material-swatch-card--specimen">
                 <div
                   className="material-swatch-plank"
                   style={{ background: swatch.grain || swatch.hex }}
@@ -86,8 +118,8 @@ export default function MaterialsPage({ lang }) {
         </div>
       </section>
 
-      {/* 02 / Upholstery Fabrics Guide */}
-      <section className="editorial-section editorial-section--tinted">
+      {/* Upholstery Fabrics Guide + Real-Furniture Visual Strip */}
+      <section className="editorial-section">
         <div className="page-wrap">
           <div className="section-head">
             <div className="section-title-group">
@@ -97,9 +129,20 @@ export default function MaterialsPage({ lang }) {
             <p className="section-head-note">{copy.fabricsSub}</p>
           </div>
 
+          <div className="material-photo-trio">
+            {MATERIAL_IN_SITU.map((shot) => (
+              <figure key={shot.src} className="material-photo-tile">
+                <div className="material-photo-frame">
+                  <SmartImage src={shot.src} alt={shot.caption[lang] || shot.caption.en} />
+                </div>
+                <figcaption>{shot.caption[lang] || shot.caption.en}</figcaption>
+              </figure>
+            ))}
+          </div>
+
           <div className="fabrics-grid">
             {copy.fabrics.map((fab) => (
-              <article key={fab.name} className="fabric-card">
+              <article key={fab.name} className="fabric-card fabric-card--specimen">
                 <div className="fabric-card-top">
                   <span
                     className="fabric-dot-lg"
@@ -128,8 +171,8 @@ export default function MaterialsPage({ lang }) {
         </div>
       </section>
 
-      {/* 03 / Simple Care Standards */}
-      <section className="editorial-section">
+      {/* Simple Care Standards */}
+      <section className="editorial-section editorial-section--tinted">
         <div className="page-wrap">
           <div className="section-head">
             <div className="section-title-group">
@@ -138,11 +181,16 @@ export default function MaterialsPage({ lang }) {
             </div>
           </div>
 
-          <div className="four-col-grid">
-            {copy.careTips.map((tip) => (
-              <div key={tip.title} className="minimal-step-card">
-                <h3 className="minimal-step-title">{tip.title}</h3>
-                <p className="minimal-step-body">{tip.body}</p>
+          <div className="craft-princ-grid craft-princ-grid--4">
+            {copy.careTips.map((tip, i) => (
+              <div key={tip.title} className="craft-princ-item">
+                <span className="craft-princ-num" aria-hidden="true">
+                  {i + 1}.
+                </span>
+                <div className="craft-princ-copy">
+                  <h3 className="craft-princ-title">{tip.title}</h3>
+                  <p className="craft-princ-body">{tip.body}</p>
+                </div>
               </div>
             ))}
           </div>

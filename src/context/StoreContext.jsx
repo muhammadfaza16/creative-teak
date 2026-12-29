@@ -24,9 +24,9 @@ const DEFAULT_COMMENTS = [
     productId: 'nara-cabinet',
     authorName: 'Dina K.',
     authorRole: 'Custom Size',
-    body: 'Does the 88 cm lower clearance fit a TOTO dual-flush tank with a top push button?',
+    body: 'Apakah kolong bawah 88 cm cukup lega untuk kloset TOTO dual-flush dengan tombol tekan di atas tangki?',
     studioReply:
-      'Yes — standard TOTO tanks sit around 74–78 cm, leaving ~10 cm of comfortable hand clearance for the top flush button. If yours is taller, just send the measurement on WA and we will raise the legs.',
+      'Cukup lega, Bu Dina. Tangki TOTO standar tingginya sekitar 74–78 cm, jadi masih ada sisa sekitar 10 cm untuk tangan menekan tombol atas. Kalau tangki di rumah lebih tinggi, tinggal kirim ukurannya di WA nanti kakinya kami sesuaikan.',
     repliedAt: '2026-12-20T09:30:00Z',
     createdAt: '2026-12-20T08:15:00Z',
   },
@@ -35,11 +35,55 @@ const DEFAULT_COMMENTS = [
     productId: 'kala-nightstand',
     authorName: 'Bima Studio',
     authorRole: 'Interior Designer',
-    body: 'Clean proportion. Can we request a 28 cm width in Natural Oil for a compact master bedroom project in Kemang?',
+    body: 'Proporsinya rapi. Bisa custom lebar jadi 28 cm warna Natural untuk proyek kamar apartemen di Kemang?',
     studioReply:
-      'We can mill it down to 28 cm wide with the same pull-out tray mechanism. Production is 2–3 weeks in Jepara—feel free to send the project spec sheet via WhatsApp.',
+      'Bisa banget, Mas Bima. Lebar 28 cm tetap bisa pakai mekanisme tray tarik kayu yang sama. Estimasi pengerjaan 2–3 minggu di Jepara, silakan kirim spec proyeknya lewat WhatsApp.',
     repliedAt: '2026-12-22T06:40:00Z',
     createdAt: '2026-12-22T05:10:00Z',
+  },
+  {
+    id: 'seed-c3',
+    productId: 'krepyak-wardrobe',
+    authorName: 'Nadia P.',
+    authorRole: 'Custom Size',
+    body: 'Apakah sekat di dalam lemari bisa diubah jadi full rak lipat di kedua sisi tanpa gantungan baju?',
+    studioReply:
+      'Bisa, Mbak Nadia. Sebelum masuk finishing kami juga kirim foto mentahan bagian dalam lemari supaya tata raknya sesuai sebelum difinishing doff.',
+    repliedAt: '2026-12-24T08:20:00Z',
+    createdAt: '2026-12-24T07:05:00Z',
+  },
+  {
+    id: 'seed-c4',
+    productId: 'danish-multi-desk',
+    authorName: 'Arif W.',
+    authorRole: 'Question',
+    body: 'Apakah di bagian belakang kabinet atas bisa dibuatkan lubang kecil untuk kabel charger laptop & lampu meja?',
+    studioReply:
+      'Bisa tanpa biaya tambahan, Pak Arif. Tinggal infokan posisi lubang kabelnya (kiri/tengah/kanan) saat konfirmasi di WhatsApp.',
+    repliedAt: '2026-12-25T10:15:00Z',
+    createdAt: '2026-12-25T09:00:00Z',
+  },
+  {
+    id: 'seed-c5',
+    productId: 'safa-marwa-coffee-table',
+    authorName: 'Mentari S.',
+    authorRole: 'Question',
+    body: 'Boleh pesan meja yang besar saja (diameter 80 cm) tanpa meja samping yang tinggi?',
+    studioReply:
+      'Boleh sekali, Mbak Mentari. Keduanya bisa dipesan sepaket maupun satuan. Langsung chat via WhatsApp saja untuk rincian harga satuannya ya.',
+    repliedAt: '2026-12-26T06:50:00Z',
+    createdAt: '2026-12-26T05:30:00Z',
+  },
+  {
+    id: 'seed-c6',
+    productId: 'asher-bed-frame',
+    authorName: 'Arman H.',
+    authorRole: 'Question',
+    body: 'Tangga rumah kami agak sempit berbelok, apakah dipan ukuran Queen bisa masuk?',
+    studioReply:
+      'Aman sekali, Pak Arman. Dipan Asher dikirim sistem knock-down dengan baut baja kuat, jadi setiap bagian rangka dan headboard mudah dibawa naik tangga sempit maupun lift apartemen.',
+    repliedAt: '2026-12-27T04:10:00Z',
+    createdAt: '2026-12-27T03:00:00Z',
   },
 ]
 
@@ -49,7 +93,10 @@ function loadLocalComments() {
     const raw = window.localStorage.getItem(COMMENTS_LOCAL_KEY)
     if (!raw) return DEFAULT_COMMENTS
     const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : DEFAULT_COMMENTS
+    if (!Array.isArray(parsed)) return DEFAULT_COMMENTS
+    const ids = new Set(parsed.map((c) => c.id))
+    const missing = DEFAULT_COMMENTS.filter((c) => !ids.has(c.id))
+    return missing.length > 0 ? [...parsed, ...missing] : parsed
   } catch {
     return DEFAULT_COMMENTS
   }

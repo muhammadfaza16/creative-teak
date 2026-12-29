@@ -68,7 +68,7 @@ export default function CustomPage({ lang }) {
 
           <div className="two-col-grid">
             {copy.ways.map((way) => (
-              <div key={way.title} className="minimal-step-card">
+              <div key={way.title} className="polished-surface-card">
                 <h3 className="minimal-step-title">{way.title}</h3>
                 <p className="minimal-step-body">{way.body}</p>
               </div>
@@ -193,11 +193,16 @@ export default function CustomPage({ lang }) {
             </div>
           </div>
 
-          <div className="four-col-grid">
-            {copy.steps.map((step) => (
-              <div key={step.title} className="minimal-step-card">
-                <h3 className="minimal-step-title">{step.title}</h3>
-                <p className="minimal-step-body">{step.body}</p>
+          <div className="craft-princ-grid craft-princ-grid--4">
+            {copy.steps.map((step, i) => (
+              <div key={step.title} className="craft-princ-item">
+                <span className="craft-princ-num" aria-hidden="true">
+                  {i + 1}.
+                </span>
+                <div className="craft-princ-copy">
+                  <h3 className="craft-princ-title">{step.title}</h3>
+                  <p className="craft-princ-body">{step.body}</p>
+                </div>
               </div>
             ))}
           </div>

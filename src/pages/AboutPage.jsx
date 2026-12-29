@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CheckCircle2 } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
 import { ABOUT_PAGE_COPY } from '../data/pagesData'
 import { Link } from '../utils/router'
@@ -31,17 +31,48 @@ export default function AboutPage({ lang }) {
         </div>
       </section>
 
-      {/* Brand Name Origin Story Band ("Kenapa bernama rindurumah?") */}
+      {/* Brand Name Origin Story Band + Visual Craft Diptych */}
       {copy.nameOriginBody && (
         <section className="name-origin-band" aria-label={copy.nameOriginTitle}>
-          <div className="page-wrap name-origin-grid">
-            <div className="name-origin-left">
-              <span className="section-kicker">{copy.nameOriginKicker}</span>
-              <span className="name-origin-word">{copy.nameOriginWord}</span>
+          <div className="page-wrap">
+            <div className="name-origin-grid">
+              <div className="name-origin-left">
+                <span className="section-kicker">{copy.nameOriginKicker}</span>
+                <span className="name-origin-word">{copy.nameOriginWord}</span>
+              </div>
+              <div className="name-origin-right">
+                <h2 className="section-title-display">{copy.nameOriginTitle}</h2>
+                <p className="name-origin-body">{copy.nameOriginBody}</p>
+              </div>
             </div>
-            <div className="name-origin-right">
-              <h2 className="section-title-display">{copy.nameOriginTitle}</h2>
-              <p className="name-origin-body">{copy.nameOriginBody}</p>
+
+            <div className="about-craft-diptych">
+              <figure className="material-photo-tile">
+                <div className="material-photo-frame material-photo-frame--tall">
+                  <SmartImage
+                    src="/images/curated/krepyak-wardrobe-2.jpg"
+                    alt="Solid teak interior joinery"
+                  />
+                </div>
+                <figcaption>
+                  {lang === 'id'
+                    ? 'Kayu solid utuh hingga ke bagian dalam — bukan MDF atau tempelan'
+                    : 'Real solid teak inside and out — never hidden MDF'}
+                </figcaption>
+              </figure>
+              <figure className="material-photo-tile">
+                <div className="material-photo-frame material-photo-frame--tall">
+                  <SmartImage
+                    src="/images/curated/tama-ladder-2.jpg"
+                    alt="Hand-sanded matte oil teak grain"
+                  />
+                </div>
+                <figcaption>
+                  {lang === 'id'
+                    ? 'Finishing doff pori terbuka, diamplas halus secara manual'
+                    : 'Hand-sanded open-pore matte finish that lets grain breathe'}
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -61,8 +92,8 @@ export default function AboutPage({ lang }) {
         </div>
       </section>
 
-      {/* Objection-Driven Workshop Promise */}
-      <section className="editorial-section">
+      {/* Objection-Driven Workshop Promise — Crisp White Surface Cards */}
+      <section className="editorial-section editorial-section--tinted">
         <div className="page-wrap">
           <div className="section-head">
             <div className="section-title-group">
@@ -75,8 +106,11 @@ export default function AboutPage({ lang }) {
 
           <div className="two-col-grid">
             {copy.promises.map((item) => (
-              <article key={item.promise} className="promise-card">
-                <span className="promise-question">{item.q}</span>
+              <article key={item.promise} className="polished-surface-card">
+                <div className="promise-question-row">
+                  <CheckCircle2 size={15} />
+                  <span className="promise-question">{item.q}</span>
+                </div>
                 <h3 className="minimal-step-title">{item.promise}</h3>
                 <p className="minimal-step-body">{item.body}</p>
               </article>
