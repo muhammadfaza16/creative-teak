@@ -194,7 +194,7 @@ export default function ProductDetailPage({
                     ) : (
                       <SmartImage
                         src={slide.src}
-                        alt={`${item.name} — ${slide.label}`}
+                        alt={`${item.name}, ${slide.label}`}
                         priority={idx === 0}
                       />
                     )}
@@ -202,7 +202,7 @@ export default function ProductDetailPage({
                 ))}
               </div>
 
-              {/* Clean gallery stage — metadata stays cleanly in right column */}
+              {/* Clean gallery stage, metadata stays cleanly in right column */}
 
               {/* Carousel Prev / Next Arrows */}
               {totalSlides > 1 && (
@@ -286,7 +286,7 @@ export default function ProductDetailPage({
                     ) : (
                       <SmartImage
                         src={slide.src}
-                        alt={`${item.name} — ${slide.label}`}
+                        alt={`${item.name}, ${slide.label}`}
                         priority={idx === 0}
                       />
                     )}
@@ -645,7 +645,7 @@ export default function ProductDetailPage({
 
           <img
             src={currentSlide.src}
-            alt={`${item.name} — ${currentSlide.label}`}
+            alt={`${item.name}, ${currentSlide.label}`}
             className="lightbox-img"
             onClick={(e) => e.stopPropagation()}
           />

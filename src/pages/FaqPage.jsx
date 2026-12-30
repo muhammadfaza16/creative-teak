@@ -42,11 +42,7 @@ export default function FaqPage({ lang, t, onNotify }) {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={
-                lang === 'id'
-                  ? 'Cari pertanyaan (mis. peti kayu, custom, garansi)...'
-                  : 'Search questions (e.g. shipping, custom, warranty)...'
-              }
+              placeholder={lang === 'id' ? 'Cari FAQ' : 'Search FAQ'}
             />
             {query && (
               <button

@@ -97,8 +97,8 @@ export default function Header({
       <div className="announcement-bar announcement-bar--sticky">
         <span>
           {lang === 'id'
-            ? '100% Jati Solid Jepara · Gratis konsultasi ukuran & pengiriman peti kayu ke seluruh Indonesia'
-            : '100% Solid Jepara Teak · Free sizing consultation & wooden crate delivery across Indonesia'}
+            ? 'Dibuat di Jepara · Kamu setujui foto kayu mentah sebelum finishing'
+            : 'Made in Jepara · You approve raw-wood photos before finishing'}
         </span>
       </div>
 

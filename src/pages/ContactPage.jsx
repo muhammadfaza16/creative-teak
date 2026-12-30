@@ -44,7 +44,7 @@ export default function ContactPage({ lang, t }) {
         </div>
       </section>
 
-      {/* Direct Channels — Crisp Warm Paper Cards */}
+      {/* Direct Channels, Crisp Warm Paper Cards */}
       <section className="editorial-section editorial-section--tinted">
         <div className="page-wrap">
           <div className="visual-cards-3">
@@ -92,7 +92,7 @@ export default function ContactPage({ lang, t }) {
         </div>
       </section>
 
-      {/* How Ordering Works — Cursive Numerals Matching Homepage */}
+      {/* How Ordering Works, Cursive Numerals Matching Homepage */}
       <section className="editorial-section">
         <div className="page-wrap">
           <div className="section-head">

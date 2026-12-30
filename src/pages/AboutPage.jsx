@@ -56,8 +56,8 @@ export default function AboutPage({ lang }) {
                 </div>
                 <figcaption>
                   {lang === 'id'
-                    ? 'Kayu solid utuh hingga ke bagian dalam — bukan MDF atau tempelan'
-                    : 'Real solid teak inside and out — never hidden MDF'}
+                    ? 'Kayu solid utuh hingga ke bagian dalam, bukan MDF atau tempelan'
+                    : 'Real solid teak inside and out, never hidden MDF'}
                 </figcaption>
               </figure>
               <figure className="material-photo-tile">
@@ -92,7 +92,7 @@ export default function AboutPage({ lang }) {
         </div>
       </section>
 
-      {/* Objection-Driven Workshop Promise — Crisp White Surface Cards */}
+      {/* Objection-Driven Workshop Promise, Crisp White Surface Cards */}
       <section className="editorial-section editorial-section--tinted">
         <div className="page-wrap">
           <div className="section-head">

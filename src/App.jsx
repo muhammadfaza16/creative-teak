@@ -127,32 +127,32 @@ export default function App() {
     const brand = studio.brand || 'rindurumah'
     const nav = NAV_COPY[lang]
     if (route.page === 'admin') {
-      document.title = `Studio Admin — ${brand}`
+      document.title = `Studio Admin | ${brand}`
       return
     }
     if (route.page === 'catalog') {
-      document.title = `${nav.catalog} — ${brand}`
+      document.title = `${nav.catalog} | ${brand}`
       return
     }
     if (route.page === 'lookbook') {
-      document.title = `${nav.lookbook} — ${brand}`
+      document.title = `${nav.lookbook} | ${brand}`
       return
     }
     if (route.page === 'service-promise') {
-      document.title = `${nav.servicePromise} — ${brand}`
+      document.title = `${nav.servicePromise} | ${brand}`
       return
     }
     if (route.page === 'faq') {
-      document.title = `${nav.faq} — ${brand}`
+      document.title = `${nav.faq} | ${brand}`
       return
     }
     if (route.page === 'journal') {
       if (route.slug) {
         const art = JOURNAL_ARTICLES.find((a) => a.slug === route.slug)
         const title = art ? art.title[lang] || art.title.en : nav.journal
-        document.title = `${title} — ${brand}`
+        document.title = `${title} | ${brand}`
       } else {
-        document.title = `${nav.journal} — ${brand}`
+        document.title = `${nav.journal} | ${brand}`
       }
       return
     }
@@ -162,50 +162,50 @@ export default function App() {
         refund: nav.refundPolicy,
         terms: nav.termsPolicy,
       }
-      document.title = `${labels[route.policyKey] || 'Policy'} — ${brand}`
+      document.title = `${labels[route.policyKey] || 'Policy'} | ${brand}`
       return
     }
     if (route.page === 'type') {
       const ft = FURNITURE_TYPES.find((item) => item.slug === route.slug)
       const name = ft ? ft.name[lang] || ft.name.en : route.slug
-      document.title = `${name} — ${brand}`
+      document.title = `${name} | ${brand}`
       return
     }
     if (route.page === 'custom') {
-      document.title = `${nav.custom} — ${brand}`
+      document.title = `${nav.custom} | ${brand}`
       return
     }
     if (route.page === 'materials') {
-      document.title = `${nav.materials} — ${brand}`
+      document.title = `${nav.materials} | ${brand}`
       return
     }
     if (route.page === 'about') {
-      document.title = `${nav.about} — ${brand}`
+      document.title = `${nav.about} | ${brand}`
       return
     }
     if (route.page === 'reviews') {
-      document.title = `${nav.reviews} — ${brand}`
+      document.title = `${nav.reviews} | ${brand}`
       return
     }
     if (route.page === 'contact') {
-      document.title = `${nav.contact} — ${brand}`
+      document.title = `${nav.contact} | ${brand}`
       return
     }
     if (route.page === 'category') {
       const cat = categories.find((c) => c.slug === route.slug)
       const name = cat ? cat.name[lang] || cat.name.en : route.slug
-      document.title = `${name} — ${brand}`
+      document.title = `${name} | ${brand}`
       return
     }
     if (route.page === 'product') {
       const item = products.find((p) => p.id === route.id)
-      document.title = item ? `${item.name} — ${brand}` : `${brand}`
+      document.title = item ? `${item.name} | ${brand}` : `${brand}`
       return
     }
     document.title =
       lang === 'id'
-        ? `${brand} — Furnitur Jati Solid untuk Keseharian Rumah`
-        : `${brand} — Solid Teak Furniture for Everyday Living`
+        ? `${brand} | Furnitur Jati Solid untuk Keseharian Rumah`
+        : `${brand} | Solid Teak Furniture for Everyday Living`
   }, [route, lang, studio.brand, categories, products])
 
   const savedProducts = useMemo(

@@ -2543,7 +2543,140 @@
   color: var(--ink-muted);
 }
 
-/* ---------- 15. RESPONSIVE BREAKPOINTS ---------- */
+/* ---------- 15. UNSLOP POLISH PASS (heydamir/unslop) ---------- */
+/* Sentence-case labels & buttons (no shouty uppercase wide-tracking) */
+.nn-eyebrow,
+.nn-principles-kicker,
+.nn-guide-eyebrow,
+.nn-photo-credit,
+.nn-article-card-meta,
+.nn-btn-solid,
+.nn-btn-outline,
+.nn-seg-btn,
+.nn-guide-btn {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.nn-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--brand-walnut, #825c3c);
+}
+
+.nn-principles-kicker {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.nn-btn-solid,
+.nn-btn-outline {
+  padding: 12px 24px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.nn-seg-btn {
+  padding: 8px 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.nn-guide-btn {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.nn-photo-credit {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* Tabular figures for consistent price, rating, and dimension alignment */
+.nn-card-price,
+.card-price,
+.pdp-price,
+.nn-trust-score,
+.nn-shop-card-count,
+.nn-toolbar-count,
+.nn-saved-badge,
+.pdp-meta-dim {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet inline trust row instead of pill soup */
+.nn-trust-medals {
+  gap: 8px 12px;
+}
+
+.nn-trust-medal {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.nn-trust-sep {
+  color: rgba(29, 26, 22, 0.28);
+  font-size: 12px;
+}
+
+/* Tactile warm-cream hotspot tag (replaces frosted glass blur) */
+.photo-hotspot-pin {
+  background: rgba(255, 250, 240, 0.96);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(29, 26, 22, 0.14);
+  box-shadow: none;
+}
+
+/* Calm hover transitions — remove image scale jitter & floating button shadow */
+.nn-feature-photo:hover img,
+.nn-shop-card:hover .nn-shop-card-img img,
+.nn-review-card:hover .nn-review-photo img,
+.nn-article-card:hover .nn-article-img img,
+.lb-real-tile:hover img {
+  transform: none;
+}
+
+.nn-help-pill {
+  border: 1px solid rgba(29, 26, 22, 0.16);
+  box-shadow: none;
+}
+
+.nn-help-pill:hover {
+  transform: none;
+}
+
+/* 4px scale spacing tightening */
+.nn-hero {
+  padding: 40px 0 64px;
+}
+
+.nn-shop {
+  padding: 56px 0;
+}
+
+.nn-principles {
+  padding: 48px 0 56px;
+}
+
+.nn-lookbook,
+.nn-reviews,
+.nn-ideas {
+  padding: 64px 0;
+}
+
+.nn-newsletter {
+  padding: 56px 0;
+}
+
+/* ---------- 16. RESPONSIVE BREAKPOINTS ---------- */
 @media (max-width: 1024px) {
   .nn-product-grid,
   .lb-room-strip-grid,

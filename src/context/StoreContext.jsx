@@ -137,7 +137,11 @@ function resolveHeroSettings(remoteHero) {
   const isLegacySeed =
     remoteHero.stamp === 'LOOKBOOK 01 — 2026' ||
     remoteHero.stamp === 'LOOKBOOK 01 — JEPARA WORKSHOP' ||
-    String(remoteHero.title?.en || '').includes('minus the nostalgia')
+    String(remoteHero.title?.en || '').includes('minus the nostalgia') ||
+    String(remoteHero.sub?.id || '').includes('makin hangat rasanya setiap kali kamu pulang') ||
+    String(remoteHero.sub?.id || '').includes('warnanya makin matang seiring waktu') ||
+    String(remoteHero.sub?.id || '').includes('bagus di foto hari pertama') ||
+    String(remoteHero.sub?.id || '').includes('Garis bersih yang pas untuk ukuran rumah modern')
   if (isLegacySeed) return DEFAULT_HERO
   return { ...DEFAULT_HERO, ...remoteHero }
 }

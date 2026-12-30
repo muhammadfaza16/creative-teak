@@ -2,12 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
+  Camera,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   PackageCheck,
   ShieldCheck,
-  Sparkles,
   Star,
 } from 'lucide-react'
 import NewsletterStrip from '../components/NewsletterStrip'
@@ -131,35 +131,35 @@ export default function HomePage({ lang, t, onNotify }) {
       ? [
           {
             num: '1.',
-            title: 'Lebih awet bertahun-tahun',
-            body: 'Kayu jati solid bisa diamplas ulang, dirawat, dan diwariskan.',
+            title: 'Sama setiap kamu pulang',
+            body: 'Jati solid tidak menggelembung dan tidak mengelupas. Kursi yang sama puluhan tahun, warnanya makin hangat.',
           },
           {
             num: '2.',
-            title: 'Dibuat pas untuk ruangmu',
-            body: 'Bebas sesuaikan ukuran, tata rak, dan 7 warna finishing.',
+            title: 'Pas di ruangmu',
+            body: 'Ukuran ikut dindingmu. Garis bersih, kedalaman ramping, sudut membulat. Tidak ada yang menyesakkan.',
           },
           {
             num: '3.',
-            title: 'Lebih sehat untuk keluarga',
-            body: '100% kayu kering oven — nol MDF, nol bau lem kimia.',
+            title: 'Tidak ada yang disembunyikan',
+            body: 'Foto kayu mentah dikirim sebelum finishing. Kamu setuju dulu, baru kami lanjut.',
           },
         ]
       : [
           {
             num: '1.',
-            title: 'Lasts longer',
-            body: 'Real solid teak can be sanded, re-oiled, and repaired for decades.',
+            title: 'The same every time you come home',
+            body: 'Solid teak does not swell or peel. The same chair for decades, just warmer in color.',
           },
           {
             num: '2.',
-            title: 'Sized for your actual home',
-            body: 'Custom widths, clearances, and 7 open-pore wood finishes.',
+            title: 'Right for your room',
+            body: 'Sized to your wall. Clean lines, slim depth, softened corners. Nothing crowds you.',
           },
           {
             num: '3.',
-            title: 'Healthier for your family',
-            body: '100% oven-dried teak inside and out — zero MDF off-gassing.',
+            title: 'Nothing hidden',
+            body: 'Raw-wood photos before finishing. You approve first, then we continue.',
           },
         ]
 
@@ -168,27 +168,26 @@ export default function HomePage({ lang, t, onNotify }) {
 
   return (
     <main className="nn-home">
-      {/* 1. HERO — Asymmetric 2-Column Editorial Split on Warm Cream */}
+      {/* 1. HERO, Asymmetric 2-Column Editorial Split on Warm Cream */}
       <section id="top" className="nn-hero">
         <div className="page-wrap nn-hero-grid">
           <div className="nn-hero-copy">
             <span className="nn-eyebrow">
               {lang === 'id'
-                ? 'JATI SOLID JEPARA UNTUK RUMAH INDONESIA'
-                : 'JEPARA SOLID TEAK FOR INDONESIAN HOMES'}
+                ? 'Jati Jepara, tanpa ukiran berat'
+                : 'Jepara teak, without the heavy carving'}
             </span>
 
             <h1 className="nn-hero-title">
               {lang === 'id' ? (
                 <>
-                  Furnitur jati solid yang{' '}
-                  <span className="nn-script-accent">bikin rindu pulang,</span> dibuat untuk
-                  bertahan lama.
+                  Dibuat supaya kamu{' '}
+                  <span className="nn-script-accent">kangen pulang</span>
                 </>
               ) : (
                 <>
-                  Solid teak furniture for{' '}
-                  <span className="nn-script-accent">every day,</span> made to last for years.
+                  Made so you{' '}
+                  <span className="nn-script-accent">miss home</span>
                 </>
               )}
             </h1>
@@ -199,14 +198,14 @@ export default function HomePage({ lang, t, onNotify }) {
               <Link to="/catalog" className="nn-btn-solid">
                 {t.heroCta}
               </Link>
-              <Link to="/lookbook" className="nn-btn-outline">
-                {lang === 'id' ? 'Filosofi kami' : 'Our philosophy'}
+              <Link to="/about" className="nn-btn-outline">
+                {lang === 'id' ? 'Kenapa bernama rindurumah' : 'Why we are called rindurumah'}
               </Link>
             </div>
           </div>
 
           <div className="nn-hero-media">
-            <Link to="/custom" className="nn-feature-photo nn-feature-photo--hero">
+            <Link to="/product/sora-modular-sideboard" className="nn-feature-photo nn-feature-photo--hero">
               <SmartImage
                 src={hero.image || '/images/hero-credenza.jpg'}
                 alt={hero.caption?.[lang] || hero.caption?.en || 'rindurumah solid teak'}
@@ -215,34 +214,36 @@ export default function HomePage({ lang, t, onNotify }) {
               <span className="photo-hotspot-pin">
                 <span className="photo-hotspot-dot" aria-hidden="true" />
                 <span className="photo-hotspot-tag">
-                  <span>Sora Fluted Credenza</span>
+                  <span>Sora Stackable Modular Sideboard</span>
                   <span className="photo-hotspot-cta">
-                    {lang === 'id' ? 'Custom →' : 'Custom →'}
+                    {lang === 'id' ? 'Lihat →' : 'Shop →'}
                   </span>
                 </span>
               </span>
             </Link>
             <div className="nn-photo-credit">
-              <span>RINDURUMAH REAL HOMES · @RINDURUMAH.ID</span>
+              <span>Rindurumah Real Homes · @rindurumah.id</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. SHOP CATEGORY CAROUSEL — BY TYPE / BY ROOM Toggle + Horizontal Track */}
+      {/* 2. SHOP CATEGORY CAROUSEL, BY TYPE / BY ROOM Toggle + Horizontal Track */}
       <section className="nn-shop" aria-label={lang === 'id' ? 'Jelajahi koleksi' : 'Shop'}>
         <div className="page-wrap">
           <div className="nn-shop-head">
             <div className="nn-heading-stack">
-              <span className="nn-eyebrow">{lang === 'id' ? 'KOLEKSI' : 'SHOP'}</span>
+              <span className="nn-eyebrow">
+                {lang === 'id' ? 'Satu sudut dulu' : 'One corner first'}
+              </span>
               <h2 className="nn-section-heading">
                 {lang === 'id' ? (
                   <>
-                    Temukan <span className="nn-script-accent">yang kamu butuhkan</span>
+                    Mulai dari <span className="nn-script-accent">sudut favoritmu</span>
                   </>
                 ) : (
                   <>
-                    Find <span className="nn-script-accent">what you need</span>
+                    Start with <span className="nn-script-accent">your favorite corner</span>
                   </>
                 )}
               </h2>
@@ -260,7 +261,7 @@ export default function HomePage({ lang, t, onNotify }) {
                     carouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
                   }}
                 >
-                  {lang === 'id' ? 'PER TIPE' : 'BY TYPE'}
+                  {lang === 'id' ? 'Per tipe' : 'By type'}
                 </button>
                 <button
                   type="button"
@@ -272,7 +273,7 @@ export default function HomePage({ lang, t, onNotify }) {
                     carouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
                   }}
                 >
-                  {lang === 'id' ? 'PER RUANGAN' : 'BY ROOM'}
+                  {lang === 'id' ? 'Per ruangan' : 'By room'}
                 </button>
               </div>
 
@@ -320,12 +321,16 @@ export default function HomePage({ lang, t, onNotify }) {
         </div>
       </section>
 
-      {/* 3. PRINCIPLES STRIP — Ultra-Compact 3-Column Manifesto on Cream */}
+      {/* 3. PRINCIPLES STRIP, Ultra-Compact 3-Column Manifesto on Cream */}
       <section className="nn-principles" aria-label={t.craftHeading}>
         <div className="page-wrap">
           <Link to="/materials" className="nn-principles-kicker">
-            <span>{lang === 'id' ? 'KENAPA KAYU JATI SOLID' : 'WHY SOLID TEAK'}</span>
-            <ArrowRight size={13} />
+            <span>
+              {lang === 'id'
+                ? 'Tiga janji kami'
+                : 'Three promises'}
+            </span>
+            <ArrowRight size={14} />
           </Link>
 
           <div className="nn-principles-grid">
@@ -344,19 +349,19 @@ export default function HomePage({ lang, t, onNotify }) {
         </div>
       </section>
 
-      {/* 4. THE LOOKBOOK TEASER — Full-Bleed Warm Sand Split */}
+      {/* 4. THE LOOKBOOK TEASER, Full-Bleed Warm Sand Split */}
       <section className="nn-lookbook" aria-label={dayCopy.title}>
         <div className="page-wrap nn-lookbook-grid">
           <div className="nn-lookbook-copy">
-            <span className="nn-eyebrow">{lang === 'id' ? 'LOOKBOOK' : 'THE LOOKBOOK'}</span>
+            <span className="nn-eyebrow">{lang === 'id' ? 'Lookbook' : 'The lookbook'}</span>
             <h2 className="nn-section-heading nn-lookbook-heading">
               {lang === 'id' ? (
                 <>
-                  Seharian <span className="nn-script-accent">di rumah</span>
+                  Yang dirindukan itu <span className="nn-script-accent">hal-hal kecil</span>
                 </>
               ) : (
                 <>
-                  A day <span className="nn-script-accent">at home</span>
+                  What you miss is <span className="nn-script-accent">the small things</span>
                 </>
               )}
             </h2>
@@ -389,7 +394,7 @@ export default function HomePage({ lang, t, onNotify }) {
 
             <div className="nn-lookbook-cta-row">
               <Link to="/lookbook" className="nn-btn-solid">
-                {lang === 'id' ? 'Buka lookbook' : 'Read the lookbook'}
+                {lang === 'id' ? 'Baca lookbook' : 'Read the lookbook'}
               </Link>
             </div>
           </div>
@@ -413,28 +418,26 @@ export default function HomePage({ lang, t, onNotify }) {
               </span>
             </Link>
             <div className="nn-photo-credit">
-              <span>
-                RINDURUMAH REAL HOMES · {activeMoment.time.toUpperCase()}
-              </span>
+              <span>Rindurumah Real Homes · {activeMoment.time}</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 5. CUSTOMER REVIEWS — Light Off-White Band with Trust Bar + 3-Card Photo Carousel */}
+      {/* 5. CUSTOMER REVIEWS, Light Off-White Band with Trust Bar + 3-Card Photo Carousel */}
       <section className="nn-reviews" aria-label={revCopy.title}>
         <div className="page-wrap">
           <div className="nn-reviews-head">
             <div className="nn-heading-stack">
-              <span className="nn-eyebrow">{lang === 'id' ? 'TESTIMONI' : 'REVIEWS'}</span>
+              <span className="nn-eyebrow">{lang === 'id' ? 'Di rumah nyata' : 'Real homes'}</span>
               <h2 className="nn-section-heading">
                 {lang === 'id' ? (
                   <>
-                    Cerita dari <span className="nn-script-accent">rumah klien</span>
+                    Sudah menemani <span className="nn-script-accent">140+ rumah</span>
                   </>
                 ) : (
                   <>
-                    What our <span className="nn-script-accent">customers say</span>
+                    In <span className="nn-script-accent">140+ homes</span> so far
                   </>
                 )}
               </h2>
@@ -455,23 +458,25 @@ export default function HomePage({ lang, t, onNotify }) {
               <span className="nn-trust-score">
                 <strong>{revCopy.ratingScore}</strong> ·{' '}
                 {lang === 'id'
-                  ? '140+ pengiriman terverifikasi'
-                  : '140+ verified deliveries'}
+                  ? '140+ pengiriman peti kayu'
+                  : '140+ crated deliveries'}
               </span>
             </div>
 
             <div className="nn-trust-medals">
               <span className="nn-trust-medal">
                 <ShieldCheck size={14} />
-                <span>{lang === 'id' ? '100% Jati Solid' : '100% Solid Teak'}</span>
+                <span>{lang === 'id' ? 'Tanpa MDF tersembunyi' : 'Zero hidden MDF'}</span>
               </span>
+              <span className="nn-trust-sep" aria-hidden="true">·</span>
               <span className="nn-trust-medal">
-                <Sparkles size={14} />
-                <span>{lang === 'id' ? 'Cek Foto Mentahan' : 'Raw-Wood Checked'}</span>
+                <Camera size={14} />
+                <span>{lang === 'id' ? 'Cek kayu mentah dulu' : 'Approve raw wood first'}</span>
               </span>
+              <span className="nn-trust-sep" aria-hidden="true">·</span>
               <span className="nn-trust-medal">
                 <PackageCheck size={14} />
-                <span>{lang === 'id' ? 'Kirim Peti Kayu' : 'Crated Delivery'}</span>
+                <span>{lang === 'id' ? 'Garansi struktur 1 tahun' : '1-year structural warranty'}</span>
               </span>
             </div>
           </div>
@@ -498,7 +503,7 @@ export default function HomePage({ lang, t, onNotify }) {
                     >
                       <SmartImage
                         src={rev.photo}
-                        alt={`${rev.productName} — ${rev.author}`}
+                        alt={`${rev.productName}, ${rev.author}`}
                       />
                     </Link>
                   )}
@@ -537,12 +542,12 @@ export default function HomePage({ lang, t, onNotify }) {
         </div>
       </section>
 
-      {/* 6. IDEAS / EDITORIAL GRID — 3-Column Mixed Feature Grid on Cream */}
+      {/* 6. IDEAS / EDITORIAL GRID, 3-Column Mixed Feature Grid on Cream */}
       <section className="nn-ideas" aria-label={journalCopy.kicker}>
         <div className="page-wrap">
           <div className="nn-ideas-head">
             <div className="nn-heading-stack">
-              <span className="nn-eyebrow">{lang === 'id' ? 'CATATAN' : 'IDEAS'}</span>
+              <span className="nn-eyebrow">{lang === 'id' ? 'Catatan' : 'Notes'}</span>
               <h2 className="nn-section-heading">
                 {journalCopy.titleStart}
                 <span className="nn-script-accent">{journalCopy.titleScript}</span>
@@ -587,7 +592,7 @@ export default function HomePage({ lang, t, onNotify }) {
         </div>
       </section>
 
-      {/* 7. CLOSING LEAD-CAPTURE STRIP — Asymmetric 2-Column on Ivory */}
+      {/* 7. CLOSING LEAD-CAPTURE STRIP, Asymmetric 2-Column on Ivory */}
       <NewsletterStrip lang={lang} variant="split" onNotify={onNotify} />
     </main>
   )

@@ -58,35 +58,35 @@ export default function LookbookPage({ lang, t, onNotify }) {
       ? [
           {
             num: '1.',
-            title: 'Kayu solid di atas kayu tempelan, selalu',
-            body: 'Jati tua kering oven luar-dalam agar tetap kokoh, bisa dirawat ulang, dan tidak menggelembung di iklim tropis.',
+            title: 'Sama setiap kamu pulang',
+            body: 'Jati solid tidak menggelembung dan tidak mengelupas. Kursi yang sama puluhan tahun, warnanya makin hangat.',
           },
           {
             num: '2.',
-            title: 'Dibuat pas untuk ruangmu',
-            body: 'Setiap ukuran, tata rak, dan warna finishing bisa disesuaikan dengan sudut rumah yang sebenarnya.',
+            title: 'Pas di ruangmu',
+            body: 'Ukuran ikut dindingmu. Garis bersih, kedalaman ramping, sudut membulat. Tidak ada yang menyesakkan.',
           },
           {
             num: '3.',
-            title: 'Lebih sehat untuk udara rumah',
-            body: 'Tanpa MDF dan lem sintetis berbau tajam di kamar tidur ber-AC tertutup.',
+            title: 'Tidak ada yang disembunyikan',
+            body: 'Foto kayu mentah dikirim sebelum finishing. Kamu setuju dulu, baru kami lanjut.',
           },
         ]
       : [
           {
             num: '1.',
-            title: 'Solid over manmade wood, every time',
-            body: 'Oven-dried aged teak inside and out so every piece can be sanded, oiled, and kept for decades.',
+            title: 'The same every time you come home',
+            body: 'Solid teak does not swell or peel. The same chair for decades, just warmer in color.',
           },
           {
             num: '2.',
-            title: 'Built to fit your actual walls',
-            body: 'Resize widths, heights, or leg clearances directly at our Jepara bench with zero compromise.',
+            title: 'Right for your room',
+            body: 'Sized to your wall. Clean lines, slim depth, softened corners. Nothing crowds you.',
           },
           {
             num: '3.',
-            title: 'Healthier for your family',
-            body: 'Zero formaldehyde-heavy MDF or particleboard fumes lingering in closed air-conditioned rooms.',
+            title: 'Nothing hidden',
+            body: 'Raw-wood photos before finishing. You approve first, then we continue.',
           },
         ]
 
@@ -315,7 +315,7 @@ export default function LookbookPage({ lang, t, onNotify }) {
               >
                 <SmartImage
                   src={rev.photo}
-                  alt={`${rev.productName} — ${rev.author}`}
+                  alt={`${rev.productName}, ${rev.author}`}
                 />
                 <span className="lb-real-overlay">
                   <strong>{rev.productName}</strong>

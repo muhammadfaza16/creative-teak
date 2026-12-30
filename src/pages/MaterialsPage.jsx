@@ -49,7 +49,7 @@ export default function MaterialsPage({ lang }) {
         </div>
       </section>
 
-      {/* Seven Matte Teak Finishes — Tactile Specimen Cards */}
+      {/* Seven Matte Teak Finishes, Tactile Specimen Cards */}
       <section className="editorial-section editorial-section--tinted">
         <div className="page-wrap">
           <div className="section-head">

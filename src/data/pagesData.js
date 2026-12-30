@@ -14,7 +14,7 @@ export const NAV_COPY = {
     about: 'About Us',
     contact: 'Contact',
     search: 'Search',
-    searchPlaceholder: 'Search furniture, rooms, or guides...',
+    searchPlaceholder: 'Search furniture or rooms',
     viewAllCatalog: 'View all pieces',
     menu: 'Menu',
     closeMenu: 'Close',
@@ -43,7 +43,7 @@ export const NAV_COPY = {
     about: 'Tentang Kami',
     contact: 'Kontak',
     search: 'Cari',
-    searchPlaceholder: 'Cari furnitur, ruangan, atau panduan...',
+    searchPlaceholder: 'Cari furnitur atau ruangan',
     viewAllCatalog: 'Lihat semua produk',
     menu: 'Menu',
     closeMenu: 'Tutup',
@@ -64,12 +64,12 @@ export const DAY_AT_HOME_COPY = {
     kicker: 'The rindurumah lookbook',
     title: 'From morning coffee to coming home',
     subtitle:
-      'Missing home always comes down to small routines: breakfast at the dining table, tidy focus hours at midday, unwinding when you walk back through the door, and a calm bedroom at night.',
+      'Not the walls. The same chair, the table where morning coffee sits, the bedroom lamp at ten at night.',
     moments: [
       {
         time: 'Morning · Dining',
-        headline: 'Coffee before the day begins',
-        body: 'Thick solid teak tables built for everyday meals, easy to wipe after morning coffee, toast, and sambal.',
+        headline: 'The table for morning coffee',
+        body: 'Thick teak top, matte finish that wipes clean. Spilled coffee? Just wipe it.',
         image: '/images/curated/o-dining-1.jpg',
         productId: 'o-round-dining-set',
         productName: 'O Round 4-Seater Dining Set',
@@ -77,8 +77,8 @@ export const DAY_AT_HOME_COPY = {
       },
       {
         time: 'Midday · Work & Living',
-        headline: 'Quiet focus, tidy corners',
-        body: 'Compact vertical desks and slim shelving that hold laptops and books without crowding your living space.',
+        headline: 'A work corner that stays tidy',
+        body: 'Drawers and shelves in one 100 × 50 cm frame. Done working, everything goes away.',
         image: '/images/curated/danish-desk-1.jpg',
         productId: 'danish-multi-desk',
         productName: 'Danish Ladder Multi-Desk',
@@ -86,8 +86,8 @@ export const DAY_AT_HOME_COPY = {
       },
       {
         time: 'Evening · Returning Home',
-        headline: 'The warmth you missed all day',
-        body: 'Rounded kid-safe coffee tables and warm solid teak accents that greet you the moment you set your bag down.',
+        headline: 'The first seat after you get home',
+        body: 'A round table with no sharp corners, and teak that feels warm under your hand.',
         image: '/images/curated/safa-marwa-1.jpg',
         productId: 'safa-marwa-coffee-table',
         productName: 'Safa Marwa 2-in-1 Coffee Table',
@@ -95,8 +95,8 @@ export const DAY_AT_HOME_COPY = {
       },
       {
         time: 'Night · Bedroom',
-        headline: 'Restful, solid, zero clutter',
-        body: 'Silent solid-teak bed frames, breathable krepyak closets, and flip-top desks that close flat before sleep.',
+        headline: 'A room settled before sleep',
+        body: 'A bed that never creaks. A louvered wardrobe that keeps clothes fresh.',
         image: '/images/curated/krepyak-wardrobe-1.jpg',
         productId: 'krepyak-wardrobe',
         productName: 'Krepyak 2-Door Wardrobe',
@@ -109,12 +109,12 @@ export const DAY_AT_HOME_COPY = {
     kicker: 'Cerita rindurumah',
     title: 'Dari pagi sampai pulang malam',
     subtitle:
-      'Rasa rindu rumah selalu berawal dari kebiasaan kecil: kopi pagi di meja makan, fokus bekerja di sudut yang rapi, melepas penat saat baru pulang, hingga kamar tenang sebelum tidur.',
+      'Bukan temboknya. Yang dirindukan itu kursi yang sama, meja tempat kopi pagi, dan lampu kamar jam sepuluh malam.',
     moments: [
       {
         time: 'Pagi · Ruang Makan',
-        headline: 'Kopi pagi sebelum berangkat',
-        body: 'Meja jati solid tebal yang siap dipakai harian, gampang dilap bersih setelah kopi, sarapan, hingga sambal.',
+        headline: 'Meja tempat kopi pagi',
+        body: 'Daun jati tebal, finishing doff yang gampang dilap. Kopi tumpah? Lap saja.',
         image: '/images/curated/o-dining-1.jpg',
         productId: 'o-round-dining-set',
         productName: 'O Round 4-Seater Dining Set',
@@ -122,8 +122,8 @@ export const DAY_AT_HOME_COPY = {
       },
       {
         time: 'Siang · Kerja & Ruang Tamu',
-        headline: 'Fokus bekerja, sudut tetap lega',
-        body: 'Meja kerja vertikal dan rak ramping yang menampung laptop dan buku tanpa bikin ruang keluarga terasa penuh.',
+        headline: 'Sudut kerja yang tidak berantakan',
+        body: 'Laci dan rak dalam satu rangka 100 × 50 cm. Selesai kerja, semua masuk.',
         image: '/images/curated/danish-desk-1.jpg',
         productId: 'danish-multi-desk',
         productName: 'Danish Ladder Multi-Desk',
@@ -131,8 +131,8 @@ export const DAY_AT_HOME_COPY = {
       },
       {
         time: 'Sore · Pulang ke Rumah',
-        headline: 'Hangatnya ruang saat baru pulang',
-        body: 'Meja tamu bulat ramah anak dan sentuhan kayu jati hangat yang langsung menyambut begitu kamu melepas lelah.',
+        headline: 'Tempat duduk pertama setelah pulang',
+        body: 'Meja bulat tanpa sudut tajam, dan jati yang hangat di tangan.',
         image: '/images/curated/safa-marwa-1.jpg',
         productId: 'safa-marwa-coffee-table',
         productName: 'Safa Marwa 2-in-1 Coffee Table',
@@ -140,8 +140,8 @@ export const DAY_AT_HOME_COPY = {
       },
       {
         time: 'Malam · Kamar Tidur',
-        headline: 'Kamar tenang, rapi tanpa sesak',
-        body: 'Dipan jati solid tanpa bunyi, lemari krepyak yang menjaga baju tetap segar, dan meja rias lipat rata sebelum tidur.',
+        headline: 'Kamar yang tenang sebelum tidur',
+        body: 'Dipan yang tidak berderit. Lemari krepyak yang bikin baju tidak apek.',
         image: '/images/curated/krepyak-wardrobe-1.jpg',
         productId: 'krepyak-wardrobe',
         productName: 'Krepyak 2-Door Wardrobe',
@@ -210,7 +210,7 @@ export const CUSTOM_PAGE_COPY = {
       {
         num: '02',
         title: 'Send us your own reference',
-        body: 'Found a photo you love or sketched something on paper? Share the image plus a quick photo of where it’ll sit — even rough phone measurements are enough to start.',
+        body: 'Found a photo you love or sketched something on paper? Share the image plus a quick photo of where it’ll sit, even rough phone measurements are enough to start.',
       },
     ],
     stepsHeading: 'From idea to your home',
@@ -238,14 +238,14 @@ export const CUSTOM_PAGE_COPY = {
     ],
     goodToKnowTitle: 'Good to know before you confirm',
     goodToKnowItems: [
-      'Quotes are completely free and non-committal — feel free to compare and take your time.',
+      'Quotes are completely free and non-committal, feel free to compare and take your time.',
       'Adjusting the size of an existing catalog piece usually adds only a modest workshop difference, not double the price.',
       'Because custom timber is cut specifically for your home, orders cannot be cancelled once production starts after DP.',
     ],
     builderKicker: 'Quick quote',
     builderTitle: 'Tell us what you have in mind',
     builderSub:
-      'Fill in the essentials below — it opens WhatsApp with a clear brief ready for our Jepara workshop team.',
+      'Fill in the essentials below, it opens WhatsApp with a clear brief ready for our Jepara workshop team.',
     fieldRoom: 'Room',
     fieldType: 'What are we making?',
     fieldTypePlaceholder: 'e.g. 200 cm TV credenza, 6-seater dining table, over-toilet cabinet',
@@ -287,7 +287,7 @@ export const CUSTOM_PAGE_COPY = {
     kicker: 'Pesan custom',
     title: 'Dibuat pas mengikuti sudut rumahmu.',
     subtitle:
-      'Sesuaikan ukuran model di katalog agar masuk rapi di dinding rumah, atau kirim foto referensi yang kamu suka. Cukup info bahan dan perkiraan ukurannya — tanya harga dulu gratis, tanpa wajib pesan.',
+      'Sesuaikan ukuran model di katalog agar masuk rapi di dinding rumah, atau kirim foto referensi yang kamu suka. Cukup info bahan dan perkiraan ukurannya, tanya harga dulu gratis, tanpa wajib pesan.',
     waysKicker: 'Dua cara mulai',
     waysTitle: 'Cara paling mudah mulai pesan custom',
     ways: [
@@ -299,7 +299,7 @@ export const CUSTOM_PAGE_COPY = {
       {
         num: '02',
         title: 'Kirim referensi atau sketsa sendiri',
-        body: 'Punya foto inspirasi atau coretan ukuran di kertas? Kirim saja fotonya bersama sudut ruanganmu — ukuran perkiraan sudah cukup untuk kami buatkan estimasi.',
+        body: 'Punya foto inspirasi atau coretan ukuran di kertas? Kirim saja fotonya bersama sudut ruanganmu, ukuran perkiraan sudah cukup untuk kami buatkan estimasi.',
       },
     ],
     stepsHeading: 'Dari diskusi sampai ke rumahmu',
@@ -327,14 +327,14 @@ export const CUSTOM_PAGE_COPY = {
     ],
     goodToKnowTitle: 'Yang perlu diketahui sebelum konfirmasi',
     goodToKnowItems: [
-      'Tanya estimasi harga sepenuhnya gratis — santai saja untuk diskusi dan bandingkan dulu.',
+      'Tanya estimasi harga sepenuhnya gratis, santai saja untuk diskusi dan bandingkan dulu.',
       'Menyesuaikan ukuran dari model katalog biasanya hanya menambah selisih wajar sesuai kebutuhan kayu.',
       'Karena kayu dipotong khusus mengikuti ukuran rumahmu, pesanan custom tidak dapat dibatalkan setelah DP masuk produksi.',
     ],
     builderKicker: 'Brief singkat',
     builderTitle: 'Ceritakan kebutuhan ruangmu',
     builderSub:
-      'Isi detail singkat di bawah — langsung terbuka di WhatsApp dengan format pesan yang rapi untuk tim workshop kami.',
+      'Isi detail singkat di bawah, langsung terbuka di WhatsApp dengan format pesan yang rapi untuk tim workshop kami.',
     fieldRoom: 'Ruangan',
     fieldType: 'Mau buat furnitur apa?',
     fieldTypePlaceholder: 'Mis. Meja TV 200 cm, meja makan 6 kursi, kabinet atas kloset',
@@ -379,15 +379,15 @@ export const MATERIALS_PAGE_COPY = {
     kicker: 'Materials & care',
     title: 'Real wood grows familiar with time.',
     subtitle:
-      'Solid teak isn’t printed plastic — it breathes, warms gently in colour, and keeps your home’s air cleaner than glued MDF. Here’s everything honest to know about finishes, fabrics, and everyday care.',
+      'Solid teak isn’t printed plastic, it breathes, warms gently in colour, and keeps your home’s air cleaner than glued MDF. Here’s everything honest to know about finishes, fabrics, and everyday care.',
     finishesKicker: 'Wood finishes',
     finishesTitle: 'Smooth open-pore teak tones',
     finishesNote:
-      'Every piece is hand-sanded and sealed matte — never drowned in shiny lacquer that hides the wood or peels off years later.',
+      'Every piece is hand-sanded and sealed matte, never drowned in shiny lacquer that hides the wood or peels off years later.',
     patinaKicker: 'Natural maturation',
     patinaTitle: 'How solid teak changes over time',
     patinaBody:
-      'Real aged teak is rich in natural wood oil — that’s why it resists termites and bathroom humidity so well. It’s also why solid white paint can yellow on teak over time, while Clear Coat or Walnut B finishes naturally deepen into a richer honey amber after a few months in your home.',
+      'Real aged teak is rich in natural wood oil, that’s why it resists termites and bathroom humidity so well. It’s also why solid white paint can yellow on teak over time, while Clear Coat or Walnut B finishes naturally deepen into a richer honey amber after a few months in your home.',
     patinaStages: [
       { step: 'Day 1', label: 'Freshly sanded & sealed', tone: '#D2B081' },
       { step: '3–6 Months', label: 'Settles into warm honey', tone: '#BC8348' },
@@ -407,7 +407,7 @@ export const MATERIALS_PAGE_COPY = {
         feel: 'Soft, cozy, textured',
         petFriendly: 'Moderate',
         care: 'Zip-off dry clean or gentle vacuum',
-        desc: 'Warm looped weave that softens clean teak lines — pairs naturally with Natural, Walnut B, or Dark Brown.',
+        desc: 'Warm looped weave that softens clean teak lines, pairs naturally with Natural, Walnut B, or Dark Brown.',
       },
       {
         name: 'Natural Linen',
@@ -415,7 +415,7 @@ export const MATERIALS_PAGE_COPY = {
         feel: 'Cool, breathable, relaxed',
         petFriendly: 'Moderate',
         care: 'Cold gentle wash or spot clean',
-        desc: 'Stays cool to sit on even during warm Indonesian afternoons — ideal for everyday lounge seating.',
+        desc: 'Stays cool to sit on even during warm Indonesian afternoons, ideal for everyday lounge seating.',
       },
       {
         name: 'Performance Velvet',
@@ -439,7 +439,7 @@ export const MATERIALS_PAGE_COPY = {
         feel: 'Smooth, warm, wipe-clean',
         petFriendly: 'High',
         care: 'Wipe clean with a damp cloth',
-        desc: 'Fuss-free choice for homes with toddlers or busy dining corners — smooth matte with zero plastic shine.',
+        desc: 'Fuss-free choice for homes with toddlers or busy dining corners, smooth matte with zero plastic shine.',
       },
     ],
     careKicker: 'Everyday care',
@@ -468,15 +468,15 @@ export const MATERIALS_PAGE_COPY = {
     kicker: 'Material & perawatan',
     title: 'Kayu asli, makin akrab seiring waktu.',
     subtitle:
-      'Kayu jati solid bukan laminasi cetak — seratnya hidup, warnanya makin hangat saat dipakai, dan lebih aman untuk udara ruangan dibanding MDF berlem kimia. Ini panduan ringkas soal finishing, kain, dan perawatannya.',
+      'Kayu jati solid bukan laminasi cetak, seratnya hidup, warnanya makin hangat saat dipakai, dan lebih aman untuk udara ruangan dibanding MDF berlem kimia. Ini panduan ringkas soal finishing, kain, dan perawatannya.',
     finishesKicker: 'Pilihan warna kayu',
     finishesTitle: 'Finishing jati pori terbuka',
     finishesNote:
-      'Setiap unit diamplas manual dan dilapis doff halus — bukan pernis kilap tebal yang menutupi serat kayu dan mudah terkelupas.',
+      'Setiap unit diamplas manual dan dilapis doff halus, bukan pernis kilap tebal yang menutupi serat kayu dan mudah terkelupas.',
     patinaKicker: 'Karakter alami jati',
     patinaTitle: 'Perubahan warna alami seiring pemakaian',
     patinaBody:
-      'Kayu jati tua asli kaya minyak alami — itulah sebabnya jati tahan rayap dan uap kamar mandi. Karena minyak alami ini pula, cat duco putih solid rentan menguning di atas jati, sementara warna Clear Coat atau Walnut B justru makin hangat dan matang setelah beberapa bulan dipakai.',
+      'Kayu jati tua asli kaya minyak alami, itulah sebabnya jati tahan rayap dan uap kamar mandi. Karena minyak alami ini pula, cat duco putih solid rentan menguning di atas jati, sementara warna Clear Coat atau Walnut B justru makin hangat dan matang setelah beberapa bulan dipakai.',
     patinaStages: [
       { step: 'Hari 1', label: 'Baru selesai diamplas', tone: '#D2B081' },
       { step: '3–6 Bulan', label: 'Mulai matang ke rona madu', tone: '#BC8348' },
@@ -496,7 +496,7 @@ export const MATERIALS_PAGE_COPY = {
         feel: 'Empuk, hangat, bertekstur',
         petFriendly: 'Sedang',
         care: 'Lepas sarung untuk dry-clean atau vakum halus',
-        desc: 'Tekstur anyaman lembut yang melembutkan garis tegas jati — cocok dengan Natural, Walnut B, maupun Dark Brown.',
+        desc: 'Tekstur anyaman lembut yang melembutkan garis tegas jati, cocok dengan Natural, Walnut B, maupun Dark Brown.',
       },
       {
         name: 'Linen Natural',
@@ -504,7 +504,7 @@ export const MATERIALS_PAGE_COPY = {
         feel: 'Adem, ringan, santai',
         petFriendly: 'Sedang',
         care: 'Cuci lembut air dingin atau spot clean',
-        desc: 'Tetap terasa adem diduduki di siang hari yang hangat — paling enak untuk kursi santai harian.',
+        desc: 'Tetap terasa adem diduduki di siang hari yang hangat, paling enak untuk kursi santai harian.',
       },
       {
         name: 'Performance Velvet',
@@ -528,7 +528,7 @@ export const MATERIALS_PAGE_COPY = {
         feel: 'Halus, hangat, tinggal lap',
         petFriendly: 'Tinggi',
         care: 'Cukup dilap pakai kain lembap',
-        desc: 'Pilihan paling praktis untuk rumah dengan balita — tampilan doff halus tanpa kilap plastik.',
+        desc: 'Pilihan paling praktis untuk rumah dengan balita, tampilan doff halus tanpa kilap plastik.',
       },
     ],
     careKicker: 'Perawatan harian',
@@ -560,14 +560,14 @@ export const ABOUT_PAGE_COPY = {
     kicker: 'Our story',
     title: 'Built for the feeling\nof coming home.',
     lead:
-      'We named ourselves rindurumah, Indonesian for "longing for home," because good furniture should quietly pull you back to your own space at the end of a long day.',
+      'Rindurumah means missing home. What people miss is rarely the building. It is the same chair, the table where morning coffee sits, a quiet bedroom. That is what we make.',
     nameOriginKicker: 'Our name',
     nameOriginWord: 'rindu · rumah',
     nameOriginTitle: 'What does rindurumah mean?',
     nameOriginBody:
-      'A home you miss isn’t made by glossy showpieces or passing trends. It’s shaped by familiar surfaces you touch every day: the dining table where mornings start, the chair you sink into after work, the wood grain that warms slightly with every year you spend together. We build with aged, oven-dried Jepara teak so those pieces stay with your family instead of being replaced.',
+      'Jepara is known for heavy carved furniture. We took a different road: clean lines for modern homes, still solid teak, still made in Jepara. The result is furniture you do not get bored of and do not have to replace.',
     storyParagraphs: [
-      'Finding honest solid teak shouldn’t force you to choose between heavy carved antiques and flimsy veneer boards that swell after two rainy seasons.',
+      'Usually you get two choices: heavy carved teak that feels dated, or veneer boards that swell after two rainy seasons. We make a third option.',
       'We build every order directly on our workshop floor in Jepara using aged Perhutani teak, solid wood inside the drawers, shelves, and back frames too. No showroom middlemen, no hidden MDF, and honest raw-wood photo updates before a single drop of stain goes on.',
     ],
     stats: [
@@ -582,7 +582,7 @@ export const ABOUT_PAGE_COPY = {
       {
         q: 'What if the wood doesn’t look like the photos?',
         promise: 'Raw-wood photo approval first',
-        body: 'Before your piece enters finishing, we send clear photos of the raw sanded wood on WhatsApp — plus daylight finish references so you know what to expect.',
+        body: 'Before your piece enters finishing, we send clear photos of the raw sanded wood on WhatsApp, plus daylight finish references so you know what to expect.',
       },
       {
         q: 'What if something gets bumped during shipping?',
@@ -597,7 +597,7 @@ export const ABOUT_PAGE_COPY = {
       {
         q: 'What if shipping costs surprise me later?',
         promise: 'Clear total quote before you pay anything',
-        body: 'Tell us your kecamatan on WhatsApp and we confirm exact production time, crate packing, and trucking cost upfront — zero hidden charges after DP.',
+        body: 'Tell us your kecamatan on WhatsApp and we confirm exact production time, crate packing, and trucking cost upfront, zero hidden charges after DP.',
       },
     ],
     ctaTitle: 'Start with one room.',
@@ -609,14 +609,14 @@ export const ABOUT_PAGE_COPY = {
     kicker: 'Cerita kami',
     title: 'Dibuat untuk rasa\nselalu ingin pulang.',
     lead:
-      'Nama rindurumah lahir dari perasaan sederhana di tengah hari yang padat: ingin segera pulang ke ruang sendiri yang tenang, akrab, dan hangat.',
+      'Rindurumah artinya kangen pulang. Yang dikangenin biasanya bukan bangunannya, tapi kursi yang sama, meja tempat kopi pagi, dan kamar yang tenang. Itu yang kami buat.',
     nameOriginKicker: 'Makna nama kami',
     nameOriginWord: 'rindu · rumah',
     nameOriginTitle: 'Kenapa bernama rindurumah?',
     nameOriginBody:
-      'Rumah yang bikin rindu bukan soal ruangan besar atau barang serba mewah. Ia hadir dari permukaan akrab yang kita sentuh setiap hari: meja makan tempat pagi dimulai, kursi santai tempat melepas penat sepulang kerja, dan serat kayu jati yang makin hangat seiring tahun berganti. Kami membuat furnitur dari jati tua Jepara agar bagian-bagian rumah itu ikut tumbuh bersama keluargamu, bukan cepat rusak dan diganti.',
+      'Jepara dikenal dengan mebel ukir yang berat. Kami memilih jalan lain: garis bersih untuk rumah masa kini, tetap jati solid, tetap dikerjakan di Jepara. Hasilnya furnitur yang tidak cepat bosan dan tidak perlu diganti.',
     storyParagraphs: [
-      'Mencari furnitur jati solid asli seharusnya tidak memaksa kita memilih antara ukiran berat yang terasa kuno atau furnitur tempelan MDF yang cepat menggelembung saat lembap.',
+      'Biasanya pilihannya dua: ukiran jati berat yang terasa kuno, atau furnitur papan tempelan yang menggelembung setelah dua musim hujan. Kami membuat pilihan ketiga.',
       'Setiap pesanan kami kerjakan langsung di workshop Jepara memakai kayu jati tua Perhutani kering oven, utuh luar sampai ke dalam laci dan rangka belakang. Tanpa perantara showroom, tanpa MDF tersembunyi, dan selalu disertai update foto kayu mentahan sebelum masuk finishing.',
     ],
     stats: [
@@ -631,7 +631,7 @@ export const ABOUT_PAGE_COPY = {
       {
         q: 'Bagaimana kalau kayunya beda jauh dari foto?',
         promise: 'Cek foto kayu mentahan dulu sebelum dicat',
-        body: 'Sebelum masuk ruang finishing, kami kirim foto kayu mentah hasil amplas langsung di WhatsApp — plus referensi warna di cahaya alami supaya ekspektasimu pas.',
+        body: 'Sebelum masuk ruang finishing, kami kirim foto kayu mentah hasil amplas langsung di WhatsApp, plus referensi warna di cahaya alami supaya ekspektasimu pas.',
       },
       {
         q: 'Bagaimana kalau barang lecet di perjalanan?',
@@ -646,7 +646,7 @@ export const ABOUT_PAGE_COPY = {
       {
         q: 'Bagaimana kalau ongkirnya tiba-tiba membengkak?',
         promise: 'Total biaya jelas sebelum kamu transfer',
-        body: 'Cukup sebutkan kecamatanmu di WhatsApp — kami rincikan waktu pengerjaan, peti kayu, dan ongkir truk di awal tanpa biaya kejutan setelah DP.',
+        body: 'Cukup sebutkan kecamatanmu di WhatsApp, kami rincikan waktu pengerjaan, peti kayu, dan ongkir truk di awal tanpa biaya kejutan setelah DP.',
       },
     ],
     ctaTitle: 'Mulai dari satu ruangan.',
@@ -833,7 +833,7 @@ export const CONTACT_PAGE_COPY = {
     kicker: 'Contact',
     title: 'Tell our workshop about your home.',
     subtitle:
-      'We don’t run a noisy retail showroom — keeping our workshop lean in Jepara is how we keep solid teak honest. Drop us a note on WhatsApp for sizing advice, daylight wood videos, or appointment visits.',
+      'We don’t run a noisy retail showroom, keeping our workshop lean in Jepara is how we keep solid teak honest. Drop us a note on WhatsApp for sizing advice, daylight wood videos, or appointment visits.',
     channels: [
       {
         label: 'WhatsApp',
@@ -898,7 +898,7 @@ export const CONTACT_PAGE_COPY = {
       },
       {
         q: 'Is it normal for solid teak to have slight grain differences or tiny knots?',
-        a: 'Yes — that’s how you know it’s real solid wood and not printed laminate. Light finishes also gently warm into a deeper honey colour over time. We send raw-wood photos before finishing so there are never surprises.',
+        a: 'Yes, that’s how you know it’s real solid wood and not printed laminate. Light finishes also gently warm into a deeper honey colour over time. We send raw-wood photos before finishing so there are never surprises.',
       },
       {
         q: 'Can I customize dimensions, wood stain, or sofa fabric?',
@@ -914,7 +914,7 @@ export const CONTACT_PAGE_COPY = {
     kicker: 'Kontak',
     title: 'Ceritakan rumahmu langsung ke workshop kami.',
     subtitle:
-      'Kami tidak membuka showroom retail besar — menjaga operasional tetap ringkas di Jepara membuat harga jati solid tetap wajar. Chat via WhatsApp untuk tanya ukuran, minta video warna kayu, atau atur janji temu.',
+      'Kami tidak membuka showroom retail besar, menjaga operasional tetap ringkas di Jepara membuat harga jati solid tetap wajar. Chat via WhatsApp untuk tanya ukuran, minta video warna kayu, atau atur janji temu.',
     channels: [
       {
         label: 'WhatsApp',
@@ -979,7 +979,7 @@ export const CONTACT_PAGE_COPY = {
       },
       {
         q: 'Apakah wajar kalau serat jati sedikit berbeda atau ada mata kayu kecil?',
-        a: 'Wajar sekali — justru itu bukti kayu solid asli, bukan laminasi cetak seragam. Warna kayu terang juga perlahan makin hangat seiring pemakaian. Kami kirim foto kayu mentah sebelum cat biar tidak pernah ada kejutan.',
+        a: 'Wajar sekali, justru itu bukti kayu solid asli, bukan laminasi cetak seragam. Warna kayu terang juga perlahan makin hangat seiring pemakaian. Kami kirim foto kayu mentah sebelum cat biar tidak pernah ada kejutan.',
       },
       {
         q: 'Bisa custom ukuran, warna kayu, atau kain sofa?',
@@ -998,15 +998,15 @@ export const LOOKBOOK_PAGE_COPY = {
     kicker: 'Our Lookbook & Philosophy',
     symbol: 'rindu',
     titleStart: 'Rindurumah means ',
-    titleScript: 'longing for home.',
+    titleScript: 'missing home',
     lead:
-      'Every piece we build starts from the quiet moments that make you want to hurry back through your own front door — morning coffee, focused afternoons, slow evenings, and restful nights.',
+      'We start with one question: what do you actually miss about home? The answer is almost always small. The same chair. The table where morning coffee sits. A quiet bedroom.',
     heroCaption: 'RINDURUMAH REAL HOMES · JEPARA SOLID TEAK',
     heroProductId: 'safa-marwa-coffee-table',
     heroProductName: 'Safa Marwa 2-in-1 Coffee Table',
-    manifestoTitle: 'Furniture is more than an object. It is what makes a home.',
+    manifestoTitle: 'A home is not a building. It is the things you touch every day.',
     manifestoIntro:
-      'Rather than chasing disposable showroom trends, we shape oven-dried Jepara solid teak into calm, practical forms that grow warmer every year your family lives with them.',
+      'We do not chase trends that age in two years. We shape solid Jepara teak into calm forms that get warmer the longer you live with them.',
     chapters: [
       {
         id: 'morning',
@@ -1063,7 +1063,7 @@ export const LOOKBOOK_PAGE_COPY = {
         shortTab: 'Night',
         timeTag: '22:00 · NIGHT',
         title: 'Restful, breathable, zero clutter',
-        body: 'Before sleep, everything settles back into place — flip-top vanities close flat, krepyak louvers keep clothes airy, moisture-sealed bath cabinets keep towels neat, and solid teak bed frames stay dead silent.',
+        body: 'Before sleep, everything settles back into place, flip-top vanities close flat, krepyak louvers keep clothes airy, moisture-sealed bath cabinets keep towels neat, and solid teak bed frames stay dead silent.',
         roomSlug: 'bedroom',
         roomCta: 'Shop Bedroom',
         image: '/images/curated/asher-bed-1.jpg',
@@ -1085,16 +1085,16 @@ export const LOOKBOOK_PAGE_COPY = {
   id: {
     kicker: 'Lookbook & Filosofi',
     symbol: 'rindu',
-    titleStart: 'Rindurumah adalah ',
-    titleScript: 'alasan untuk pulang.',
+    titleStart: 'Rindurumah artinya ',
+    titleScript: 'kangen pulang',
     lead:
-      'Setiap furnitur kami berangkat dari momen sederhana yang bikin kamu ingin cepat pulang — kopi pagi, siang yang fokus dan rapi, sore yang hangat, hingga malam yang tenang.',
+      'Kami mulai dari satu pertanyaan: apa yang sebenarnya kamu kangenin dari rumah? Jawabannya hampir selalu kecil. Kursi yang sama. Meja tempat kopi pagi. Kamar yang tenang.',
     heroCaption: 'RUMAH KLIEN RINDURUMAH · JATI SOLID JEPARA',
     heroProductId: 'safa-marwa-coffee-table',
     heroProductName: 'Safa Marwa 2-in-1 Coffee Table',
-    manifestoTitle: 'Furnitur bukan sekadar benda. Ia adalah rasa di dalam rumah.',
+    manifestoTitle: 'Rumah bukan bangunan. Rumah itu barang-barang yang kamu sentuh setiap hari.',
     manifestoIntro:
-      'Alih-alih mengejar tren cepat yang mudah rusak, kami membentuk jati tua kering oven dari Jepara menjadi proporsi tenang yang makin akrab setiap tahun bersama keluargamu.',
+      'Kami tidak mengejar tren yang basi dalam dua tahun. Kami membentuk jati Jepara menjadi garis tenang yang makin hangat bersama keluargamu.',
     chapters: [
       {
         id: 'morning',
@@ -1151,7 +1151,7 @@ export const LOOKBOOK_PAGE_COPY = {
         shortTab: 'Malam',
         timeTag: '22:00 · MALAM',
         title: 'Kamar tenang, sejuk, tanpa sesak',
-        body: 'Menjelang tidur semuanya kembali pada tempatnya — meja rias lipat menutup rata, pintu krepyak menjaga baju bebas apek, kabinet kamar mandi tetap kering, dan dipan jati solid kokoh tanpa bunyi.',
+        body: 'Menjelang tidur semuanya kembali pada tempatnya, meja rias lipat menutup rata, pintu krepyak menjaga baju bebas apek, kabinet kamar mandi tetap kering, dan dipan jati solid kokoh tanpa bunyi.',
         roomSlug: 'bedroom',
         roomCta: 'Lihat Kamar Tidur',
         image: '/images/curated/asher-bed-1.jpg',
@@ -1191,7 +1191,7 @@ export const JOURNAL_ARTICLES = [
       en: [
         {
           heading: '1. Lift visual weight off the floor',
-          body: 'Bulky box-to-floor cabinets shrink a room immediately. Choosing solid teak pieces on tapered legs — like our Krepyak Wardrobe or Kala Slim Nightstand — lets daylight and floor lines continue underneath, making a 3×3 m bedroom breathe.',
+          body: 'Bulky box-to-floor cabinets shrink a room immediately. Choosing solid teak pieces on tapered legs, like our Krepyak Wardrobe or Kala Slim Nightstand, lets daylight and floor lines continue underneath, making a 3×3 m bedroom breathe.',
         },
         {
           heading: '2. Go vertical before going wide',
@@ -1205,7 +1205,7 @@ export const JOURNAL_ARTICLES = [
       id: [
         {
           heading: '1. Pilih kaki ramping agar lantai tetap terlihat',
-          body: 'Lemari kotak yang menempel penuh ke lantai langsung bikin kamar terasa sempit. Furnitur berkaki jati tirus — seperti Lemari Krepyak atau Nakas Kala — membiarkan cahaya dan garis lantai terus mengalir, membuat kamar 3×3 m terasa lebih lapang.',
+          body: 'Lemari kotak yang menempel penuh ke lantai langsung bikin kamar terasa sempit. Furnitur berkaki jati tirus, seperti Lemari Krepyak atau Nakas Kala, membiarkan cahaya dan garis lantai terus mengalir, membuat kamar 3×3 m terasa lebih lapang.',
         },
         {
           heading: '2. Manfaatkan ruang vertikal sebelum melebar',
@@ -1230,8 +1230,8 @@ export const JOURNAL_ARTICLES = [
       id: 'Jati Solid vs MDF: Pengaruhnya ke Udara Kamar & Umur Pakai',
     },
     excerpt: {
-      en: 'Why flat-pack boards swell in Indonesian humidity and release synthetic glue odours — and how oven-dried solid teak avoids both.',
-      id: 'Kenapa papan tempelan cepat menggelembung di iklim lembap Indonesia dan berbau lem kimia — serta bedanya dengan jati solid kering oven.',
+      en: 'Why flat-pack boards swell in Indonesian humidity and release synthetic glue odours, and how oven-dried solid teak avoids both.',
+      id: 'Kenapa papan tempelan cepat menggelembung di iklim lembap Indonesia dan berbau lem kimia, serta bedanya dengan jati solid kering oven.',
     },
     sections: {
       en: [
@@ -1245,7 +1245,7 @@ export const JOURNAL_ARTICLES = [
         },
         {
           heading: 'Repairable decades from now',
-          body: 'When laminated veneer chips, the piece heads to landfill. A solid teak dining table or sideboard can be lightly sanded and re-oiled years later — looking richer after a decade than on day one.',
+          body: 'When laminated veneer chips, the piece heads to landfill. A solid teak dining table or sideboard can be lightly sanded and re-oiled years later, looking richer after a decade than on day one.',
         },
       ],
       id: [
@@ -1316,8 +1316,8 @@ export const JOURNAL_ARTICLES = [
 export const JOURNAL_PAGE_COPY = {
   en: {
     kicker: 'Ideas & Notes',
-    titleStart: 'Notes for ',
-    titleScript: 'inspiration',
+    titleStart: 'Notes before ',
+    titleScript: 'choosing furniture',
     subtitle:
       'Practical notes on solid teak care, compact home proportions, and preparing your room for custom furniture.',
     viewAll: 'View all',
@@ -1325,29 +1325,29 @@ export const JOURNAL_PAGE_COPY = {
     backToJournal: 'Back to Journal',
     relatedPieces: 'Pieces mentioned in this note',
     guideCard: {
-      eyebrow: 'FREE GUIDE · SOLID TEAK',
-      titleStart: 'Guide to custom teak ',
-      titleScript: 'for your home',
-      body: 'Everything you need to know about wood finishes, measuring walls, and caring for solid teak in Indonesia.',
-      cta: 'Read the guide',
+      eyebrow: 'Short guide',
+      titleStart: 'Sizing, finishes & ',
+      titleScript: 'teak care',
+      body: 'Practical notes on slim room proportions, our 7 matte wood tones, and simple everyday care.',
+      cta: 'Read guide',
       to: '/materials',
     },
   },
   id: {
     kicker: 'Catatan & Inspirasi',
-    titleStart: 'Catatan untuk ',
-    titleScript: 'inspirasi ruang',
+    titleStart: 'Panduan sebelum ',
+    titleScript: 'memilih furnitur',
     subtitle:
-      'Panduan ringkas soal merawat kayu jati solid, menata ruangan ringkas, dan menyiapkan ukuran sebelum pesan custom.',
+      'Catatan ringkas soal proporsi ruang sempit, beda jati solid dan MDF, serta cara ukur sudut rumah.',
     viewAll: 'Lihat semua',
     readMore: 'Baca selengkapnya',
     backToJournal: 'Kembali ke Catatan',
     relatedPieces: 'Produk yang dibahas',
     guideCard: {
-      eyebrow: 'PANDUAN GRATIS · JATI SOLID',
-      titleStart: 'Panduan jati solid ',
-      titleScript: 'untuk rumahmu',
-      body: 'Semua hal penting soal warna finishing, cara ukur ruang, dan perawatan harian kayu jati di iklim Indonesia.',
+      eyebrow: 'Panduan singkat',
+      titleStart: 'Pilih proporsi, warna & ',
+      titleScript: 'rawat jati',
+      body: 'Ringkasan praktis soal ukuran ruang sempit, 7 pilihan finishing doff, dan perawatan kayu harian.',
       cta: 'Baca panduan',
       to: '/materials',
     },
@@ -1358,7 +1358,7 @@ export const SERVICE_PROMISE_COPY = {
   en: {
     kicker: 'Service Promise',
     titleStart: 'Solid teak online, ',
-    titleScript: 'without the guesswork.',
+    titleScript: 'without the guesswork',
     subtitle:
       'Buying real wood furniture made to order should feel reassuring from the first message to the day the wooden crate arrives at your front door.',
     pillars: [
@@ -1372,7 +1372,7 @@ export const SERVICE_PROMISE_COPY = {
         num: '02',
         title: '100% solid teak inside & out',
         badge: 'ZERO MDF',
-        body: 'Drawer sides, inner shelves, and back frames are real oven-dried Perhutani teak — zero hidden particleboard, zero swelling, and cleaner indoor air.',
+        body: 'Drawer sides, inner shelves, and back frames are real oven-dried Perhutani teak, zero hidden particleboard, zero swelling, and cleaner indoor air.',
       },
       {
         num: '03',
@@ -1384,7 +1384,7 @@ export const SERVICE_PROMISE_COPY = {
         num: '04',
         title: '1-year structural warranty & upfront pricing',
         badge: 'NO HIDDEN FEES',
-        body: 'Your total quote includes production, wooden crate, and trucking before you pay a single rupiah of DP — backed by our 1-year warranty on structural joinery and hardware.',
+        body: 'Your total quote includes production, wooden crate, and trucking before you pay a single rupiah of DP, backed by our 1-year warranty on structural joinery and hardware.',
       },
     ],
     timelineKicker: 'How every order moves',
@@ -1416,14 +1416,14 @@ export const SERVICE_PROMISE_COPY = {
       },
     ],
     ctaTitle: 'Have a question before ordering?',
-    ctaSub: 'Read our FAQ or message our workshop directly on WhatsApp — zero obligation.',
+    ctaSub: 'Read our FAQ or message our workshop directly on WhatsApp, zero obligation.',
     ctaFaq: 'Read FAQ',
     ctaWa: 'Chat on WhatsApp',
   },
   id: {
     kicker: 'Janji Layanan',
     titleStart: 'Pesan jati solid online, ',
-    titleScript: 'tanpa rasa ragu.',
+    titleScript: 'tanpa rasa ragu',
     subtitle:
       'Memesan furnitur kayu asli secara made-to-order seharusnya terasa tenang sejak chat pertama sampai peti kayu tiba dengan aman di depan rumahmu.',
     pillars: [
@@ -1437,7 +1437,7 @@ export const SERVICE_PROMISE_COPY = {
         num: '02',
         title: '100% jati solid luar-dalam',
         badge: 'TANPA MDF',
-        body: 'Sisi laci, rak dalam, hingga rangka belakang tetap memakai kayu jati tua Perhutani kering oven — tanpa particleboard tersembunyi, anti menggelembung, dan udara rumah lebih sehat.',
+        body: 'Sisi laci, rak dalam, hingga rangka belakang tetap memakai kayu jati tua Perhutani kering oven, tanpa particleboard tersembunyi, anti menggelembung, dan udara rumah lebih sehat.',
       },
       {
         num: '03',
@@ -1449,7 +1449,7 @@ export const SERVICE_PROMISE_COPY = {
         num: '04',
         title: 'Garansi konstruksi 1 tahun & harga transparan',
         badge: 'TANPA BIAYA KEJUTAN',
-        body: 'Total biaya produksi, peti kayu, dan ongkir truk kami rincikan di awal sebelum kamu transfer DP — lengkap dengan garansi 1 tahun untuk struktur kayu dan hardware.',
+        body: 'Total biaya produksi, peti kayu, dan ongkir truk kami rincikan di awal sebelum kamu transfer DP, lengkap dengan garansi 1 tahun untuk struktur kayu dan hardware.',
       },
     ],
     timelineKicker: 'Alur pengerjaan',
@@ -1491,7 +1491,7 @@ export const FAQ_PAGE_COPY = {
   en: {
     kicker: 'Frequently Asked Questions',
     titleStart: 'Everything you need ',
-    titleScript: 'to know.',
+    titleScript: 'to know',
     subtitle:
       'Clear, honest answers about solid teak, custom sizing, wooden crate delivery, and warranty.',
     groups: [
@@ -1517,7 +1517,7 @@ export const FAQ_PAGE_COPY = {
         items: [
           {
             q: 'Is it 100% solid teak inside drawers and back panels too?',
-            a: 'Yes — no MDF, no particleboard, and no printed veneer. That keeps indoor air clean in closed air-conditioned rooms and prevents edges from swelling in humid Indonesian weather.',
+            a: 'Yes, no MDF, no particleboard, and no printed veneer. That keeps indoor air clean in closed air-conditioned rooms and prevents edges from swelling in humid Indonesian weather.',
           },
           {
             q: 'Is slight grain variation or colour warming normal?',
@@ -1553,7 +1553,7 @@ export const FAQ_PAGE_COPY = {
   id: {
     kicker: 'Pertanyaan Umum',
     titleStart: 'Semua hal yang perlu ',
-    titleScript: 'kamu tahu.',
+    titleScript: 'kamu tahu',
     subtitle:
       'Jawaban jujur dan ringkas soal kayu jati solid, custom ukuran, pengiriman peti kayu, hingga garansi.',
     groups: [
@@ -1579,7 +1579,7 @@ export const FAQ_PAGE_COPY = {
         items: [
           {
             q: 'Apakah bagian dalam laci dan rangka belakang juga jati solid?',
-            a: 'Ya — tanpa MDF, tanpa particleboard, dan tanpa veneer tempelan. Udara kamar ber-AC tetap bersih tanpa bau lem kimia, dan tepian kayu tidak akan menggelembung saat lembap.',
+            a: 'Ya, tanpa MDF, tanpa particleboard, dan tanpa veneer tempelan. Udara kamar ber-AC tetap bersih tanpa bau lem kimia, dan tepian kayu tidak akan menggelembung saat lembap.',
           },
           {
             q: 'Apakah wajar kalau serat kayu sedikit berbeda atau warnanya makin hangat?',
@@ -1739,19 +1739,19 @@ export const POLICY_PAGE_COPY = {
 
 export const NEWSLETTER_COPY = {
   en: {
-    titleStart: 'Get our lookbook & ',
-    titleScript: 'free sizing advice',
-    subtitle: 'Leave your email or WhatsApp for new solid teak releases, care guides, and early custom slots.',
-    placeholder: 'Email address or WhatsApp',
-    cta: 'Sign up',
-    thanks: 'Thank you — we’ve noted your contact for our next lookbook release.',
+    titleStart: 'Send a photo of the corner. ',
+    titleScript: 'We will size it.',
+    subtitle: 'Free, no obligation. If it will not fit, we will tell you straight.',
+    placeholder: 'WhatsApp or email',
+    cta: 'Ask us to size it',
+    thanks: 'Thank you. We have your contact and will reach out to size your corner.',
   },
   id: {
-    titleStart: 'Dapatkan lookbook & ',
-    titleScript: 'konsultasi ukuran gratis',
-    subtitle: 'Tinggalkan email atau nomor WhatsApp untuk info koleksi baru, panduan rawat jati, dan slot custom lebih awal.',
-    placeholder: 'Alamat email atau WhatsApp',
-    cta: 'Daftar',
-    thanks: 'Terima kasih — kontakmu sudah tercatat untuk rilis lookbook berikutnya.',
+    titleStart: 'Kirim foto sudutnya. ',
+    titleScript: 'Kami hitung ukurannya.',
+    subtitle: 'Gratis dan tanpa wajib pesan. Kalau ukurannya tidak cocok, kami bilang apa adanya.',
+    placeholder: 'Nomor WhatsApp atau email',
+    cta: 'Minta hitung ukuran',
+    thanks: 'Terima kasih. Kontakmu sudah tercatat, kami hubungi untuk menghitung ukuran sudutmu.',
   },
 }

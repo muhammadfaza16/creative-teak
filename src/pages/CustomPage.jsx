@@ -138,7 +138,7 @@ export default function CustomPage({ lang }) {
 
               <div className="form-field">
                 <label className="form-label">
-                  {copy.fieldFinish} — <strong>{selectedFinish.name}</strong>
+                  {copy.fieldFinish}, <strong>{selectedFinish.name}</strong>
                 </label>
                 <div className="pdp-swatch-grid">
                   {FINISH_SWATCHES.map((swatch) => (
