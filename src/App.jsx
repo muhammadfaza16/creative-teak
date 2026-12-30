@@ -3,21 +3,29 @@ import { Check } from 'lucide-react'
 import AuthModal from './components/AuthModal'
 import Footer from './components/Footer'
 import Header from './components/Header'
+import HelpWidget from './components/HelpWidget'
 import QuickViewModal from './components/QuickViewModal'
 import SavedDrawer from './components/SavedDrawer'
+import SearchModal from './components/SearchModal'
 import { useStore } from './context/StoreContext'
-import { COPY } from './data/catalog'
-import { NAV_COPY } from './data/pagesData'
+import { COPY, FURNITURE_TYPES } from './data/catalog'
+import { JOURNAL_ARTICLES, NAV_COPY } from './data/pagesData'
 import AboutPage from './pages/AboutPage'
 import AdminPage from './pages/AdminPage'
 import CatalogPage from './pages/CatalogPage'
 import CategoryPage from './pages/CategoryPage'
 import ContactPage from './pages/ContactPage'
 import CustomPage from './pages/CustomPage'
+import FaqPage from './pages/FaqPage'
 import HomePage from './pages/HomePage'
+import JournalPage from './pages/JournalPage'
+import LookbookPage from './pages/LookbookPage'
 import MaterialsPage from './pages/MaterialsPage'
+import PolicyPage from './pages/PolicyPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 import ReviewsPage from './pages/ReviewsPage'
+import ServicePromisePage from './pages/ServicePromisePage'
+import TypePage from './pages/TypePage'
 import { usePathname } from './utils/router'
 
 const SAVED_STORAGE_KEY = 'creative_teak_saved_v1'
@@ -52,8 +60,8 @@ export default function App() {
   const [quickViewPiece, setQuickViewPiece] = useState(null)
   const [showSavedDrawer, setShowSavedDrawer] = useState(false)
   const [showAuthModal, setShowAuthModal] = useState(false)
+  const [showSearchModal, setShowSearchModal] = useState(false)
   const [angleMap, setAngleMap] = useState({})
-  const [activeSwatch, setActiveSwatch] = useState('natural')
   const [toast, setToast] = useState(null)
   const toastTimerRef = useRef(null)
 
@@ -87,11 +95,24 @@ export default function App() {
     const clean = pathname.replace(/\/+$/, '') || '/'
     if (clean === '/admin' || clean.startsWith('/admin/')) return { page: 'admin' }
     if (clean === '/catalog') return { page: 'catalog' }
+    if (clean === '/lookbook') return { page: 'lookbook' }
+    if (clean === '/service-promise') return { page: 'service-promise' }
+    if (clean === '/faq') return { page: 'faq' }
+    if (clean === '/journal') return { page: 'journal', slug: null }
+    if (clean.startsWith('/journal/')) {
+      return { page: 'journal', slug: clean.slice('/journal/'.length) }
+    }
+    if (clean === '/privacy') return { page: 'policy', policyKey: 'privacy' }
+    if (clean === '/refund-policy') return { page: 'policy', policyKey: 'refund' }
+    if (clean === '/terms') return { page: 'policy', policyKey: 'terms' }
     if (clean === '/custom') return { page: 'custom' }
     if (clean === '/materials') return { page: 'materials' }
     if (clean === '/about') return { page: 'about' }
     if (clean === '/reviews') return { page: 'reviews' }
     if (clean === '/contact') return { page: 'contact' }
+    if (clean.startsWith('/type/')) {
+      return { page: 'type', slug: clean.slice('/type/'.length) }
+    }
     if (clean.startsWith('/category/')) {
       return { page: 'category', slug: clean.slice('/category/'.length) }
     }
@@ -111,6 +132,43 @@ export default function App() {
     }
     if (route.page === 'catalog') {
       document.title = `${nav.catalog} — ${brand}`
+      return
+    }
+    if (route.page === 'lookbook') {
+      document.title = `${nav.lookbook} — ${brand}`
+      return
+    }
+    if (route.page === 'service-promise') {
+      document.title = `${nav.servicePromise} — ${brand}`
+      return
+    }
+    if (route.page === 'faq') {
+      document.title = `${nav.faq} — ${brand}`
+      return
+    }
+    if (route.page === 'journal') {
+      if (route.slug) {
+        const art = JOURNAL_ARTICLES.find((a) => a.slug === route.slug)
+        const title = art ? art.title[lang] || art.title.en : nav.journal
+        document.title = `${title} — ${brand}`
+      } else {
+        document.title = `${nav.journal} — ${brand}`
+      }
+      return
+    }
+    if (route.page === 'policy') {
+      const labels = {
+        privacy: nav.privacyPolicy,
+        refund: nav.refundPolicy,
+        terms: nav.termsPolicy,
+      }
+      document.title = `${labels[route.policyKey] || 'Policy'} — ${brand}`
+      return
+    }
+    if (route.page === 'type') {
+      const ft = FURNITURE_TYPES.find((item) => item.slug === route.slug)
+      const name = ft ? ft.name[lang] || ft.name.en : route.slug
+      document.title = `${name} — ${brand}`
       return
     }
     if (route.page === 'custom') {
@@ -198,6 +256,7 @@ export default function App() {
         savedCount={savedProducts.length}
         onOpenSaved={() => setShowSavedDrawer(true)}
         onOpenAuth={() => setShowAuthModal(true)}
+        onOpenSearch={() => setShowSearchModal(true)}
         onSignOut={async () => {
           await signOut()
           showToast(lang === 'id' ? 'Berhasil keluar' : 'Signed out')
@@ -213,7 +272,40 @@ export default function App() {
           onSetAngle={setAngleIndex}
           onToggleSave={toggleSave}
           onQuickView={setQuickViewPiece}
+          onNotify={showToast}
         />
+      ) : route.page === 'type' ? (
+        <TypePage
+          slug={route.slug}
+          lang={lang}
+          t={t}
+          savedIds={savedIds}
+          angleMap={angleMap}
+          onSetAngle={setAngleIndex}
+          onToggleSave={toggleSave}
+          onQuickView={setQuickViewPiece}
+          onNotify={showToast}
+        />
+      ) : route.page === 'lookbook' ? (
+        <LookbookPage lang={lang} t={t} onNotify={showToast} />
+      ) : route.page === 'service-promise' ? (
+        <ServicePromisePage lang={lang} t={t} onNotify={showToast} />
+      ) : route.page === 'faq' ? (
+        <FaqPage lang={lang} t={t} onNotify={showToast} />
+      ) : route.page === 'journal' ? (
+        <JournalPage
+          slug={route.slug}
+          lang={lang}
+          t={t}
+          savedIds={savedIds}
+          angleMap={angleMap}
+          onSetAngle={setAngleIndex}
+          onToggleSave={toggleSave}
+          onQuickView={setQuickViewPiece}
+          onNotify={showToast}
+        />
+      ) : route.page === 'policy' ? (
+        <PolicyPage policyKey={route.policyKey} lang={lang} t={t} />
       ) : route.page === 'custom' ? (
         <CustomPage lang={lang} />
       ) : route.page === 'materials' ? (
@@ -234,6 +326,7 @@ export default function App() {
           onSetAngle={setAngleIndex}
           onToggleSave={toggleSave}
           onQuickView={setQuickViewPiece}
+          onNotify={showToast}
         />
       ) : route.page === 'product' ? (
         <ProductDetailPage
@@ -249,20 +342,17 @@ export default function App() {
           onOpenAuth={() => setShowAuthModal(true)}
         />
       ) : (
-        <HomePage
-          lang={lang}
-          t={t}
-          savedIds={savedIds}
-          angleMap={angleMap}
-          activeSwatch={activeSwatch}
-          setActiveSwatch={setActiveSwatch}
-          onSetAngle={setAngleIndex}
-          onToggleSave={toggleSave}
-          onQuickView={setQuickViewPiece}
-        />
+        <HomePage lang={lang} t={t} onNotify={showToast} />
       )}
 
       <Footer lang={lang} t={t} />
+      <HelpWidget lang={lang} t={t} />
+
+      <SearchModal
+        isOpen={showSearchModal}
+        lang={lang}
+        onClose={() => setShowSearchModal(false)}
+      />
 
       <QuickViewModal
         item={quickViewPiece}

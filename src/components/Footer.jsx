@@ -1,77 +1,70 @@
-import { ArrowUpRight, Lock } from 'lucide-react'
-import BrandLogo from './BrandLogo'
+import { Instagram, Lock, MessageCircle } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { buildWaLink } from '../data/catalog'
 import { NAV_COPY } from '../data/pagesData'
 import { Link } from '../utils/router'
 
 export default function Footer({ lang, t }) {
-  const { categories, studio } = useStore()
+  const { studio } = useStore()
   const nav = NAV_COPY[lang]
+  const igHandle = String(studio.instagram || '@rindurumah.id').replace(/^@/, '')
 
   return (
-    <footer className="studio-footer">
-      <div className="page-wrap">
-        <div className="footer-grid">
-          <div className="footer-brand-col">
-            <Link to="/" aria-label={studio.brand}>
-              <BrandLogo size="lg" variant="stacked" showTagline tagline={t.tagline} />
-            </Link>
-            <p className="footer-note">{t.footerNote}</p>
-          </div>
+    <footer className="nn-footer">
+      <div className="page-wrap nn-footer-inner">
+        {/* Minimalist Left-Aligned Link Stack (Nichinichi Sand Footer Architecture) */}
+        <nav className="nn-footer-links" aria-label="Footer navigation">
+          <Link to="/faq" className="nn-footer-link">
+            {nav.faq}
+          </Link>
+          <Link to="/service-promise" className="nn-footer-link">
+            {nav.servicePromise}
+          </Link>
+          <Link to="/materials" className="nn-footer-link">
+            {nav.materials}
+          </Link>
+          <Link to="/privacy" className="nn-footer-link">
+            {nav.privacyPolicy}
+          </Link>
+          <Link to="/refund-policy" className="nn-footer-link">
+            {nav.refundPolicy}
+          </Link>
+          <Link to="/contact" className="nn-footer-link">
+            {nav.contact}
+          </Link>
+          <Link to="/terms" className="nn-footer-link">
+            {nav.termsPolicy}
+          </Link>
+        </nav>
 
-          <div className="footer-col">
-            <span className="footer-col-title">{nav.footerCollections}</span>
-            <Link to="/catalog" className="footer-link">
-              {nav.allProducts}
-            </Link>
-            {categories.map((cat) => (
-              <Link key={cat.slug} to={`/category/${cat.slug}`} className="footer-link">
-                {cat.name[lang] || cat.name.en}
-              </Link>
-            ))}
-          </div>
-
-          <div className="footer-col">
-            <span className="footer-col-title">{nav.footerStudio}</span>
-            <Link to="/custom" className="footer-link">
-              {nav.custom}
-            </Link>
-            <Link to="/materials" className="footer-link">
-              {nav.materials}
-            </Link>
-            <Link to="/reviews" className="footer-link">
-              {nav.reviews}
-            </Link>
-            <Link to="/about" className="footer-link">
-              {nav.about}
-            </Link>
-            <Link to="/contact" className="footer-link">
-              {nav.contact}
-            </Link>
-          </div>
-
-          <div className="footer-col">
-            <span className="footer-col-title">{nav.footerConnect}</span>
-            <span className="footer-static">{studio.location}</span>
-            <span className="footer-static">{nav.hours}</span>
-            <span className="footer-static">{studio.instagram}</span>
-            <a
-              href={buildWaLink(t.waCustom(studio.brand), studio.whatsappNumber)}
-              target="_blank"
-              rel="noreferrer"
-              className="footer-wa-link"
-            >
-              <span>{t.waDirect}</span>
-              <ArrowUpRight size={13} />
-            </a>
-          </div>
+        {/* Centered Social Row */}
+        <div className="nn-footer-socials">
+          <a
+            href={`https://instagram.com/${igHandle}`}
+            target="_blank"
+            rel="noreferrer"
+            className="nn-footer-social-btn"
+            aria-label="Instagram"
+          >
+            <Instagram size={18} strokeWidth={1.6} />
+          </a>
+          <a
+            href={buildWaLink(t.waCustom(studio.brand), studio.whatsappNumber)}
+            target="_blank"
+            rel="noreferrer"
+            className="nn-footer-social-btn"
+            aria-label="WhatsApp"
+          >
+            <MessageCircle size={18} strokeWidth={1.6} />
+          </a>
         </div>
 
-        <div className="footer-bottom">
+        {/* Centered Legal & Subtle Admin Link */}
+        <div className="nn-footer-bottom">
           <span>{nav.copyright(studio.brand)}</span>
-          <Link to="/admin" className="footer-admin-link">
-            <Lock size={11} />
+          <span className="nn-footer-sep">·</span>
+          <Link to="/admin" className="nn-footer-admin">
+            <Lock size={10} />
             <span>{t.adminLink}</span>
           </Link>
         </div>

@@ -1,441 +1,594 @@
-import { useMemo, useState } from 'react'
-import { ArrowRight, CheckCircle2, Star } from 'lucide-react'
-import ProductCard from '../components/ProductCard'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  PackageCheck,
+  ShieldCheck,
+  Sparkles,
+  Star,
+} from 'lucide-react'
+import NewsletterStrip from '../components/NewsletterStrip'
 import SmartImage from '../components/SmartImage'
 import { useStore } from '../context/StoreContext'
-import { FINISH_SWATCHES } from '../data/catalog'
-import { DAY_AT_HOME_COPY, NAV_COPY, REVIEWS_DATA, REVIEWS_PAGE_COPY } from '../data/pagesData'
+import { FURNITURE_TYPES, getProductsByType } from '../data/catalog'
+import {
+  DAY_AT_HOME_COPY,
+  JOURNAL_ARTICLES,
+  JOURNAL_PAGE_COPY,
+  REVIEWS_DATA,
+  REVIEWS_PAGE_COPY,
+} from '../data/pagesData'
 import { Link } from '../utils/router'
 
-export default function HomePage({
-  lang,
-  t,
-  savedIds,
-  angleMap,
-  activeSwatch,
-  setActiveSwatch,
-  onSetAngle,
-  onToggleSave,
-  onQuickView,
-}) {
-  const { publishedProducts, categories, hero } = useStore()
-  const [hoveredCatSlug, setHoveredCatSlug] = useState(categories[0]?.slug || 'bedroom')
+export default function HomePage({ lang, t, onNotify }) {
+  const { categories, hero, publishedProducts } = useStore()
+  const [shopTab, setShopTab] = useState('type')
   const [activeMomentIdx, setActiveMomentIdx] = useState(0)
-  const nav = NAV_COPY[lang]
+  const [reviewOffset, setReviewOffset] = useState(0)
+  const [canScrollLeft, setCanScrollLeft] = useState(false)
+  const [canScrollRight, setCanScrollRight] = useState(true)
+  const carouselRef = useRef(null)
+
   const revCopy = REVIEWS_PAGE_COPY[lang]
   const dayCopy = DAY_AT_HOME_COPY[lang]
+  const journalCopy = JOURNAL_PAGE_COPY[lang]
   const activeMoment = dayCopy.moments[activeMomentIdx] || dayCopy.moments[0]
 
-  const activeCategory =
-    categories.find((c) => c.slug === hoveredCatSlug) || categories[0]
-  const activeFinishObj =
-    FINISH_SWATCHES.find((s) => s.id === activeSwatch) || FINISH_SWATCHES[4]
-
-  // Curated balanced 8-piece highlight on Home; full 14 live in /catalog
-  const featuredProducts = useMemo(() => {
-    if (publishedProducts.length <= 8) return publishedProducts
-    const byRoom = {}
-    for (const p of publishedProducts) {
-      byRoom[p.room] = byRoom[p.room] || []
-      byRoom[p.room].push(p)
-    }
-    const picked = []
-    const seen = new Set()
-    const order = ['living', 'bedroom', 'dining', 'bath']
-    for (let round = 0; round < 3 && picked.length < 8; round++) {
-      for (const room of order) {
-        const candidate = byRoom[room]?.[round]
-        if (candidate && !seen.has(candidate.id) && picked.length < 8) {
-          seen.add(candidate.id)
-          picked.push(candidate)
+  const shopCards = useMemo(() => {
+    if (shopTab === 'room') {
+      const roomItems = categories.map((cat) => ({
+        key: `room-${cat.slug}`,
+        to: `/category/${cat.slug}`,
+        image: cat.cover,
+        label: cat.name[lang] || cat.name.en,
+        count: publishedProducts.filter((p) => p.room === cat.slug).length,
+      }))
+      roomItems.push(
+        {
+          key: 'room-custom',
+          to: '/custom',
+          image: '/images/hero-credenza.jpg',
+          label: lang === 'id' ? 'Pesan Custom' : 'Custom Sizing',
+          count: null,
+        },
+        {
+          key: 'room-all',
+          to: '/catalog',
+          image: '/images/curated/samii-rack-1.jpg',
+          label: lang === 'id' ? 'Semua Koleksi' : 'All Furniture',
+          count: publishedProducts.length,
         }
-      }
+      )
+      return roomItems
     }
-    for (const p of publishedProducts) {
-      if (picked.length >= 8) break
-      if (!seen.has(p.id)) {
-        seen.add(p.id)
-        picked.push(p)
-      }
-    }
-    return picked
-  }, [publishedProducts])
 
-  const heroStamp =
-    typeof hero.stamp === 'string'
-      ? hero.stamp
-      : hero.stamp?.[lang] || hero.stamp?.en || ''
+    const typeItems = FURNITURE_TYPES.map((ft) => ({
+      key: `type-${ft.slug}`,
+      to: `/type/${ft.slug}`,
+      image: ft.cover,
+      label: ft.name[lang] || ft.name.en,
+      count: getProductsByType(publishedProducts, ft.slug).length,
+    }))
+    typeItems.push({
+      key: 'type-all',
+      to: '/catalog',
+      image: '/images/hero-credenza.jpg',
+      label: lang === 'id' ? 'Semua Furnitur' : 'All Furniture',
+      count: publishedProducts.length,
+    })
+    return typeItems
+  }, [shopTab, categories, publishedProducts, lang])
+
+  const syncCarouselEdges = useCallback(() => {
+    const el = carouselRef.current
+    if (!el) return
+    setCanScrollLeft(el.scrollLeft > 4)
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4)
+  }, [])
+
+  useEffect(() => {
+    syncCarouselEdges()
+    const el = carouselRef.current
+    if (!el) return
+    el.addEventListener('scroll', syncCarouselEdges, { passive: true })
+    window.addEventListener('resize', syncCarouselEdges)
+    return () => {
+      el.removeEventListener('scroll', syncCarouselEdges)
+      window.removeEventListener('resize', syncCarouselEdges)
+    }
+  }, [syncCarouselEdges, shopTab, shopCards.length])
+
+  // Prioritize customer-photo reviews in the 3-card carousel just like nichinichi.sg
+  const carouselReviews = useMemo(() => {
+    const withPhoto = REVIEWS_DATA.filter((r) => Boolean(r.photo))
+    const textOnly = REVIEWS_DATA.filter((r) => !r.photo)
+    return [...withPhoto, ...textOnly]
+  }, [])
+
+  const visibleReviews = useMemo(() => {
+    const total = carouselReviews.length
+    if (total <= 3) return carouselReviews
+    return [0, 1, 2].map((i) => carouselReviews[(reviewOffset + i) % total])
+  }, [carouselReviews, reviewOffset])
+
+  const scrollShop = (dir) => {
+    const el = carouselRef.current
+    if (!el) return
+    const step = Math.max(260, el.clientWidth * 0.72)
+    el.scrollBy({ left: dir * step, behavior: 'smooth' })
+  }
+
+  const stepReview = (dir) => {
+    const total = carouselReviews.length
+    setReviewOffset((prev) => ((prev + dir) % total + total) % total)
+  }
+
+  const compactPrinciples =
+    lang === 'id'
+      ? [
+          {
+            num: '1.',
+            title: 'Lebih awet bertahun-tahun',
+            body: 'Kayu jati solid bisa diamplas ulang, dirawat, dan diwariskan.',
+          },
+          {
+            num: '2.',
+            title: 'Dibuat pas untuk ruangmu',
+            body: 'Bebas sesuaikan ukuran, tata rak, dan 7 warna finishing.',
+          },
+          {
+            num: '3.',
+            title: 'Lebih sehat untuk keluarga',
+            body: '100% kayu kering oven — nol MDF, nol bau lem kimia.',
+          },
+        ]
+      : [
+          {
+            num: '1.',
+            title: 'Lasts longer',
+            body: 'Real solid teak can be sanded, re-oiled, and repaired for decades.',
+          },
+          {
+            num: '2.',
+            title: 'Sized for your actual home',
+            body: 'Custom widths, clearances, and 7 open-pore wood finishes.',
+          },
+          {
+            num: '3.',
+            title: 'Healthier for your family',
+            body: '100% oven-dried teak inside and out — zero MDF off-gassing.',
+          },
+        ]
+
+  const momentMarks = ['01', '02', '03', '04']
+  const featuredArticles = JOURNAL_ARTICLES.slice(0, 2)
 
   return (
-    <>
-      {/* 1. Nichi-Nichi-Inspired Warm Editorial Split Hero (Text Left, Square 1:1 Photo Right) */}
-      <section id="top" className="hero-section">
-        <div className="page-wrap hero-grid hero-grid--editorial">
-          <div className="hero-panel">
-            <div className="hero-content">
-              {heroStamp && <span className="hero-stamp">{heroStamp}</span>}
+    <main className="nn-home">
+      {/* 1. HERO — Asymmetric 2-Column Editorial Split on Warm Cream */}
+      <section id="top" className="nn-hero">
+        <div className="page-wrap nn-hero-grid">
+          <div className="nn-hero-copy">
+            <span className="nn-eyebrow">
+              {lang === 'id'
+                ? 'JATI SOLID JEPARA UNTUK RUMAH INDONESIA'
+                : 'JEPARA SOLID TEAK FOR INDONESIAN HOMES'}
+            </span>
 
-              <h1 className="hero-title">
-                {lang === 'id' ? (
-                  <>
-                    Jati solid untuk ruang yang{' '}
-                    <span className="hero-script">bikin rindu pulang,</span> awet{' '}
-                    <span className="hero-nowrap">bertahun-tahun.</span>
-                  </>
-                ) : (
-                  <>
-                    Solid teak for a home you{' '}
-                    <span className="hero-script">always miss,</span> built to stay for years.
-                  </>
-                )}
-              </h1>
+            <h1 className="nn-hero-title">
+              {lang === 'id' ? (
+                <>
+                  Furnitur jati solid yang{' '}
+                  <span className="nn-script-accent">bikin rindu pulang,</span> dibuat untuk
+                  bertahan lama.
+                </>
+              ) : (
+                <>
+                  Solid teak furniture for{' '}
+                  <span className="nn-script-accent">every day,</span> made to last for years.
+                </>
+              )}
+            </h1>
 
-              <p className="hero-sub">{hero.sub?.[lang] || hero.sub?.en}</p>
+            <p className="nn-hero-sub">{hero.sub?.[lang] || hero.sub?.en}</p>
 
-              <div className="hero-ctas">
-                <Link to="/catalog" className="btn-primary">
-                  <span>{t.heroCta}</span>
-                </Link>
-                <Link to="/about" className="btn-outline">
-                  <span>{t.heroSecondary}</span>
-                </Link>
-              </div>
+            <div className="nn-hero-ctas">
+              <Link to="/catalog" className="nn-btn-solid">
+                {t.heroCta}
+              </Link>
+              <Link to="/lookbook" className="nn-btn-outline">
+                {lang === 'id' ? 'Filosofi kami' : 'Our philosophy'}
+              </Link>
             </div>
           </div>
 
-          <div className="hero-visual-wrap">
-            <Link to="/custom" className="hero-visual hero-visual--square">
+          <div className="nn-hero-media">
+            <Link to="/custom" className="nn-feature-photo nn-feature-photo--hero">
               <SmartImage
                 src={hero.image || '/images/hero-credenza.jpg'}
-                alt={hero.caption?.[lang] || hero.caption?.en || 'rindurumah Hero'}
+                alt={hero.caption?.[lang] || hero.caption?.en || 'rindurumah solid teak'}
                 priority
               />
-              {/* Frosted Glass Hotspot Pill (Nichi Nichi signature touch) */}
               <span className="photo-hotspot-pin">
                 <span className="photo-hotspot-dot" aria-hidden="true" />
                 <span className="photo-hotspot-tag">
                   <span>Sora Fluted Credenza</span>
                   <span className="photo-hotspot-cta">
-                    {lang === 'id' ? 'Custom' : 'Custom'} →
+                    {lang === 'id' ? 'Custom →' : 'Custom →'}
                   </span>
                 </span>
               </span>
             </Link>
-            <div className="hero-photo-caption">
-              <span>{lang === 'id' ? 'RINDURUMAH WORKSHOP · JEPARA' : 'RINDURUMAH WORKSHOP · JEPARA'}</span>
-              <span>@rindurumah.id</span>
+            <div className="nn-photo-credit">
+              <span>RINDURUMAH REAL HOMES · @RINDURUMAH.ID</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Selected Pieces — Soft Warm Paper Band */}
-      <section id="lookbook" className="catalog-section catalog-section--paper">
+      {/* 2. SHOP CATEGORY CAROUSEL — BY TYPE / BY ROOM Toggle + Horizontal Track */}
+      <section className="nn-shop" aria-label={lang === 'id' ? 'Jelajahi koleksi' : 'Shop'}>
         <div className="page-wrap">
-          <div className="section-head">
-            <div className="section-title-group">
-              <span className="section-kicker">
-                {lang === 'id' ? 'Koleksi rindurumah' : 'rindurumah collection'}
-              </span>
-              <h2 className="section-title-display">
-                {t.indexLabel}
-                <span className="section-count-inline">({publishedProducts.length})</span>
+          <div className="nn-shop-head">
+            <div className="nn-heading-stack">
+              <span className="nn-eyebrow">{lang === 'id' ? 'KOLEKSI' : 'SHOP'}</span>
+              <h2 className="nn-section-heading">
+                {lang === 'id' ? (
+                  <>
+                    Temukan <span className="nn-script-accent">yang kamu butuhkan</span>
+                  </>
+                ) : (
+                  <>
+                    Find <span className="nn-script-accent">what you need</span>
+                  </>
+                )}
               </h2>
             </div>
-            <Link to="/catalog" className="section-link-cta">
-              <span>{nav.viewAllCatalog}</span>
-              <ArrowRight size={14} />
-            </Link>
+
+            <div className="nn-shop-controls">
+              <div className="nn-segmented" role="tablist" aria-label="Browse mode">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={shopTab === 'type'}
+                  className={`nn-seg-btn ${shopTab === 'type' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setShopTab('type')
+                    carouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+                  }}
+                >
+                  {lang === 'id' ? 'PER TIPE' : 'BY TYPE'}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={shopTab === 'room'}
+                  className={`nn-seg-btn ${shopTab === 'room' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setShopTab('room')
+                    carouselRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
+                  }}
+                >
+                  {lang === 'id' ? 'PER RUANGAN' : 'BY ROOM'}
+                </button>
+              </div>
+
+              <div className="nn-carousel-arrows">
+                <button
+                  type="button"
+                  className="nn-arrow-sq"
+                  onClick={() => scrollShop(-1)}
+                  disabled={!canScrollLeft}
+                  aria-label="Scroll left"
+                >
+                  <ArrowLeft size={15} />
+                </button>
+                <button
+                  type="button"
+                  className="nn-arrow-sq"
+                  onClick={() => scrollShop(1)}
+                  disabled={!canScrollRight}
+                  aria-label="Scroll right"
+                >
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="card-grid">
-            {featuredProducts.map((item) => (
-              <ProductCard
-                key={item.id}
-                item={item}
-                lang={lang}
-                t={t}
-                isSaved={savedIds.includes(item.id)}
-                angleIdx={angleMap[item.id] ?? 0}
-                onSetAngle={onSetAngle}
-                onToggleSave={onToggleSave}
-                onQuickView={onQuickView}
-              />
+          <div className="nn-shop-track" ref={carouselRef}>
+            {shopCards.map((card, idx) => (
+              <Link key={card.key} to={card.to} className="nn-shop-card">
+                <div className="nn-shop-card-img">
+                  <SmartImage src={card.image} alt={card.label} priority={idx < 5} />
+                </div>
+                <div className="nn-shop-card-label">
+                  <span className="nn-shop-card-name">
+                    <span>{card.label}</span>
+                    {card.count !== null && (
+                      <span className="nn-shop-card-count">{card.count}</span>
+                    )}
+                  </span>
+                  <ArrowRight size={14} className="nn-shop-card-arrow" />
+                </div>
+              </Link>
             ))}
           </div>
-
-          {publishedProducts.length > featuredProducts.length && (
-            <div className="section-center-cta">
-              <Link to="/catalog" className="btn-outline">
-                <span>
-                  {nav.viewAllCatalog} ({publishedProducts.length})
-                </span>
-              </Link>
-            </div>
-          )}
         </div>
       </section>
 
-      {/* 3. Why Solid Teak — Luminous Cream Strip with Handcrafted Cursive Numerals */}
-      <section className="craft-section craft-section--cream" aria-label={t.craftHeading}>
+      {/* 3. PRINCIPLES STRIP — Ultra-Compact 3-Column Manifesto on Cream */}
+      <section className="nn-principles" aria-label={t.craftHeading}>
         <div className="page-wrap">
-          <div className="section-head">
-            <div className="section-title-group">
-              <Link to="/materials" className="section-kicker section-kicker--link">
-                {t.craftHeading} →
+          <Link to="/materials" className="nn-principles-kicker">
+            <span>{lang === 'id' ? 'KENAPA KAYU JATI SOLID' : 'WHY SOLID TEAK'}</span>
+            <ArrowRight size={13} />
+          </Link>
+
+          <div className="nn-principles-grid">
+            {compactPrinciples.map((item) => (
+              <div key={item.num} className="nn-principle-col">
+                <span className="nn-principle-num" aria-hidden="true">
+                  {item.num}
+                </span>
+                <div className="nn-principle-text">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. THE LOOKBOOK TEASER — Full-Bleed Warm Sand Split */}
+      <section className="nn-lookbook" aria-label={dayCopy.title}>
+        <div className="page-wrap nn-lookbook-grid">
+          <div className="nn-lookbook-copy">
+            <span className="nn-eyebrow">{lang === 'id' ? 'LOOKBOOK' : 'THE LOOKBOOK'}</span>
+            <h2 className="nn-section-heading nn-lookbook-heading">
+              {lang === 'id' ? (
+                <>
+                  Seharian <span className="nn-script-accent">di rumah</span>
+                </>
+              ) : (
+                <>
+                  A day <span className="nn-script-accent">at home</span>
+                </>
+              )}
+            </h2>
+            <p className="nn-lookbook-sub">{dayCopy.subtitle}</p>
+
+            {/* 4 Outlined Time-of-Day Anchor Pills */}
+            <div className="nn-day-pills" role="tablist" aria-label="Time of day">
+              {dayCopy.moments.map((moment, idx) => {
+                const isActive = idx === activeMomentIdx
+                return (
+                  <button
+                    key={moment.time}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    className={`nn-day-pill ${isActive ? 'is-active' : ''}`}
+                    onClick={() => setActiveMomentIdx(idx)}
+                    onMouseEnter={() => setActiveMomentIdx(idx)}
+                  >
+                    <span className="nn-day-pill-mark">{momentMarks[idx]}</span>
+                    <span>{moment.time.split(' · ')[0]}</span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <p key={`moment-note-${activeMomentIdx}`} className="nn-lookbook-moment-note nn-soft-reveal">
+              <strong>{activeMoment.headline}.</strong> {activeMoment.body}
+            </p>
+
+            <div className="nn-lookbook-cta-row">
+              <Link to="/lookbook" className="nn-btn-solid">
+                {lang === 'id' ? 'Buka lookbook' : 'Read the lookbook'}
               </Link>
             </div>
-            <Link to="/materials" className="section-link-cta">
-              <span>{lang === 'id' ? 'Panduan kayu & perawatan' : 'Wood finishes & care'}</span>
-              <ArrowRight size={14} />
+          </div>
+
+          <div className="nn-lookbook-media">
+            <Link
+              key={`moment-photo-${activeMomentIdx}`}
+              to={`/product/${activeMoment.productId}`}
+              className="nn-feature-photo nn-feature-photo--lookbook nn-soft-reveal"
+              aria-label={activeMoment.productName}
+            >
+              <SmartImage src={activeMoment.image} alt={activeMoment.productName} priority />
+              <span className="photo-hotspot-pin">
+                <span className="photo-hotspot-dot" aria-hidden="true" />
+                <span className="photo-hotspot-tag">
+                  <span>{activeMoment.productName}</span>
+                  <span className="photo-hotspot-cta">
+                    {lang === 'id' ? 'Lihat →' : 'Shop →'}
+                  </span>
+                </span>
+              </span>
+            </Link>
+            <div className="nn-photo-credit">
+              <span>
+                RINDURUMAH REAL HOMES · {activeMoment.time.toUpperCase()}
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CUSTOMER REVIEWS — Light Off-White Band with Trust Bar + 3-Card Photo Carousel */}
+      <section className="nn-reviews" aria-label={revCopy.title}>
+        <div className="page-wrap">
+          <div className="nn-reviews-head">
+            <div className="nn-heading-stack">
+              <span className="nn-eyebrow">{lang === 'id' ? 'TESTIMONI' : 'REVIEWS'}</span>
+              <h2 className="nn-section-heading">
+                {lang === 'id' ? (
+                  <>
+                    Cerita dari <span className="nn-script-accent">rumah klien</span>
+                  </>
+                ) : (
+                  <>
+                    What our <span className="nn-script-accent">customers say</span>
+                  </>
+                )}
+              </h2>
+            </div>
+            <Link to="/reviews" className="nn-text-underline-link">
+              {lang === 'id' ? 'Lihat semua testimoni' : 'View all reviews'}
             </Link>
           </div>
 
-          <div className="craft-princ-grid">
-            {t.craftBand.map((block, index) => (
-              <div key={block.title} className="craft-princ-item">
-                <span className="craft-princ-num" aria-hidden="true">
-                  {index + 1}.
-                </span>
-                <div className="craft-princ-copy">
-                  <h3 className="craft-princ-title">{block.title}</h3>
-                  <p className="craft-princ-body">{block.body}</p>
-                  {index === 0 ? (
-                    <div className="craft-swatch-box">
-                      <div className="swatch-row">
-                        {FINISH_SWATCHES.map((swatch) => (
-                          <button
-                            key={swatch.id}
-                            type="button"
-                            className={`swatch-chip ${activeSwatch === swatch.id ? 'is-active' : ''}`}
-                            onClick={() => setActiveSwatch(swatch.id)}
-                          >
-                            <span
-                              className="swatch-dot"
-                              style={{ background: swatch.grain || swatch.hex }}
-                            />
-                            <span>{swatch.name}</span>
-                          </button>
-                        ))}
-                      </div>
-                      <p className="craft-swatch-caption">{activeFinishObj.note[lang]}</p>
-                    </div>
-                  ) : index === 1 ? (
-                    <Link to="/materials" className="craft-text-link">
-                      <span>{lang === 'id' ? 'Kayu solid vs MDF' : 'Solid teak vs. MDF'}</span>
-                      <ArrowRight size={14} />
-                    </Link>
-                  ) : (
-                    <Link to="/custom" className="craft-text-link">
-                      <span>{lang === 'id' ? 'Minta estimasi custom' : 'Request a custom quote'}</span>
-                      <ArrowRight size={14} />
+          {/* Centered Trust Summary Bar + 3 Workshop Medals */}
+          <div className="nn-trust-bar">
+            <div className="nn-trust-stars-row">
+              <div className="nn-trust-stars" aria-label="4.9 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} size={15} fill="currentColor" />
+                ))}
+              </div>
+              <span className="nn-trust-score">
+                <strong>{revCopy.ratingScore}</strong> ·{' '}
+                {lang === 'id'
+                  ? '140+ pengiriman terverifikasi'
+                  : '140+ verified deliveries'}
+              </span>
+            </div>
+
+            <div className="nn-trust-medals">
+              <span className="nn-trust-medal">
+                <ShieldCheck size={14} />
+                <span>{lang === 'id' ? '100% Jati Solid' : '100% Solid Teak'}</span>
+              </span>
+              <span className="nn-trust-medal">
+                <Sparkles size={14} />
+                <span>{lang === 'id' ? 'Cek Foto Mentahan' : 'Raw-Wood Checked'}</span>
+              </span>
+              <span className="nn-trust-medal">
+                <PackageCheck size={14} />
+                <span>{lang === 'id' ? 'Kirim Peti Kayu' : 'Crated Delivery'}</span>
+              </span>
+            </div>
+          </div>
+
+          {/* 3-Card Photo Review Carousel */}
+          <div className="nn-reviews-carousel-wrap">
+            <button
+              type="button"
+              className="nn-rev-nav nn-rev-prev"
+              onClick={() => stepReview(-1)}
+              aria-label="Previous reviews"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <div key={`rev-page-${reviewOffset}`} className="nn-reviews-grid nn-soft-reveal">
+              {visibleReviews.map((rev) => (
+                <article key={rev.id} className="nn-review-card">
+                  {rev.photo && (
+                    <Link
+                      to={`/product/${rev.productId}`}
+                      className="nn-review-photo"
+                      aria-label={rev.productName}
+                    >
+                      <SmartImage
+                        src={rev.photo}
+                        alt={`${rev.productName} — ${rev.author}`}
+                      />
                     </Link>
                   )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* 4. The Lookbook: A Day at Home — Warm Morning Honey-Cream Band (#F3E3C3) */}
-      <section className="day-home-section day-home-section--morning" aria-label={dayCopy.title}>
-        <div className="page-wrap">
-          <div className="day-home-grid">
-            <div className="day-home-copy">
-              <span className="section-kicker">{dayCopy.kicker}</span>
-              <h2 className="section-title-display day-home-title">{dayCopy.title}</h2>
-              <p className="day-home-sub">{dayCopy.subtitle}</p>
+                  <div className="nn-review-body">
+                    <p className="nn-review-quote">“{rev.quote[lang] || rev.quote.en}”</p>
 
-              {/* Sharp Rectangular Interactive Moment Chips (Nichi Nichi .day a style) */}
-              <div className="day-chip-row" role="tablist" aria-label="Time of day">
-                {dayCopy.moments.map((moment, idx) => {
-                  const isActive = idx === activeMomentIdx
-                  return (
-                    <button
-                      key={moment.time}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`day-chip-btn ${isActive ? 'is-active' : ''}`}
-                      onClick={() => setActiveMomentIdx(idx)}
-                      onMouseEnter={() => setActiveMomentIdx(idx)}
-                    >
-                      {moment.time}
-                    </button>
-                  )
-                })}
-              </div>
+                    <div className="nn-review-stars" aria-label={`${rev.rating} stars`}>
+                      {Array.from({ length: rev.rating }).map((_, i) => (
+                        <Star key={i} size={12} fill="currentColor" />
+                      ))}
+                    </div>
 
-              <div className="day-active-story">
-                <h3 className="day-active-headline">{activeMoment.headline}</h3>
-                <p className="day-active-body">{activeMoment.body}</p>
-                <Link to={`/product/${activeMoment.productId}`} className="btn-primary">
-                  <span>{dayCopy.shopPiece}</span>
-                </Link>
-              </div>
-            </div>
+                    <div className="nn-review-author">
+                      <strong>{rev.author}</strong>
+                      <CheckCircle2 size={12} className="nn-review-check" />
+                    </div>
 
-            <div className="hero-visual-wrap">
-              <Link
-                to={`/product/${activeMoment.productId}`}
-                className="day-home-stage day-home-stage--square"
-                aria-label={activeMoment.productName}
-              >
-                <div className="day-home-photo">
-                  <SmartImage src={activeMoment.image} alt={activeMoment.productName} />
-                </div>
-                <span className="photo-hotspot-pin">
-                  <span className="photo-hotspot-dot" aria-hidden="true" />
-                  <span className="photo-hotspot-tag">
-                    <span>{activeMoment.productName}</span>
-                    <span className="photo-hotspot-cta">{dayCopy.shopPiece} →</span>
-                  </span>
-                </span>
-              </Link>
-              <div className="hero-photo-caption">
-                <span>{activeMoment.time}</span>
-                <span>@rindurumah.id</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Browse by Room — Warm Paper Band */}
-      {activeCategory && (
-        <section className="room-index-section room-index-section--paper" aria-label={t.roomsHeading}>
-          <div className="page-wrap">
-            <div className="section-head">
-              <div className="section-title-group">
-                <span className="section-kicker">{lang === 'id' ? 'Ruangan' : 'Rooms'}</span>
-                <h2 className="section-title-display">{t.roomsHeading}</h2>
-              </div>
-            </div>
-
-            <div className="room-index-split">
-              <div className="room-index-list">
-                {categories.map((cat) => {
-                  const count = publishedProducts.filter((p) => p.room === cat.slug).length
-                  const isActive = cat.slug === activeCategory.slug
-                  return (
-                    <Link
-                      key={cat.slug}
-                      to={`/category/${cat.slug}`}
-                      className={`room-index-row ${isActive ? 'is-active' : ''}`}
-                      onMouseEnter={() => setHoveredCatSlug(cat.slug)}
-                      onFocus={() => setHoveredCatSlug(cat.slug)}
-                    >
-                      <span className="room-index-thumb">
-                        <SmartImage
-                          src={cat.cover}
-                          alt={cat.name[lang] || cat.name.en}
-                        />
-                      </span>
-                      <div className="room-index-main">
-                        <span className="room-index-name">{cat.name[lang] || cat.name.en}</span>
-                        <span className="room-index-sub">{cat.desc[lang] || cat.desc.en}</span>
-                      </div>
-                      <span className="room-index-meta">
-                        <span>
-                          {count} {count === 1 ? t.pieceSingle : t.piecesUnit}
-                        </span>
-                        <ArrowRight size={15} className="room-index-arrow" />
-                      </span>
+                    <Link to={`/product/${rev.productId}`} className="nn-review-product">
+                      {rev.productName}
                     </Link>
-                  )
-                })}
-              </div>
-
-              <Link
-                to={`/category/${activeCategory.slug}`}
-                className="room-index-preview"
-                aria-label={activeCategory.name[lang] || activeCategory.name.en}
-              >
-                <div className="room-preview-img">
-                  <SmartImage
-                    src={activeCategory.cover}
-                    alt={activeCategory.name[lang] || activeCategory.name.en}
-                  />
-                </div>
-                <div className="room-preview-bar">
-                  <span>{activeCategory.name[lang] || activeCategory.name.en}</span>
-                  <span className="room-preview-cta">
-                    {t.openCategory} <ArrowRight size={14} />
-                  </span>
-                </div>
-              </Link>
+                  </div>
+                </article>
+              ))}
             </div>
-          </div>
-        </section>
-      )}
 
-      {/* 6. Real Homes Reviews — Luminous Cream Band with Crisp White Review Cards */}
-      <section className="home-reviews-section home-reviews-section--cream" aria-label={revCopy.title}>
+            <button
+              type="button"
+              className="nn-rev-nav nn-rev-next"
+              onClick={() => stepReview(1)}
+              aria-label="Next reviews"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. IDEAS / EDITORIAL GRID — 3-Column Mixed Feature Grid on Cream */}
+      <section className="nn-ideas" aria-label={journalCopy.kicker}>
         <div className="page-wrap">
-          <div className="section-head">
-            <div className="section-title-group">
-              <span className="section-kicker">{revCopy.kicker}</span>
-              <h2 className="section-title-display">
-                {revCopy.title}
-                <span className="home-rating-inline">
-                  <Star size={14} fill="currentColor" /> {revCopy.ratingScore}
-                </span>
+          <div className="nn-ideas-head">
+            <div className="nn-heading-stack">
+              <span className="nn-eyebrow">{lang === 'id' ? 'CATATAN' : 'IDEAS'}</span>
+              <h2 className="nn-section-heading">
+                {journalCopy.titleStart}
+                <span className="nn-script-accent">{journalCopy.titleScript}</span>
               </h2>
             </div>
-            <Link to="/reviews" className="section-link-cta">
-              <span>{lang === 'id' ? 'Lihat semua testimoni' : 'Read all reviews'}</span>
-              <ArrowRight size={14} />
+            <Link to="/journal" className="nn-text-underline-link">
+              {journalCopy.viewAll}
             </Link>
           </div>
 
-          <div className="reviews-preview-grid">
-            {REVIEWS_DATA.slice(0, 3).map((rev) => (
-              <article
-                key={rev.id}
-                className={`testi-card ${rev.photo ? 'testi-card--with-photo' : 'testi-card--text-only'}`}
+          <div className="nn-ideas-grid">
+            {/* Card 1: Solid Warm Walnut Lead Magnet Block */}
+            <div className="nn-guide-card">
+              <span className="nn-guide-eyebrow">{journalCopy.guideCard.eyebrow}</span>
+              <h3 className="nn-guide-title">
+                {journalCopy.guideCard.titleStart}
+                <span className="nn-guide-script">{journalCopy.guideCard.titleScript}</span>
+              </h3>
+              <p className="nn-guide-body">{journalCopy.guideCard.body}</p>
+              <Link to={journalCopy.guideCard.to} className="nn-guide-btn">
+                {journalCopy.guideCard.cta}
+              </Link>
+            </div>
+
+            {/* Cards 2 & 3: Borderless Photo-Top Editorial Articles */}
+            {featuredArticles.map((art) => (
+              <Link
+                key={art.slug}
+                to={`/journal/${art.slug}`}
+                className="nn-article-card"
               >
-                {rev.photo && (
-                  <Link
-                    to={`/product/${rev.productId}`}
-                    className="testi-photo-btn testi-photo--home"
-                    aria-label={rev.productName}
-                  >
-                    <SmartImage
-                      src={rev.photo}
-                      alt={`${rev.productName} in ${rev.author}'s home`}
-                    />
-                  </Link>
-                )}
-                <div className="testi-card-body">
-                  <div className="testi-author-row">
-                    <div className="testi-author-id">
-                      <strong className="testi-author-name">{rev.author}</strong>
-                      <span className="testi-verified">
-                        <CheckCircle2 size={12} />
-                        <span>{lang === 'id' ? 'Terverifikasi' : 'Verified'}</span>
-                      </span>
-                    </div>
-                  </div>
-                  <div className="review-stars" aria-label={`${rev.rating} out of 5 stars`}>
-                    {Array.from({ length: rev.rating }).map((_, i) => (
-                      <Star key={i} size={12} fill="currentColor" />
-                    ))}
-                  </div>
-                  <p className="testi-quote">“{rev.quote[lang] || rev.quote.en}”</p>
-                  <div className="testi-card-foot">
-                    <span className="testi-location">{rev.city}</span>
-                    <Link to={`/product/${rev.productId}`} className="testi-piece-link">
-                      <span>{rev.productName}</span>
-                      <ArrowRight size={13} />
-                    </Link>
-                  </div>
+                <div className="nn-article-img">
+                  <SmartImage src={art.image} alt={art.title[lang] || art.title.en} />
                 </div>
-              </article>
+                <div className="nn-article-copy">
+                  <h3 className="nn-article-title">{art.title[lang] || art.title.en}</h3>
+                  <p className="nn-article-excerpt">{art.excerpt[lang] || art.excerpt.en}</p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
-    </>
+
+      {/* 7. CLOSING LEAD-CAPTURE STRIP — Asymmetric 2-Column on Ivory */}
+      <NewsletterStrip lang={lang} variant="split" onNotify={onNotify} />
+    </main>
   )
 }

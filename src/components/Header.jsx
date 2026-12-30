@@ -1,8 +1,17 @@
-import { useEffect, useState } from 'react'
-import { ArrowUpRight, Bookmark, LogOut, Menu, User, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowUpRight,
+  Bookmark,
+  ChevronDown,
+  LogOut,
+  Menu,
+  Search,
+  User,
+  X,
+} from 'lucide-react'
 import BrandLogo from './BrandLogo'
 import { useStore } from '../context/StoreContext'
-import { buildWaLink } from '../data/catalog'
+import { FURNITURE_TYPES, buildWaLink } from '../data/catalog'
 import { NAV_COPY } from '../data/pagesData'
 import { Link } from '../utils/router'
 
@@ -14,152 +23,434 @@ export default function Header({
   savedCount,
   onOpenSaved,
   onOpenAuth,
+  onOpenSearch,
   onSignOut,
 }) {
-  const { studio, user } = useStore()
+  const { studio, user, categories } = useStore()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState(null)
+  const [mobileGroup, setMobileGroup] = useState(null)
+  const navRef = useRef(null)
+  const hoverCloseTimer = useRef(null)
   const nav = NAV_COPY[lang]
+
+  const clearHoverTimer = () => {
+    if (hoverCloseTimer.current) {
+      window.clearTimeout(hoverCloseTimer.current)
+      hoverCloseTimer.current = null
+    }
+  }
+
+  const handleHoverEnter = (key) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return
+    clearHoverTimer()
+    setOpenDropdown(key)
+  }
+
+  const handleHoverLeave = () => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches) return
+    clearHoverTimer()
+    hoverCloseTimer.current = window.setTimeout(() => {
+      setOpenDropdown(null)
+    }, 150)
+  }
+
+  useEffect(() => () => clearHoverTimer(), [])
 
   useEffect(() => {
     setMenuOpen(false)
+    setOpenDropdown(null)
+    setMobileGroup(null)
   }, [pathname])
 
-  const navItems = [
-    { to: '/catalog', label: nav.catalog, match: (p) => p === '/catalog' || p.startsWith('/category/') || p.startsWith('/product/') },
-    { to: '/custom', label: nav.custom, match: (p) => p === '/custom' },
-    { to: '/materials', label: nav.materials, match: (p) => p === '/materials' },
-    { to: '/reviews', label: nav.reviews, match: (p) => p === '/reviews' },
-    { to: '/about', label: nav.about, match: (p) => p === '/about' },
-    { to: '/contact', label: nav.contact, match: (p) => p === '/contact' },
-  ]
+  useEffect(() => {
+    const onDocClick = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null)
+      }
+    }
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null)
+        setMenuOpen(false)
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        onOpenSearch?.()
+      }
+    }
+    document.addEventListener('mousedown', onDocClick)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('mousedown', onDocClick)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [onOpenSearch])
+
+  const toggleDropdown = (key) => {
+    setOpenDropdown((prev) => (prev === key ? null : key))
+  }
 
   return (
     <>
-      {/* Calm Warm Sandstone Announcement Strip */}
-      <div className="announcement-bar">
+      {/* Sticky Warm Sandstone Announcement Strip (Only this bar stays sticky on scroll) */}
+      <div className="announcement-bar announcement-bar--sticky">
         <span>
           {lang === 'id'
-            ? 'Dibuat di Jepara untuk ruang yang bikin betah pulang · Pengiriman peti kayu ke seluruh Indonesia'
-            : 'Made in Jepara for spaces you love coming home to · Wooden crate delivery across Indonesia'}
+            ? '100% Jati Solid Jepara · Gratis konsultasi ukuran & pengiriman peti kayu ke seluruh Indonesia'
+            : '100% Solid Jepara Teak · Free sizing consultation & wooden crate delivery across Indonesia'}
         </span>
       </div>
 
-      <header className="topbar">
-        <Link to="/" className="topbar-brand" aria-label={studio.brand}>
-          <BrandLogo showTagline tagline={t.tagline} />
-        </Link>
-
-        <nav className="topbar-nav" aria-label="Primary navigation">
-          {navItems.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              className={`nav-pill ${item.match(pathname) ? 'is-active' : ''}`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="topbar-actions">
-          <div className="lang-switch" role="group" aria-label="Language switch">
-            <button
-              type="button"
-              className={`lang-btn ${lang === 'en' ? 'is-active' : ''}`}
-              onClick={() => setLang('en')}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              className={`lang-btn ${lang === 'id' ? 'is-active' : ''}`}
-              onClick={() => setLang('id')}
-            >
-              ID
-            </button>
-          </div>
-
-          {user ? (
-            <div className="header-user-pill">
-              <User size={13} />
-              <span className="header-user-name">{user.displayName}</span>
+      {/* Nichinichi-Style 2-Tier Centered Header (Scrolls away cleanly) */}
+      <header className="nn-header" ref={navRef}>
+        <div className="page-wrap nn-header-inner">
+          {/* Tier 1: Search & Lang Left · Centered Brand Logo · Account & Saved Right */}
+          <div className="nn-header-top">
+            <div className="nn-header-left">
               <button
                 type="button"
-                className="header-signout-btn"
-                onClick={onSignOut}
-                title={lang === 'id' ? 'Keluar' : 'Sign out'}
-                aria-label={lang === 'id' ? 'Keluar' : 'Sign out'}
+                className="nn-mobile-trigger"
+                onClick={() => setMenuOpen((v) => !v)}
+                aria-label={menuOpen ? nav.closeMenu : nav.menu}
+                aria-expanded={menuOpen}
               >
-                <LogOut size={12} />
+                {menuOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+
+              <button
+                type="button"
+                className="nn-icon-btn nn-search-trigger"
+                onClick={onOpenSearch}
+                aria-label={nav.search}
+                title={`${nav.search} (Ctrl+K)`}
+              >
+                <Search size={18} strokeWidth={1.7} />
+              </button>
+
+              <div className="nn-lang-toggle" role="group" aria-label="Language switch">
+                <button
+                  type="button"
+                  className={lang === 'en' ? 'is-active' : ''}
+                  onClick={() => setLang('en')}
+                >
+                  EN
+                </button>
+                <span className="nn-lang-slash">/</span>
+                <button
+                  type="button"
+                  className={lang === 'id' ? 'is-active' : ''}
+                  onClick={() => setLang('id')}
+                >
+                  ID
+                </button>
+              </div>
+            </div>
+
+            <Link to="/" className="nn-header-brand" aria-label={studio.brand}>
+              <BrandLogo showTagline tagline={t.tagline} />
+            </Link>
+
+            <div className="nn-header-right">
+              {user ? (
+                <div className="nn-user-inline">
+                  <span className="nn-user-name" title={user.displayName}>
+                    {user.displayName}
+                  </span>
+                  <button
+                    type="button"
+                    className="nn-icon-btn"
+                    onClick={onSignOut}
+                    title={lang === 'id' ? 'Keluar' : 'Sign out'}
+                    aria-label={lang === 'id' ? 'Keluar' : 'Sign out'}
+                  >
+                    <LogOut size={16} strokeWidth={1.7} />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="nn-icon-btn"
+                  onClick={onOpenAuth}
+                  aria-label={lang === 'id' ? 'Masuk' : 'Sign in'}
+                  title={lang === 'id' ? 'Masuk' : 'Sign in'}
+                >
+                  <User size={18} strokeWidth={1.7} />
+                </button>
+              )}
+
+              <button
+                type="button"
+                className={`nn-icon-btn nn-saved-icon-btn ${savedCount > 0 ? 'has-items' : ''}`}
+                onClick={onOpenSaved}
+                aria-label={t.saved}
+                title={t.saved}
+              >
+                <Bookmark size={18} strokeWidth={1.7} />
+                {savedCount > 0 && <span className="nn-saved-badge">{savedCount}</span>}
               </button>
             </div>
-          ) : (
-            <button
-              type="button"
-              className="header-auth-btn"
-              onClick={onOpenAuth}
-              aria-label={lang === 'id' ? 'Masuk' : 'Sign in'}
+          </div>
+
+          {/* Tier 2: Centered Horizontal Navigation with Clean Cream Dropdowns */}
+          <nav className="nn-header-nav" aria-label="Primary navigation">
+            <Link to="/" className={`nn-nav-link ${pathname === '/' ? 'is-active' : ''}`}>
+              {nav.home}
+            </Link>
+
+            {/* View by Type Dropdown */}
+            <div
+              className="nn-nav-dropdown-wrap"
+              onMouseEnter={() => handleHoverEnter('type')}
+              onMouseLeave={handleHoverLeave}
             >
-              <User size={14} />
-              <span className="saved-label-text">{lang === 'id' ? 'Masuk' : 'Sign In'}</span>
-            </button>
-          )}
+              <button
+                type="button"
+                className={`nn-nav-link nn-nav-dropdown-btn ${
+                  pathname.startsWith('/type/') || pathname === '/catalog' ? 'is-active' : ''
+                }`}
+                onClick={() => toggleDropdown('type')}
+                aria-expanded={openDropdown === 'type'}
+              >
+                <span>{nav.byType}</span>
+                <ChevronDown
+                  size={13}
+                  className={`nn-nav-caret ${openDropdown === 'type' ? 'is-open' : ''}`}
+                />
+              </button>
 
-          <button
-            type="button"
-            className={`saved-trigger ${savedCount > 0 ? 'has-items' : ''}`}
-            onClick={onOpenSaved}
-            aria-label={t.saved}
-          >
-            <Bookmark size={14} />
-            <span className="saved-label-text">{t.saved}</span>
-            <span className="saved-count">{savedCount}</span>
-          </button>
+              {openDropdown === 'type' && (
+                <div className="nn-dropdown-menu" role="menu">
+                  <Link to="/catalog" className="nn-dropdown-item nn-dropdown-item--all">
+                    {nav.allProducts}
+                  </Link>
+                  {FURNITURE_TYPES.map((ft) => (
+                    <Link
+                      key={ft.slug}
+                      to={`/type/${ft.slug}`}
+                      className={`nn-dropdown-item ${
+                        pathname === `/type/${ft.slug}` ? 'is-active' : ''
+                      }`}
+                    >
+                      {ft.name[lang] || ft.name.en}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
-          <a
-            href={buildWaLink(t.waCustom(studio.brand), studio.whatsappNumber)}
-            target="_blank"
-            rel="noreferrer"
-            className="wa-header-btn"
-          >
-            <span>{t.waDirect}</span>
-          </a>
+            {/* View by Rooms Dropdown */}
+            <div
+              className="nn-nav-dropdown-wrap"
+              onMouseEnter={() => handleHoverEnter('room')}
+              onMouseLeave={handleHoverLeave}
+            >
+              <button
+                type="button"
+                className={`nn-nav-link nn-nav-dropdown-btn ${
+                  pathname.startsWith('/category/') ? 'is-active' : ''
+                }`}
+                onClick={() => toggleDropdown('room')}
+                aria-expanded={openDropdown === 'room'}
+              >
+                <span>{nav.byRoom}</span>
+                <ChevronDown
+                  size={13}
+                  className={`nn-nav-caret ${openDropdown === 'room' ? 'is-open' : ''}`}
+                />
+              </button>
 
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? nav.closeMenu : nav.menu}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+              {openDropdown === 'room' && (
+                <div className="nn-dropdown-menu" role="menu">
+                  {categories.map((cat) => (
+                    <Link
+                      key={cat.slug}
+                      to={`/category/${cat.slug}`}
+                      className={`nn-dropdown-item ${
+                        pathname === `/category/${cat.slug}` ? 'is-active' : ''
+                      }`}
+                    >
+                      {cat.name[lang] || cat.name.en}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/lookbook"
+              className={`nn-nav-link ${pathname === '/lookbook' ? 'is-active' : ''}`}
+            >
+              {nav.lookbook}
+            </Link>
+
+            <Link
+              to="/service-promise"
+              className={`nn-nav-link ${pathname === '/service-promise' ? 'is-active' : ''}`}
+            >
+              {nav.servicePromise}
+            </Link>
+
+            <Link
+              to="/custom"
+              className={`nn-nav-link ${pathname === '/custom' ? 'is-active' : ''}`}
+            >
+              {nav.custom}
+            </Link>
+
+            <Link
+              to="/faq"
+              className={`nn-nav-link ${pathname === '/faq' ? 'is-active' : ''}`}
+            >
+              {nav.faq}
+            </Link>
+
+            <Link
+              to="/journal"
+              className={`nn-nav-link ${
+                pathname === '/journal' || pathname.startsWith('/journal/') ? 'is-active' : ''
+              }`}
+            >
+              {nav.journal}
+            </Link>
+
+            <Link
+              to="/about"
+              className={`nn-nav-link ${pathname === '/about' ? 'is-active' : ''}`}
+            >
+              {nav.about}
+            </Link>
+
+            <Link
+              to="/contact"
+              className={`nn-nav-link ${pathname === '/contact' ? 'is-active' : ''}`}
+            >
+              {nav.contact}
+            </Link>
+          </nav>
         </div>
       </header>
 
-      {/* Clean Mobile Slide-Down Navigation */}
+      {/* Clean Mobile Drawer */}
       {menuOpen && (
         <div className="mobile-nav-overlay" onClick={() => setMenuOpen(false)}>
           <nav
-            className="mobile-nav-panel"
+            className="mobile-nav-panel nn-mobile-drawer"
             aria-label="Mobile navigation"
             onClick={(e) => e.stopPropagation()}
           >
-            <Link
-              to="/"
-              className={`mobile-nav-link ${pathname === '/' ? 'is-active' : ''}`}
-            >
-              {t.home}
-            </Link>
-            {navItems.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`mobile-nav-link ${item.match(pathname) ? 'is-active' : ''}`}
+            <div className="nn-mobile-top-row">
+              <div className="nn-lang-toggle" role="group" aria-label="Language switch">
+                <button
+                  type="button"
+                  className={lang === 'en' ? 'is-active' : ''}
+                  onClick={() => setLang('en')}
+                >
+                  EN
+                </button>
+                <span className="nn-lang-slash">/</span>
+                <button
+                  type="button"
+                  className={lang === 'id' ? 'is-active' : ''}
+                  onClick={() => setLang('id')}
+                >
+                  ID
+                </button>
+              </div>
+              <button
+                type="button"
+                className="nn-icon-btn"
+                onClick={() => {
+                  setMenuOpen(false)
+                  onOpenSearch?.()
+                }}
+                aria-label={nav.search}
               >
-                {item.label}
-              </Link>
-            ))}
+                <Search size={18} />
+              </button>
+            </div>
+
+            <Link to="/" className={`mobile-nav-link ${pathname === '/' ? 'is-active' : ''}`}>
+              {nav.home}
+            </Link>
+
+            <div className="nn-mobile-acc">
+              <button
+                type="button"
+                className="mobile-nav-link nn-mobile-acc-btn"
+                onClick={() => setMobileGroup((g) => (g === 'type' ? null : 'type'))}
+              >
+                <span>{nav.byType}</span>
+                <ChevronDown
+                  size={15}
+                  className={`nn-nav-caret ${mobileGroup === 'type' ? 'is-open' : ''}`}
+                />
+              </button>
+              {mobileGroup === 'type' && (
+                <div className="nn-mobile-sublist">
+                  <Link to="/catalog" className="nn-mobile-sublink">
+                    {nav.allProducts}
+                  </Link>
+                  {FURNITURE_TYPES.map((ft) => (
+                    <Link key={ft.slug} to={`/type/${ft.slug}`} className="nn-mobile-sublink">
+                      {ft.name[lang] || ft.name.en}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="nn-mobile-acc">
+              <button
+                type="button"
+                className="mobile-nav-link nn-mobile-acc-btn"
+                onClick={() => setMobileGroup((g) => (g === 'room' ? null : 'room'))}
+              >
+                <span>{nav.byRoom}</span>
+                <ChevronDown
+                  size={15}
+                  className={`nn-nav-caret ${mobileGroup === 'room' ? 'is-open' : ''}`}
+                />
+              </button>
+              {mobileGroup === 'room' && (
+                <div className="nn-mobile-sublist">
+                  {categories.map((cat) => (
+                    <Link key={cat.slug} to={`/category/${cat.slug}`} className="nn-mobile-sublink">
+                      {cat.name[lang] || cat.name.en}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link to="/lookbook" className={`mobile-nav-link ${pathname === '/lookbook' ? 'is-active' : ''}`}>
+              {nav.lookbook}
+            </Link>
+            <Link to="/service-promise" className={`mobile-nav-link ${pathname === '/service-promise' ? 'is-active' : ''}`}>
+              {nav.servicePromise}
+            </Link>
+            <Link to="/custom" className={`mobile-nav-link ${pathname === '/custom' ? 'is-active' : ''}`}>
+              {nav.custom}
+            </Link>
+            <Link to="/materials" className={`mobile-nav-link ${pathname === '/materials' ? 'is-active' : ''}`}>
+              {nav.materials}
+            </Link>
+            <Link to="/faq" className={`mobile-nav-link ${pathname === '/faq' ? 'is-active' : ''}`}>
+              {nav.faq}
+            </Link>
+            <Link to="/journal" className={`mobile-nav-link ${pathname.startsWith('/journal') ? 'is-active' : ''}`}>
+              {nav.journal}
+            </Link>
+            <Link to="/reviews" className={`mobile-nav-link ${pathname === '/reviews' ? 'is-active' : ''}`}>
+              {nav.reviews}
+            </Link>
+            <Link to="/about" className={`mobile-nav-link ${pathname === '/about' ? 'is-active' : ''}`}>
+              {nav.about}
+            </Link>
+            <Link to="/contact" className={`mobile-nav-link ${pathname === '/contact' ? 'is-active' : ''}`}>
+              {nav.contact}
+            </Link>
+
             <div className="mobile-nav-foot">
               <a
                 href={buildWaLink(t.waCustom(studio.brand), studio.whatsappNumber)}

@@ -1,11 +1,20 @@
 export const NAV_COPY = {
   en: {
+    home: 'Home',
+    byType: 'View by Type',
+    byRoom: 'View by Rooms',
+    lookbook: 'Lookbook',
+    servicePromise: 'Service Promise',
     catalog: 'Catalog',
-    custom: 'Custom',
+    custom: 'Custom Furniture',
     materials: 'Materials',
     reviews: 'Reviews',
-    about: 'About',
+    faq: 'FAQ',
+    journal: 'Journal',
+    about: 'About Us',
     contact: 'Contact',
+    search: 'Search',
+    searchPlaceholder: 'Search furniture, rooms, or guides...',
     viewAllCatalog: 'View all pieces',
     menu: 'Menu',
     closeMenu: 'Close',
@@ -13,16 +22,28 @@ export const NAV_COPY = {
     footerStudio: 'Studio',
     footerConnect: 'Connect',
     allProducts: 'All Furniture',
+    privacyPolicy: 'Privacy Policy',
+    refundPolicy: 'Return & Warranty',
+    termsPolicy: 'Terms of Service',
     hours: 'Mon – Sat · 09:00 – 17:00 WIB',
-    copyright: (brand) => `© ${new Date().getFullYear()} ${brand}. Handcrafted in Jepara.`,
+    copyright: (brand) => `© ${new Date().getFullYear()}, ${brand} · Handcrafted in Jepara.`,
   },
   id: {
+    home: 'Beranda',
+    byType: 'Per Tipe',
+    byRoom: 'Per Ruangan',
+    lookbook: 'Lookbook',
+    servicePromise: 'Janji Layanan',
     catalog: 'Katalog',
-    custom: 'Custom',
+    custom: 'Pesan Custom',
     materials: 'Material',
     reviews: 'Testimoni',
-    about: 'Tentang',
+    faq: 'FAQ',
+    journal: 'Catatan',
+    about: 'Tentang Kami',
     contact: 'Kontak',
+    search: 'Cari',
+    searchPlaceholder: 'Cari furnitur, ruangan, atau panduan...',
     viewAllCatalog: 'Lihat semua produk',
     menu: 'Menu',
     closeMenu: 'Tutup',
@@ -30,8 +51,11 @@ export const NAV_COPY = {
     footerStudio: 'Studio',
     footerConnect: 'Hubungi',
     allProducts: 'Semua Produk',
+    privacyPolicy: 'Kebijakan Privasi',
+    refundPolicy: 'Retur & Garansi',
+    termsPolicy: 'Syarat & Ketentuan',
     hours: 'Senin – Sabtu · 09:00 – 17:00 WIB',
-    copyright: (brand) => `© ${new Date().getFullYear()} ${brand}. Dikerjakan di Jepara.`,
+    copyright: (brand) => `© ${new Date().getFullYear()}, ${brand} · Dikerjakan di Jepara.`,
   },
 }
 
@@ -642,7 +666,7 @@ export const REVIEWS_DATA = [
     productId: 'krepyak-wardrobe',
     productName: 'Krepyak 2-Door Wardrobe',
     finish: 'Natural',
-    photo: '/images/curated/krepyak-wardrobe-1.jpg',
+    photo: '/images/reviews/rev-nadia-krepyak.jpg',
     photoAspect: 'portrait',
     rating: 5,
     date: 'Nov 2026',
@@ -660,7 +684,7 @@ export const REVIEWS_DATA = [
     productId: 'safa-marwa-coffee-table',
     productName: 'Safa Marwa 2-in-1 Coffee Table',
     finish: 'Natural',
-    photo: '/images/curated/safa-marwa-1.jpg',
+    photo: '/images/reviews/rev-raka-safa-marwa.jpg',
     photoAspect: 'landscape',
     rating: 5,
     date: 'Oct 2026',
@@ -695,7 +719,7 @@ export const REVIEWS_DATA = [
     productId: 'nara-cabinet',
     productName: 'Nara Scallop Cabinet',
     finish: 'Dark Brown',
-    photo: '/images/cabinet-closed.jpg',
+    photo: '/images/reviews/rev-dina-nara.jpg',
     photoAspect: 'portrait',
     rating: 5,
     date: 'Nov 2026',
@@ -713,7 +737,7 @@ export const REVIEWS_DATA = [
     productId: 'o-round-dining-set',
     productName: 'O Round 4-Seater Dining Set',
     finish: 'Natural',
-    photo: '/images/curated/o-dining-1.jpg',
+    photo: '/images/reviews/rev-hendra-dining.jpg',
     photoAspect: 'landscape',
     rating: 5,
     date: 'Sep 2026',
@@ -731,7 +755,7 @@ export const REVIEWS_DATA = [
     productId: 'asher-bed-frame',
     productName: 'Asher Solid Teak Bed Frame',
     finish: 'Natural',
-    photo: '/images/curated/asher-bed-1.jpg',
+    photo: '/images/reviews/rev-siti-asher.jpg',
     photoAspect: 'landscape',
     rating: 5,
     date: 'Oct 2026',
@@ -766,7 +790,7 @@ export const REVIEWS_DATA = [
     productId: 'vani-vanity-set',
     productName: 'Vani Flip-Top Vanity Set',
     finish: 'Walnut B',
-    photo: '/images/curated/vani-vanity-1.jpg',
+    photo: '/images/reviews/rev-putri-vani.jpg',
     photoAspect: 'portrait',
     rating: 5,
     date: 'Nov 2026',
@@ -966,5 +990,768 @@ export const CONTACT_PAGE_COPY = {
         a: 'Garansi 1 tahun mencakup kekuatan sambungan kayu, perubahan bentuk kayu yang ekstrem, dan hardware pada pemakaian indoor normal.',
       },
     ],
+  },
+}
+
+export const LOOKBOOK_PAGE_COPY = {
+  en: {
+    kicker: 'Our Lookbook & Philosophy',
+    symbol: 'rindu',
+    titleStart: 'Rindurumah means ',
+    titleScript: 'longing for home.',
+    lead:
+      'Every piece we build starts from the quiet moments that make you want to hurry back through your own front door — morning coffee, focused afternoons, slow evenings, and restful nights.',
+    heroCaption: 'RINDURUMAH REAL HOMES · JEPARA SOLID TEAK',
+    heroProductId: 'safa-marwa-coffee-table',
+    heroProductName: 'Safa Marwa 2-in-1 Coffee Table',
+    manifestoTitle: 'Furniture is more than an object. It is what makes a home.',
+    manifestoIntro:
+      'Rather than chasing disposable showroom trends, we shape oven-dried Jepara solid teak into calm, practical forms that grow warmer every year your family lives with them.',
+    chapters: [
+      {
+        id: 'morning',
+        mark: '01',
+        tabLabel: 'Morning · Dining',
+        shortTab: 'Morning',
+        timeTag: '07:00 · MORNING',
+        title: 'Coffee before the city wakes up',
+        body: 'The day begins around a warm solid teak surface. Thick tabletops sealed matte and food-safe let you pour coffee, prep breakfast, and wipe away spills without stressing over water rings.',
+        roomSlug: 'dining',
+        roomCta: 'Shop Dining Room',
+        image: '/images/curated/o-dining-1.jpg',
+        credit: 'RINDURUMAH REAL HOMES · CANGGU',
+        hotspotProductId: 'o-round-dining-set',
+        hotspotProductName: 'O Round 4-Seater Dining Set',
+        featuredIds: ['o-round-dining-set', 'rua-dining', 'hiro-dining-chair'],
+      },
+      {
+        id: 'midday',
+        mark: '02',
+        tabLabel: 'Midday · Work & Living',
+        shortTab: 'Midday',
+        timeTag: '13:00 · MIDDAY',
+        title: 'Quiet focus in compact spaces',
+        body: 'Working from home should stay tidy and calm. Slim vertical desks and open-shelf dividers let daylight travel across the room while hiding cables, routers, and notebooks cleanly away.',
+        roomSlug: 'living',
+        roomCta: 'Shop Work & Living',
+        image: '/images/curated/danish-desk-1.jpg',
+        credit: 'RINDURUMAH REAL HOMES · KEMANG',
+        hotspotProductId: 'danish-multi-desk',
+        hotspotProductName: 'Danish Ladder Multi-Desk',
+        featuredIds: ['danish-multi-desk', 'samii-display-rack', 'vani-vanity-set'],
+      },
+      {
+        id: 'evening',
+        mark: '03',
+        tabLabel: 'Evening · Living',
+        shortTab: 'Evening',
+        timeTag: '18:30 · EVENING',
+        title: 'The warmth you missed all day',
+        body: 'Drop your bag, sink into hand-sanded teak armrests, and let the room exhale. Rounded coffee tables and armless sofas keep walkways open so evenings feel unhurried even in compact homes.',
+        roomSlug: 'living',
+        roomCta: 'Shop Living Room',
+        image: '/images/lounge-chair.jpg',
+        credit: 'RINDURUMAH REAL HOMES · BSD CITY',
+        hotspotProductId: 'loka-lounge',
+        hotspotProductName: 'Loka Bouclé Lounge',
+        featuredIds: ['loka-lounge', 'safa-marwa-coffee-table', 'golden-armless-sofa'],
+      },
+      {
+        id: 'night',
+        mark: '04',
+        tabLabel: 'Night · Bedroom & Bath',
+        shortTab: 'Night',
+        timeTag: '22:00 · NIGHT',
+        title: 'Restful, breathable, zero clutter',
+        body: 'Before sleep, everything settles back into place — flip-top vanities close flat, krepyak louvers keep clothes airy, moisture-sealed bath cabinets keep towels neat, and solid teak bed frames stay dead silent.',
+        roomSlug: 'bedroom',
+        roomCta: 'Shop Bedroom',
+        image: '/images/curated/asher-bed-1.jpg',
+        credit: 'RINDURUMAH REAL HOMES · BANDUNG',
+        hotspotProductId: 'asher-bed-frame',
+        hotspotProductName: 'Asher Solid Teak Bed Frame',
+        featuredIds: ['asher-bed-frame', 'krepyak-wardrobe', 'kala-nightstand', 'nara-cabinet'],
+      },
+    ],
+    inThisRoom: 'In this room',
+    viewAllRoom: 'View all',
+    realHomesKicker: 'Real homes',
+    realHomesTitle: 'Rindurumah in everyday spaces',
+    realHomesSub: 'Photos shared by homeowners and interior studios across Indonesia.',
+    closingKicker: 'Start with one room',
+    closingTitleStart: 'Make every day ',
+    closingTitleScript: 'a little warmer.',
+  },
+  id: {
+    kicker: 'Lookbook & Filosofi',
+    symbol: 'rindu',
+    titleStart: 'Rindurumah adalah ',
+    titleScript: 'alasan untuk pulang.',
+    lead:
+      'Setiap furnitur kami berangkat dari momen sederhana yang bikin kamu ingin cepat pulang — kopi pagi, siang yang fokus dan rapi, sore yang hangat, hingga malam yang tenang.',
+    heroCaption: 'RUMAH KLIEN RINDURUMAH · JATI SOLID JEPARA',
+    heroProductId: 'safa-marwa-coffee-table',
+    heroProductName: 'Safa Marwa 2-in-1 Coffee Table',
+    manifestoTitle: 'Furnitur bukan sekadar benda. Ia adalah rasa di dalam rumah.',
+    manifestoIntro:
+      'Alih-alih mengejar tren cepat yang mudah rusak, kami membentuk jati tua kering oven dari Jepara menjadi proporsi tenang yang makin akrab setiap tahun bersama keluargamu.',
+    chapters: [
+      {
+        id: 'morning',
+        mark: '01',
+        tabLabel: 'Pagi · Ruang Makan',
+        shortTab: 'Pagi',
+        timeTag: '07:00 · PAGI',
+        title: 'Kopi hangat sebelum hari dimulai',
+        body: 'Pagi selalu terasa lebih pelan di sekitar permukaan jati solid. Daun meja tebal berlapis doff food-safe siap menemani sarapan harian dan mudah dilap bersih dari kopi maupun sambal.',
+        roomSlug: 'dining',
+        roomCta: 'Lihat Ruang Makan',
+        image: '/images/curated/o-dining-1.jpg',
+        credit: 'RUMAH KLIEN RINDURUMAH · CANGGU',
+        hotspotProductId: 'o-round-dining-set',
+        hotspotProductName: 'O Round 4-Seater Dining Set',
+        featuredIds: ['o-round-dining-set', 'rua-dining', 'hiro-dining-chair'],
+      },
+      {
+        id: 'midday',
+        mark: '02',
+        tabLabel: 'Siang · Kerja & Ruang Tamu',
+        shortTab: 'Siang',
+        timeTag: '13:00 · SIANG',
+        title: 'Fokus bekerja di sudut yang lega',
+        body: 'Kerja dari rumah tetap bisa terasa rapi dan tenang. Meja kerja vertikal yang ramping dan rak terbuka membiarkan cahaya tetap mengalir sementara kabel serta dokumen tersimpan rapi.',
+        roomSlug: 'living',
+        roomCta: 'Lihat Ruang Kerja & Tamu',
+        image: '/images/curated/danish-desk-1.jpg',
+        credit: 'RUMAH KLIEN RINDURUMAH · KEMANG',
+        hotspotProductId: 'danish-multi-desk',
+        hotspotProductName: 'Danish Ladder Multi-Desk',
+        featuredIds: ['danish-multi-desk', 'samii-display-rack', 'vani-vanity-set'],
+      },
+      {
+        id: 'evening',
+        mark: '03',
+        tabLabel: 'Sore · Pulang ke Rumah',
+        shortTab: 'Sore',
+        timeTag: '18:30 · SORE',
+        title: 'Kehangatan yang dirindukan seharian',
+        body: 'Taruh tas, duduk di kursi bersandaran jati halus, dan biarkan lelah perlahan reda. Meja tamu bulat ramah anak dan sofa tanpa lengan menjaga jalur jalan tetap lapang.',
+        roomSlug: 'living',
+        roomCta: 'Lihat Ruang Tamu',
+        image: '/images/lounge-chair.jpg',
+        credit: 'RUMAH KLIEN RINDURUMAH · BSD CITY',
+        hotspotProductId: 'loka-lounge',
+        hotspotProductName: 'Loka Bouclé Lounge',
+        featuredIds: ['loka-lounge', 'safa-marwa-coffee-table', 'golden-armless-sofa'],
+      },
+      {
+        id: 'night',
+        mark: '04',
+        tabLabel: 'Malam · Kamar & Bath',
+        shortTab: 'Malam',
+        timeTag: '22:00 · MALAM',
+        title: 'Kamar tenang, sejuk, tanpa sesak',
+        body: 'Menjelang tidur semuanya kembali pada tempatnya — meja rias lipat menutup rata, pintu krepyak menjaga baju bebas apek, kabinet kamar mandi tetap kering, dan dipan jati solid kokoh tanpa bunyi.',
+        roomSlug: 'bedroom',
+        roomCta: 'Lihat Kamar Tidur',
+        image: '/images/curated/asher-bed-1.jpg',
+        credit: 'RUMAH KLIEN RINDURUMAH · BANDUNG',
+        hotspotProductId: 'asher-bed-frame',
+        hotspotProductName: 'Asher Solid Teak Bed Frame',
+        featuredIds: ['asher-bed-frame', 'krepyak-wardrobe', 'kala-nightstand', 'nara-cabinet'],
+      },
+    ],
+    inThisRoom: 'Di ruangan ini',
+    viewAllRoom: 'Lihat semua',
+    realHomesKicker: 'Rumah klien',
+    realHomesTitle: 'Rindurumah di ruang nyata',
+    realHomesSub: 'Dokumentasi dari pemilik rumah dan studio interior di berbagai kota Indonesia.',
+    closingKicker: 'Mulai dari satu sudut',
+    closingTitleStart: 'Bikin setiap hari ',
+    closingTitleScript: 'terasa lebih hangat.',
+  },
+}
+
+export const JOURNAL_ARTICLES = [
+  {
+    slug: 'furnitur-ruang-ringkas',
+    category: { en: 'Small Spaces', id: 'Ruang Ringkas' },
+    readTime: { en: '4 min read', id: '4 menit baca' },
+    date: 'Dec 2026',
+    image: '/images/curated/danish-desk-1.jpg',
+    title: {
+      en: 'Solid Wood Furniture for Compact Homes & Apartments',
+      id: 'Memilih Furnitur Jati Solid untuk Rumah & Apartemen Ringkas',
+    },
+    excerpt: {
+      en: 'How vertical storage, armless sofas, and 100 cm round dining tables make compact rooms feel open without sacrificing real solid wood.',
+      id: 'Cara rak vertikal, sofa tanpa lengan, dan meja makan bulat 100 cm membuat ruangan ringkas terasa lega tanpa kompromi material.',
+    },
+    sections: {
+      en: [
+        {
+          heading: '1. Lift visual weight off the floor',
+          body: 'Bulky box-to-floor cabinets shrink a room immediately. Choosing solid teak pieces on tapered legs — like our Krepyak Wardrobe or Kala Slim Nightstand — lets daylight and floor lines continue underneath, making a 3×3 m bedroom breathe.',
+        },
+        {
+          heading: '2. Go vertical before going wide',
+          body: 'A wall space of just 100 × 50 cm is enough for a full workstation when storage climbs upward. A ladder multi-desk replaces a separate desk and bookshelf in one grounded footprint.',
+        },
+        {
+          heading: '3. Choose rounded silhouettes for tight walkways',
+          body: 'In compact dining corners and living rooms, sharp corners interrupt movement. A 100 cm round teak dining table or nested round coffee table softens traffic paths and keeps toddlers safe.',
+        },
+      ],
+      id: [
+        {
+          heading: '1. Pilih kaki ramping agar lantai tetap terlihat',
+          body: 'Lemari kotak yang menempel penuh ke lantai langsung bikin kamar terasa sempit. Furnitur berkaki jati tirus — seperti Lemari Krepyak atau Nakas Kala — membiarkan cahaya dan garis lantai terus mengalir, membuat kamar 3×3 m terasa lebih lapang.',
+        },
+        {
+          heading: '2. Manfaatkan ruang vertikal sebelum melebar',
+          body: 'Area dinding selebar 100 × 50 cm sudah cukup untuk area kerja utuh jika penyimpanan naik ke atas. Meja kerja vertikal menggantikan meja dan rak buku terpisah dalam satu tapak ringkas.',
+        },
+        {
+          heading: '3. Gunakan bentuk bulat di jalur lalu-lalang sempit',
+          body: 'Di sudut makan atau ruang tamu yang ringkas, sudut tajam sering mengganggu pergerakan. Meja makan bulat 100 cm atau meja tamu bundar 2-in-1 membuat gerak lebih luwes sekaligus ramah anak.',
+        },
+      ],
+    },
+    relatedProductIds: ['danish-multi-desk', 'o-round-dining-set', 'golden-armless-sofa'],
+  },
+  {
+    slug: 'jati-solid-vs-mdf',
+    category: { en: 'Materials & Health', id: 'Material & Kesehatan' },
+    readTime: { en: '5 min read', id: '5 menit baca' },
+    date: 'Nov 2026',
+    image: '/images/curated/krepyak-wardrobe-2.jpg',
+    title: {
+      en: 'Solid Teak vs. MDF: Why Indoor Air & Longevity Matter',
+      id: 'Jati Solid vs MDF: Pengaruhnya ke Udara Kamar & Umur Pakai',
+    },
+    excerpt: {
+      en: 'Why flat-pack boards swell in Indonesian humidity and release synthetic glue odours — and how oven-dried solid teak avoids both.',
+      id: 'Kenapa papan tempelan cepat menggelembung di iklim lembap Indonesia dan berbau lem kimia — serta bedanya dengan jati solid kering oven.',
+    },
+    sections: {
+      en: [
+        {
+          heading: 'What actually sits inside flat-pack furniture?',
+          body: 'MDF and particleboard bind sawdust together with urea-formaldehyde resins. Inside closed air-conditioned bedrooms, those glues can off-gas sharp chemical odours for months, especially in warm tropical climates.',
+        },
+        {
+          heading: 'Built for Indonesian humidity',
+          body: 'Aged Perhutani teak naturally contains protective wood oils and silica. Once kiln-dried to indoor moisture balance, it resists swelling in humid bedrooms and even handles daily bathroom steam cleanly.',
+        },
+        {
+          heading: 'Repairable decades from now',
+          body: 'When laminated veneer chips, the piece heads to landfill. A solid teak dining table or sideboard can be lightly sanded and re-oiled years later — looking richer after a decade than on day one.',
+        },
+      ],
+      id: [
+        {
+          heading: 'Apa isi sebenarnya di balik furnitur papan tempelan?',
+          body: 'MDF dan particleboard menyatukan serbuk kayu memakai lem kimia berbahan resin. Di dalam kamar tidur ber-AC yang tertutup, bau lem sintetis ini sering tertinggal berbulan-bulan di udara ruangan.',
+        },
+        {
+          heading: 'Tahan lembap untuk iklim tropis Indonesia',
+          body: 'Kayu jati tua Perhutani secara alami kaya minyak pelindung. Setelah dikeringkan di ruang oven hingga kadar air seimbang, jati jauh lebih stabil di kamar lembap bahkan tahan uap kamar mandi harian.',
+        },
+        {
+          heading: 'Bisa disegarkan kembali puluhan tahun lagi',
+          body: 'Saat pelapis HPL atau veneer terkelupas, furnitur biasanya berakhir diganti baru. Sebaliknya, meja makan atau lemari jati solid cukup diamplas halus dan dilapisi ulang agar kembali hangat seperti baru.',
+        },
+      ],
+    },
+    relatedProductIds: ['krepyak-wardrobe', 'nara-cabinet', 'rua-dining'],
+  },
+  {
+    slug: 'panduan-ukur-ruang',
+    category: { en: 'Custom Guide', id: 'Panduan Custom' },
+    readTime: { en: '3 min read', id: '3 menit baca' },
+    date: 'Oct 2026',
+    image: '/images/hero-credenza.jpg',
+    title: {
+      en: 'How to Measure Your Space Before Ordering Custom Teak',
+      id: 'Cara Mengukur Sudut Rumah Sebelum Pesan Furnitur Custom',
+    },
+    excerpt: {
+      en: 'A simple 5-minute checklist covering wall clearances, skirting boards, staircase turns, and daylight wood stain matching.',
+      id: 'Checklist 5 menit untuk mengecek jarak dinding, plint keramik, belokan tangga, dan mencocokkan warna finishing di cahaya ruangmu.',
+    },
+    sections: {
+      en: [
+        {
+          heading: '1. Leave breathing room for skirting & sockets',
+          body: 'Measure between walls at floor level and waist height, noting where power sockets, AC plugs, or floor skirting sit. Even a 2 cm back-panel cutout makes cable management invisible.',
+        },
+        {
+          heading: '2. Check doors, elevators & stair turns',
+          body: 'Before finalizing a wardrobe or bed frame over 160 cm, measure elevator door width and tight staircase landings. Tell us upfront and we can engineer knock-down steel-bolt joinery.',
+        },
+        {
+          heading: '3. Test wood tones against your evening lighting',
+          body: 'Warm 3000K bulbs make Natural and Walnut B tones glow golden, while cool white light pairs well with Salak or Matte Black. Ask our workshop for daylight + indoor video swatches anytime.',
+        },
+      ],
+      id: [
+        {
+          heading: '1. Cek posisi plint lantai & stopkontak',
+          body: 'Ukur lebar dinding di bagian lantai maupun setinggi pinggang, lalu tandai posisi stopkontak atau sakelar. Cukup minta coakan kecil 2 cm di belakang kabinet agar kabel hilang dari pandangan.',
+        },
+        {
+          heading: '2. Ukur pintu masuk, lift & belokan tangga',
+          body: 'Sebelum mengunci ukuran lemari atau dipan di atas 160 cm, cek lebar pintu lift atau tikungan tangga rumah. Infokan di awal agar tim Jepara kami siapkan sistem knock-down baut baja bila perlu.',
+        },
+        {
+          heading: '3. Sesuaikan warna kayu dengan lampu ruangan',
+          body: 'Lampu warm white 3000K bikin warna Natural dan Walnut B tampak keemasan hangat, sedangkan ruang berlampukan putih netral cocok dipadu Salak atau Hitam Doff. Minta video swatch gratis lewat WA kami.',
+        },
+      ],
+    },
+    relatedProductIds: ['kala-nightstand', 'asher-bed-frame', 'samii-display-rack'],
+  },
+]
+
+export const JOURNAL_PAGE_COPY = {
+  en: {
+    kicker: 'Ideas & Notes',
+    titleStart: 'Notes for ',
+    titleScript: 'inspiration',
+    subtitle:
+      'Practical notes on solid teak care, compact home proportions, and preparing your room for custom furniture.',
+    viewAll: 'View all',
+    readMore: 'Read article',
+    backToJournal: 'Back to Journal',
+    relatedPieces: 'Pieces mentioned in this note',
+    guideCard: {
+      eyebrow: 'FREE GUIDE · SOLID TEAK',
+      titleStart: 'Guide to custom teak ',
+      titleScript: 'for your home',
+      body: 'Everything you need to know about wood finishes, measuring walls, and caring for solid teak in Indonesia.',
+      cta: 'Read the guide',
+      to: '/materials',
+    },
+  },
+  id: {
+    kicker: 'Catatan & Inspirasi',
+    titleStart: 'Catatan untuk ',
+    titleScript: 'inspirasi ruang',
+    subtitle:
+      'Panduan ringkas soal merawat kayu jati solid, menata ruangan ringkas, dan menyiapkan ukuran sebelum pesan custom.',
+    viewAll: 'Lihat semua',
+    readMore: 'Baca selengkapnya',
+    backToJournal: 'Kembali ke Catatan',
+    relatedPieces: 'Produk yang dibahas',
+    guideCard: {
+      eyebrow: 'PANDUAN GRATIS · JATI SOLID',
+      titleStart: 'Panduan jati solid ',
+      titleScript: 'untuk rumahmu',
+      body: 'Semua hal penting soal warna finishing, cara ukur ruang, dan perawatan harian kayu jati di iklim Indonesia.',
+      cta: 'Baca panduan',
+      to: '/materials',
+    },
+  },
+}
+
+export const SERVICE_PROMISE_COPY = {
+  en: {
+    kicker: 'Service Promise',
+    titleStart: 'Solid teak online, ',
+    titleScript: 'without the guesswork.',
+    subtitle:
+      'Buying real wood furniture made to order should feel reassuring from the first message to the day the wooden crate arrives at your front door.',
+    pillars: [
+      {
+        num: '01',
+        title: 'Raw-wood photo approval',
+        badge: 'BEFORE FINISHING',
+        body: 'Before a single drop of stain touches your piece, we send clear photos of the raw sanded teak straight from our Jepara bench so you can verify grain, dimensions, and joinery yourself.',
+      },
+      {
+        num: '02',
+        title: '100% solid teak inside & out',
+        badge: 'ZERO MDF',
+        body: 'Drawer sides, inner shelves, and back frames are real oven-dried Perhutani teak — zero hidden particleboard, zero swelling, and cleaner indoor air.',
+      },
+      {
+        num: '03',
+        title: 'Wooden crate & fast damage resolution',
+        badge: 'PROTECTED DELIVERY',
+        body: 'Every order is wrapped in thick foam inside a solid wooden crate and shipped via trusted Jepara furniture trucking. If anything ever arrives bumped, we repair, touch up, or replace it promptly.',
+      },
+      {
+        num: '04',
+        title: '1-year structural warranty & upfront pricing',
+        badge: 'NO HIDDEN FEES',
+        body: 'Your total quote includes production, wooden crate, and trucking before you pay a single rupiah of DP — backed by our 1-year warranty on structural joinery and hardware.',
+      },
+    ],
+    timelineKicker: 'How every order moves',
+    timelineTitle: 'From Jepara workshop to your room',
+    timeline: [
+      {
+        step: 'Step 01',
+        title: 'Confirm size, finish & shipping',
+        time: 'Day 1',
+        desc: 'Chat on WhatsApp for exact dimensions, finish swatch videos, and transparent crated trucking cost to your kecamatan.',
+      },
+      {
+        step: 'Step 02',
+        title: 'Timber selection & joinery',
+        time: 'Week 1 – 3',
+        desc: 'Our Jepara craftspeople cut oven-dried teak planks and assemble traditional mortise-and-tenon joinery.',
+      },
+      {
+        step: 'Step 03',
+        title: 'Raw-wood photo check',
+        time: 'Before stain',
+        desc: 'You receive raw sanded photos on WhatsApp for approval before the piece enters our finishing room.',
+      },
+      {
+        step: 'Step 04',
+        title: 'Matte finishing, QC & crated delivery',
+        time: 'Final week',
+        desc: 'Hand-sanded matte coating cures cleanly, followed by final QC photos, thick foam + wooden crate packing, and door-to-door delivery.',
+      },
+    ],
+    ctaTitle: 'Have a question before ordering?',
+    ctaSub: 'Read our FAQ or message our workshop directly on WhatsApp — zero obligation.',
+    ctaFaq: 'Read FAQ',
+    ctaWa: 'Chat on WhatsApp',
+  },
+  id: {
+    kicker: 'Janji Layanan',
+    titleStart: 'Pesan jati solid online, ',
+    titleScript: 'tanpa rasa ragu.',
+    subtitle:
+      'Memesan furnitur kayu asli secara made-to-order seharusnya terasa tenang sejak chat pertama sampai peti kayu tiba dengan aman di depan rumahmu.',
+    pillars: [
+      {
+        num: '01',
+        title: 'Approval foto kayu mentahan',
+        badge: 'SEBELUM FINISHING',
+        body: 'Sebelum warna finishing disentuhkan ke kayu, kami kirim foto kayu mentah hasil amplas langsung dari workshop Jepara agar kamu bisa cek serat, ukuran, dan kerapian sambungannya.',
+      },
+      {
+        num: '02',
+        title: '100% jati solid luar-dalam',
+        badge: 'TANPA MDF',
+        body: 'Sisi laci, rak dalam, hingga rangka belakang tetap memakai kayu jati tua Perhutani kering oven — tanpa particleboard tersembunyi, anti menggelembung, dan udara rumah lebih sehat.',
+      },
+      {
+        num: '03',
+        title: 'Peti kayu & solusi cepat bila ada kendala',
+        badge: 'PENGIRIMAN AMAN',
+        body: 'Setiap unit dibungkus foam tebal di dalam peti kayu solid dan diantar truk mebel Jepara. Jika terjadi lecet di jalan, kami tangani cepat lewat perbaikan maupun penggantian.',
+      },
+      {
+        num: '04',
+        title: 'Garansi konstruksi 1 tahun & harga transparan',
+        badge: 'TANPA BIAYA KEJUTAN',
+        body: 'Total biaya produksi, peti kayu, dan ongkir truk kami rincikan di awal sebelum kamu transfer DP — lengkap dengan garansi 1 tahun untuk struktur kayu dan hardware.',
+      },
+    ],
+    timelineKicker: 'Alur pengerjaan',
+    timelineTitle: 'Dari meja kerja Jepara ke sudut rumahmu',
+    timeline: [
+      {
+        step: 'Tahap 01',
+        title: 'Kunci ukuran, warna & ongkir',
+        time: 'Hari 1',
+        desc: 'Diskusi santai di WhatsApp untuk memastikan dimensi, video swatch warna, dan ongkir truk peti kayu ke kecamatanmu.',
+      },
+      {
+        step: 'Tahap 02',
+        title: 'Pemilihan kayu & perakitan',
+        time: 'Minggu 1 – 3',
+        desc: 'Pengrajin Jepara memotong papan jati kering oven dan merakit sambungan kayu purus yang kokoh.',
+      },
+      {
+        step: 'Tahap 03',
+        title: 'Cek foto kayu mentahan',
+        time: 'Sebelum cat',
+        desc: 'Kamu menerima foto kayu mentah di WhatsApp untuk dicek bersama sebelum unit masuk ruang finishing.',
+      },
+      {
+        step: 'Tahap 04',
+        title: 'Finishing doff, QC & kirim peti kayu',
+        time: 'Minggu akhir',
+        desc: 'Pelapisan doff halus dikeringkan sempurna, foto QC akhir dikirim, lalu dipacking foam + peti kayu menuju alamatmu.',
+      },
+    ],
+    ctaTitle: 'Masih ada yang ingin ditanyakan?',
+    ctaSub: 'Cek daftar FAQ lengkap atau langsung chat tim workshop kami di WhatsApp.',
+    ctaFaq: 'Buka FAQ',
+    ctaWa: 'Chat via WhatsApp',
+  },
+}
+
+export const FAQ_PAGE_COPY = {
+  en: {
+    kicker: 'Frequently Asked Questions',
+    titleStart: 'Everything you need ',
+    titleScript: 'to know.',
+    subtitle:
+      'Clear, honest answers about solid teak, custom sizing, wooden crate delivery, and warranty.',
+    groups: [
+      {
+        title: 'Ordering & Custom Sizing',
+        items: [
+          {
+            q: 'How do I place an order or request a custom size?',
+            a: 'Tap "Ask on WhatsApp" on any piece or submit a quick brief on our Custom Furniture page. We confirm sizing, wood stain, lead time, and crated shipping cost upfront. Production begins after a 50% down payment, with the remaining 50% settled before dispatch.',
+          },
+          {
+            q: 'Can I modify dimensions, drawer layouts, or wood finishes?',
+            a: 'Yes. Every catalog piece can be stained in any of our 7 open-pore finishes and adjusted to match your wall width, ceiling height, skirting, or toilet tank clearance. Asking for a custom quote is always free.',
+          },
+          {
+            q: 'Why does made-to-order take 3–8 weeks?',
+            a: 'We craft each piece from real oven-dried Jepara teak rather than shipping pre-boxed warehouse stock. Smaller nightstands and ladders take 2–4 weeks; larger wardrobes, beds, sofas, and dining sets take 4–8 weeks so joinery and matte finishes cure properly.',
+          },
+        ],
+      },
+      {
+        title: 'Solid Teak, Finishes & Care',
+        items: [
+          {
+            q: 'Is it 100% solid teak inside drawers and back panels too?',
+            a: 'Yes — no MDF, no particleboard, and no printed veneer. That keeps indoor air clean in closed air-conditioned rooms and prevents edges from swelling in humid Indonesian weather.',
+          },
+          {
+            q: 'Is slight grain variation or colour warming normal?',
+            a: 'Completely normal and a hallmark of real solid wood. Light finishes like Clear Coat and Walnut B gently mature into a warmer honey amber over the first 3–6 months. We send raw-wood photos before staining so you always know what your piece looks like.',
+          },
+          {
+            q: 'How do I care for solid teak day to day?',
+            a: 'Simply wipe along the wood grain with a soft dry or slightly damp cloth. Use coasters for iced drinks and trivets for hot cookware, avoid harsh chemical sprays, and refresh dry spots with a light coat of beeswax or matte teak oil every 1–2 years.',
+          },
+        ],
+      },
+      {
+        title: 'Delivery, Packing & Warranty',
+        items: [
+          {
+            q: 'Where do you deliver and how is furniture packed?',
+            a: 'We ship across Java, Bali, Sumatra, Kalimantan, and Sulawesi via dedicated Jepara furniture trucking. Every piece is wrapped in thick foam and packed inside a solid wood crate.',
+          },
+          {
+            q: 'Does furniture arrive assembled or knock-down?',
+            a: 'Nightstands, desks, cabinets, chairs, and sofas arrive fully assembled so solid joinery stays tight. Large bed frames like Asher ship knock-down with heavy steel bolts so they easily clear narrow stairs and apartment lifts.',
+          },
+          {
+            q: 'What does your 1-year warranty cover?',
+            a: 'Our 1-year warranty covers structural joinery, major wood movement, and hardware under normal indoor use. If any transit bump occurs upon delivery, notify us with photos within 48 hours so we can resolve it promptly.',
+          },
+        ],
+      },
+    ],
+    stillNeedHelp: 'Still have a question about your space?',
+    chatCta: 'Message us on WhatsApp',
+  },
+  id: {
+    kicker: 'Pertanyaan Umum',
+    titleStart: 'Semua hal yang perlu ',
+    titleScript: 'kamu tahu.',
+    subtitle:
+      'Jawaban jujur dan ringkas soal kayu jati solid, custom ukuran, pengiriman peti kayu, hingga garansi.',
+    groups: [
+      {
+        title: 'Pemesanan & Custom Ukuran',
+        items: [
+          {
+            q: 'Bagaimana cara memesan atau tanya custom ukuran?',
+            a: 'Klik "Tanya via WhatsApp" di halaman produk atau isi brief singkat di halaman Pesan Custom. Kami kirim rincian ukuran, warna kayu, waktu pengerjaan, dan ongkir peti kayu di awal. Produksi mulai setelah DP 50%, dan pelunasan 50% dilakukan sebelum unit dikirim.',
+          },
+          {
+            q: 'Bisa ubah dimensi, tata laci, atau warna finishing?',
+            a: 'Bisa sekali. Semua model katalog bebas pilih 7 warna finishing pori terbuka dan bisa disesuaikan dengan lebar dinding, plint lantai, hingga tinggi tangki kloset. Tanya estimasi harga selalu gratis.',
+          },
+          {
+            q: 'Kenapa pengerjaan made-to-order memakan waktu 3–8 minggu?',
+            a: 'Karena unit benar-benar dikerjakan dari kayu jati kering oven di Jepara, bukan ambil stok kardus gudang. Produk ringkas 2–4 minggu; lemari, dipan, sofa, dan set makan 4–8 minggu agar sambungan dan lapisan doff matang sempurna.',
+          },
+        ],
+      },
+      {
+        title: 'Kayu Jati Solid, Warna & Perawatan',
+        items: [
+          {
+            q: 'Apakah bagian dalam laci dan rangka belakang juga jati solid?',
+            a: 'Ya — tanpa MDF, tanpa particleboard, dan tanpa veneer tempelan. Udara kamar ber-AC tetap bersih tanpa bau lem kimia, dan tepian kayu tidak akan menggelembung saat lembap.',
+          },
+          {
+            q: 'Apakah wajar kalau serat kayu sedikit berbeda atau warnanya makin hangat?',
+            a: 'Wajar sekali dan justru bukti kayu solid asli. Warna terang seperti Clear Coat dan Walnut B perlahan makin hangat keemasan dalam 3–6 bulan pertama. Kami kirim foto kayu mentahan sebelum dicat agar tidak ada kejutan.',
+          },
+          {
+            q: 'Bagaimana perawatan harian furnitur jati solid?',
+            a: 'Cukup lap searah serat dengan kain lembut kering atau sedikit lembap. Pakai tatakan untuk gelas es dan panci panas, hindari cairan pembersih keras, lalu oles tipis beeswax atau matte teak oil tiap 1–2 tahun bila perlu.',
+          },
+        ],
+      },
+      {
+        title: 'Pengiriman, Packing & Garansi',
+        items: [
+          {
+            q: 'Bisa kirim ke luar Jabodetabek dan bagaimana packingnya?',
+            a: 'Kami mengirim ke seluruh Jawa, Bali, Sumatra, Kalimantan, dan Sulawesi via truk ekspedisi mebel Jepara. Setiap unit dibungkus foam tebal dan dipeti kayu solid.',
+          },
+          {
+            q: 'Barang sampai dalam kondisi terakit atau knock-down?',
+            a: 'Nakas, meja kerja, kabinet, kursi, dan sofa dikirim utuh terakit supaya sambungan tetap kencang. Dipan besar seperti Asher dikirim knock-down dengan baut baja kuat agar aman naik tangga sempit dan lift apartemen.',
+          },
+          {
+            q: 'Apa saja yang dicakup garansi 1 tahun?',
+            a: 'Garansi 1 tahun mencakup kekuatan sambungan konstruksi, perubahan kayu ekstrem, dan hardware pada pemakaian indoor normal. Jika ada kendala pengiriman saat tiba, kabari kami beserta foto maksimal 48 jam agar segera kami tangani.',
+          },
+        ],
+      },
+    ],
+    stillNeedHelp: 'Masih ada pertanyaan khusus tentang ruanganmu?',
+    chatCta: 'Chat kami di WhatsApp',
+  },
+}
+
+export const POLICY_PAGE_COPY = {
+  privacy: {
+    en: {
+      kicker: 'Policy',
+      title: 'Privacy Policy',
+      updated: 'Updated December 2026',
+      sections: [
+        {
+          heading: 'Information you share with us',
+          body: 'When you save pieces, post a product question, sign up for our lookbook notes, or message us on WhatsApp, we only collect the contact and sizing details needed to reply to your inquiry and fulfill your furniture order.',
+        },
+        {
+          heading: 'How we use your details',
+          body: 'Your contact details are used solely for order updates, raw-wood photo approvals, crated delivery coordination, and occasional lookbook updates if you opt in. We never sell or rent customer information to third parties.',
+        },
+        {
+          heading: 'Data removal requests',
+          body: 'You can request to update or delete your contact details or product comments anytime by messaging our workshop on WhatsApp.',
+        },
+      ],
+    },
+    id: {
+      kicker: 'Kebijakan',
+      title: 'Kebijakan Privasi',
+      updated: 'Diperbarui Desember 2026',
+      sections: [
+        {
+          heading: 'Informasi yang kamu bagikan',
+          body: 'Saat kamu menyimpan produk, menulis pertanyaan produk, mendaftar catatan lookbook, atau menghubungi kami via WhatsApp, kami hanya menggunakan informasi kontak dan dimensi yang diperlukan untuk membalas serta memproses pesananmu.',
+        },
+        {
+          heading: 'Penggunaan data',
+          body: 'Data kontak digunakan khusus untuk update produksi, pengiriman foto kayu mentahan, koordinasi ekspedisi peti kayu, dan kirim panduan lookbook jika kamu mendaftar. Kami tidak pernah menjual data pelanggan ke pihak ketiga.',
+        },
+        {
+          heading: 'Permintaan hapus data',
+          body: 'Kamu dapat meminta pembaruan atau penghapusan data kontak maupun komentar kapan saja melalui WhatsApp resmi workshop kami.',
+        },
+      ],
+    },
+  },
+  refund: {
+    en: {
+      kicker: 'Policy',
+      title: 'Return & Warranty Policy',
+      updated: 'Updated December 2026',
+      sections: [
+        {
+          heading: 'Made-to-order & custom builds',
+          body: 'Because each piece is crafted from solid oven-dried teak specifically to your chosen finish and measurements, orders cannot be cancelled once production starts after the 50% down payment.',
+        },
+        {
+          heading: 'Transit inspection & fast resolution',
+          body: 'Please inspect your furniture upon delivery and share photos within 48 hours if any transit damage occurred. We arrange prompt touch-up, workshop repair, or part replacement at no extra cost.',
+        },
+        {
+          heading: '1-year structural warranty',
+          body: 'All rindurumah pieces carry a 1-year structural warranty covering joinery stability, hardware function, and major timber defects under normal indoor home use. Natural grain patterns and gradual patina warming are authentic solid wood traits, not defects.',
+        },
+      ],
+    },
+    id: {
+      kicker: 'Kebijakan',
+      title: 'Kebijakan Retur & Garansi',
+      updated: 'Diperbarui Desember 2026',
+      sections: [
+        {
+          heading: 'Pesanan made-to-order & custom',
+          body: 'Karena setiap unit dibuat khusus dari kayu jati kering oven sesuai warna finishing dan ukuran pilihanmu, pesanan tidak dapat dibatalkan setelah produksi berjalan pasca DP 50%.',
+        },
+        {
+          heading: 'Pengecekan saat tiba & solusi cepat',
+          body: 'Mohon periksa kondisi unit saat diterima dan kirimkan foto maksimal 48 jam bila ditemukan lecet pengiriman. Kami segera tangani lewat touch-up, perbaikan workshop, atau penggantian bagian terkait.',
+        },
+        {
+          heading: 'Garansi konstruksi 1 tahun',
+          body: 'Seluruh produk rindurumah dilindungi garansi konstruksi 1 tahun untuk kestabilan sambungan, hardware, dan cacat struktur kayu pada pemakaian indoor normal. Perbedaan serat alami dan perubahan warna hangat jati adalah karakter asli kayu solid.',
+        },
+      ],
+    },
+  },
+  terms: {
+    en: {
+      kicker: 'Policy',
+      title: 'Terms of Service',
+      updated: 'Updated December 2026',
+      sections: [
+        {
+          heading: 'Quotes & pricing',
+          body: 'Catalog prices reflect standard dimensions listed on each product page. Custom dimension adjustments, special upholstery fabrics, and wooden crate trucking outside standard routes are itemized clearly before payment.',
+        },
+        {
+          heading: 'Lead time & scheduling',
+          body: 'Estimated lead times (2–8 weeks) cover kiln-dried wood preparation, joinery, raw-wood photo review, and matte finishing cure time. We notify you in advance once your crate is scheduled for dispatch.',
+        },
+        {
+          heading: 'Natural solid teak characteristics',
+          body: 'Solid Perhutani teak is a natural organic material. Subtle grain movement, minor tight knots, and tonal warmth across panels ensure every piece is genuinely one of a kind.',
+        },
+      ],
+    },
+    id: {
+      kicker: 'Kebijakan',
+      title: 'Syarat & Ketentuan',
+      updated: 'Diperbarui Desember 2026',
+      sections: [
+        {
+          heading: 'Penawaran & harga',
+          body: 'Harga pada katalog berlaku untuk dimensi standar yang tertera di halaman produk. Penyesuaian ukuran custom, pilihan kain khusus, dan ongkir truk peti kayu kami rincikan secara transparan sebelum pembayaran.',
+        },
+        {
+          heading: 'Waktu pengerjaan & jadwal kirim',
+          body: 'Estimasi pengerjaan (2–8 minggu) mencakup persiapan kayu oven, perakitan, approval foto kayu mentah, dan pengeringan finishing doff. Kami selalu memberi kabar sebelum peti kayu diberangkatkan.',
+        },
+        {
+          heading: 'Karakter alami kayu jati solid',
+          body: 'Kayu jati solid Perhutani adalah bahan alami. Perbedaan alur serat, sesekali mata kayu kecil yang rapat, dan gradasi warna alami memastikan setiap unit memiliki keunikan tersendiri.',
+        },
+      ],
+    },
+  },
+}
+
+export const NEWSLETTER_COPY = {
+  en: {
+    titleStart: 'Get our lookbook & ',
+    titleScript: 'free sizing advice',
+    subtitle: 'Leave your email or WhatsApp for new solid teak releases, care guides, and early custom slots.',
+    placeholder: 'Email address or WhatsApp',
+    cta: 'Sign up',
+    thanks: 'Thank you — we’ve noted your contact for our next lookbook release.',
+  },
+  id: {
+    titleStart: 'Dapatkan lookbook & ',
+    titleScript: 'konsultasi ukuran gratis',
+    subtitle: 'Tinggalkan email atau nomor WhatsApp untuk info koleksi baru, panduan rawat jati, dan slot custom lebih awal.',
+    placeholder: 'Alamat email atau WhatsApp',
+    cta: 'Daftar',
+    thanks: 'Terima kasih — kontakmu sudah tercatat untuk rilis lookbook berikutnya.',
   },
 }

@@ -92,6 +92,142 @@ export const DEFAULT_CATEGORIES = [
 
 export const CATEGORIES = DEFAULT_CATEGORIES
 
+export const FURNITURE_TYPES = [
+  {
+    slug: 'new-arrivals',
+    isCurated: true,
+    cover: '/images/curated/o-dining-1.jpg',
+    name: { en: 'New Arrivals', id: 'Koleksi Terbaru' },
+    desc: {
+      en: 'Our latest solid teak designs straight from the Jepara workshop — clean proportions built for everyday Indonesian homes.',
+      id: 'Rilisan terbaru dari workshop Jepara kami — proporsi bersih dari jati solid kering oven untuk keseharian rumah.',
+    },
+    productIds: [
+      'o-round-dining-set',
+      'hiro-dining-chair',
+      'tama-towel-ladder',
+      'vani-vanity-set',
+      'asher-bed-frame',
+      'krepyak-wardrobe',
+    ],
+  },
+  {
+    slug: 'crowd-favourites',
+    isCurated: true,
+    cover: '/images/curated/danish-desk-1.jpg',
+    name: { en: 'Crowd Favourites', id: 'Paling Diminati' },
+    desc: {
+      en: 'The most-requested solid teak pieces across apartments and family homes in Jakarta, Bandung, Surabaya, and Bali.',
+      id: 'Koleksi jati solid yang paling sering dipesan untuk apartemen dan rumah keluarga di berbagai kota Indonesia.',
+    },
+    productIds: [
+      'danish-multi-desk',
+      'safa-marwa-coffee-table',
+      'krepyak-wardrobe',
+      'loka-lounge',
+      'nara-cabinet',
+      'asher-bed-frame',
+    ],
+  },
+  {
+    slug: 'tables',
+    cover: '/images/curated/safa-marwa-1.jpg',
+    name: { en: 'Tables & Desks', id: 'Meja & Meja Kerja' },
+    desc: {
+      en: 'Dining tables, kid-safe rounded coffee tables, compact WFH desks, and flip-top dressing tables in thick solid teak.',
+      id: 'Meja makan, meja tamu bulat ramah anak, meja kerja ringkas, hingga meja rias lipat dari papan jati solid tebal.',
+    },
+    productIds: [
+      'rua-dining',
+      'o-round-dining-set',
+      'safa-marwa-coffee-table',
+      'danish-multi-desk',
+      'vani-vanity-set',
+    ],
+  },
+  {
+    slug: 'seating',
+    cover: '/images/lounge-chair.jpg',
+    name: { en: 'Chairs & Sofas', id: 'Kursi & Sofa' },
+    desc: {
+      en: 'All-wood sculpted dining chairs, bouclé lounge chairs, and space-saving armless sofas framed in solid oven-dried teak.',
+      id: 'Kursi makan full kayu, kursi santai bouclé, hingga sofa tanpa lengan yang melapangkan ruang keluarga.',
+    },
+    productIds: ['loka-lounge', 'golden-armless-sofa', 'hiro-dining-chair'],
+  },
+  {
+    slug: 'storage',
+    cover: '/images/curated/krepyak-wardrobe-1.jpg',
+    name: { en: 'Cabinets & Storage', id: 'Lemari & Rak' },
+    desc: {
+      en: 'Breathable krepyak wardrobes, moisture-ready bath cabinets, slim display racks, and freestanding solid teak ladders.',
+      id: 'Lemari krepyak yang adem, kabinet kamar mandi tahan lembap, rak pajang ramping, hingga tangga handuk jati solid.',
+    },
+    productIds: [
+      'krepyak-wardrobe',
+      'nara-cabinet',
+      'samii-display-rack',
+      'tama-towel-ladder',
+    ],
+  },
+  {
+    slug: 'beds',
+    cover: '/images/curated/asher-bed-1.jpg',
+    name: { en: 'Bed Frames', id: 'Dipan & Ranjang' },
+    desc: {
+      en: 'Silent, rock-solid teak bed frames engineered with heavy steel knock-down bolts for easy stair and apartment lift access.',
+      id: 'Dipan jati solid yang kokoh tanpa bunyi berderit, sistem knock-down baut baja agar mudah naik tangga maupun lift.',
+    },
+    productIds: ['asher-bed-frame'],
+  },
+  {
+    slug: 'nightstands',
+    cover: '/images/nightstand.jpg',
+    name: { en: 'Nightstands', id: 'Nakas Samping Kasur' },
+    desc: {
+      en: 'Slim solid-teak bedside tables with quiet wooden pull-out trays tailored for compact Indonesian bedrooms.',
+      id: 'Nakas jati solid ramping dengan tray tarik kayu halus yang pas untuk celah sempit samping tempat tidur.',
+    },
+    productIds: ['kala-nightstand'],
+  },
+]
+
+export function getPrimaryTypeSlug(product) {
+  if (!product) return 'tables'
+  if (product.type) return product.type
+  const match = FURNITURE_TYPES.find(
+    (ft) => !ft.isCurated && ft.productIds.includes(product.id)
+  )
+  if (match) return match.slug
+  const lower = String(product.name || '').toLowerCase()
+  if (lower.includes('bed')) return 'beds'
+  if (lower.includes('nightstand')) return 'nightstands'
+  if (lower.includes('chair') || lower.includes('sofa') || lower.includes('lounge')) return 'seating'
+  if (
+    lower.includes('wardrobe') ||
+    lower.includes('cabinet') ||
+    lower.includes('rack') ||
+    lower.includes('ladder') ||
+    lower.includes('credenza')
+  ) {
+    return 'storage'
+  }
+  return 'tables'
+}
+
+export function getProductsByType(products, typeSlug) {
+  const ft = FURNITURE_TYPES.find((t) => t.slug === typeSlug)
+  if (!ft) return products
+  if (ft.isCurated) {
+    const idSet = new Set(ft.productIds)
+    const picked = products.filter((p) => idSet.has(p.id))
+    return picked.length > 0 ? picked : products.slice(0, 6)
+  }
+  return products.filter(
+    (p) => ft.productIds.includes(p.id) || getPrimaryTypeSlug(p) === typeSlug
+  )
+}
+
 export const FINISH_SWATCHES = [
   {
     id: 'black',

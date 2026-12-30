@@ -7198,3 +7198,272 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   EXPRESSIVE FRESH LOGO UPGRADE (rindurumah)
+   Two-tone Fraunces (SOFT 100, WONK 1) + Multi-tone Tropical Arch Emblem
+   ========================================================================== */
+.rr-logo {
+  gap: 11px;
+  --rr-mark-pine: #1e4d3b;
+  --rr-mark-door: #c85a32;
+}
+
+.rr-logo-mark {
+  transition: transform 320ms var(--ease-out);
+}
+
+.rr-mark-sun {
+  transform-origin: 27.5px 11.5px;
+  transition: transform 360ms var(--ease-out);
+}
+
+.topbar-brand:hover .rr-logo-mark {
+  transform: translateY(-1.5px);
+}
+
+.topbar-brand:hover .rr-mark-sun {
+  transform: translate(1px, -1.5px) scale(1.08);
+}
+
+.rr-logo-name {
+  font-family: var(--font-brand);
+  font-variation-settings: 'opsz' 72, 'SOFT' 100, 'WONK' 1;
+  font-size: 1.58rem;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.rr-logo--lg .rr-logo-name {
+  font-size: 1.92rem;
+}
+
+.rr-word-rindu {
+  font-weight: 700;
+  font-style: normal;
+  color: #1e4d3b;
+}
+
+.rr-word-rumah {
+  font-weight: 500;
+  font-style: italic;
+  color: #c85a32;
+  margin-left: 0.5px;
+}
+
+.rr-word-dot {
+  font-weight: 700;
+  font-style: normal;
+  color: #e8a946;
+  margin-left: 1px;
+}
+
+.rr-logo-sub {
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(30, 77, 59, 0.68);
+  margin-top: 2px;
+}
+
+/* Harmonized Expressive Inverse Logo on Deep Pine Footer */
+.studio-footer .rr-logo {
+  --rr-mark-pine: #366b55;
+  --rr-mark-door: #e5794d;
+}
+
+.studio-footer .rr-word-rindu {
+  color: #fff5e4;
+}
+
+.studio-footer .rr-word-rumah {
+  color: #f2be6b;
+}
+
+.studio-footer .rr-word-dot {
+  color: #e5794d;
+}
+
+.studio-footer .rr-logo-sub {
+  color: rgba(255, 245, 228, 0.68);
+}
+
+.studio-footer .rr-logo--stacked .rr-logo-arc {
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, #e8a946, #e5794d);
+  margin-top: 4px;
+}
+
+
+/* ==========================================================================
+   BESPOKE RINDURUMAH SCRIPT + TEAK LOUNGE CHAIR EMBLEM
+   ========================================================================== */
+.rr-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  --rr-mark-pine: #1e4d3b;
+  --rr-mark-cushion: #c85a32;
+  --rr-mark-sun: #e8a946;
+  --rr-mark-line: rgba(30, 77, 59, 0.28);
+}
+
+.rr-chair-stage {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.rr-logo-horizon {
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(30, 77, 59, 0.34) 24%,
+    rgba(30, 77, 59, 0.34) 76%,
+    transparent
+  );
+  margin-top: -1px;
+}
+
+.rr-logo-mark {
+  display: block;
+  transition: transform 320ms var(--ease-out);
+}
+
+.rr-mark-sun {
+  transform-origin: 37px 11px;
+  transition: transform 360ms var(--ease-out);
+}
+
+.topbar-brand:hover .rr-logo-mark {
+  transform: translateY(-1.5px);
+}
+
+.topbar-brand:hover .rr-mark-sun {
+  transform: translate(1.5px, -1.5px) scale(1.1);
+}
+
+.rr-logo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+.rr-logo-name {
+  font-family: 'Dancing Script', var(--font-brand), cursive;
+  font-variation-settings: normal;
+  font-size: 1.56rem;
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  padding-inline: 2px;
+}
+
+.rr-word-rindu {
+  font-weight: 700;
+  font-style: normal;
+  color: #1e4d3b;
+}
+
+.rr-word-rumah {
+  font-weight: 700;
+  font-style: normal;
+  color: #c85a32;
+  margin-left: 0;
+}
+
+.rr-word-swash {
+  width: 92px;
+  height: 6px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+  display: block;
+  opacity: 0.9;
+}
+
+.rr-logo-sub {
+  font-family: var(--font-body);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(30, 77, 59, 0.72);
+  margin-top: 1px;
+  text-align: center;
+}
+
+/* Stacked Editorial Emblem Lockup (Footer) */
+.rr-logo--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.rr-logo--stacked .rr-chair-stage {
+  align-items: center;
+  width: 100%;
+  max-width: 185px;
+}
+
+.rr-logo--stacked .rr-logo-horizon {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 245, 228, 0.35) 22%,
+    rgba(255, 245, 228, 0.35) 78%,
+    transparent
+  );
+  margin-top: -1px;
+}
+
+.rr-logo--stacked .rr-logo-text {
+  align-items: center;
+  width: 100%;
+  max-width: 185px;
+}
+
+.rr-logo--lg .rr-logo-name {
+  font-size: 2.55rem;
+}
+
+.rr-logo--lg .rr-word-swash {
+  width: 152px;
+  height: 9px;
+}
+
+/* Luminous Inverse Palette on Deep Heritage Pine Footer */
+.studio-footer .rr-logo {
+  --rr-mark-pine: #fff5e4;
+  --rr-mark-cushion: #e57a4c;
+  --rr-mark-sun: #f2be6b;
+  --rr-mark-line: rgba(255, 245, 228, 0.32);
+}
+
+.studio-footer .rr-word-rindu {
+  color: #fff5e4;
+}
+
+.studio-footer .rr-word-rumah {
+  color: #f2be6b;
+}
+
+.studio-footer .rr-logo-sub {
+  color: rgba(255, 245, 228, 0.72);
+  text-align: center;
+}

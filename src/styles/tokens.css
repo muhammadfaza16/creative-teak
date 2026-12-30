@@ -1,11 +1,15 @@
 :root {
   /* Nichi-Nichi-Inspired Warm Cream Surfaces × rindurumah Heritage Pine Identity */
-  --bg-canvas: #fff5e4;          /* Luminous warm buttercream (nichinichi --cream spirit) */
-  --bg-paper: #fbf6ec;           /* Soft warm paper for alternating collection & review bands */
-  --bg-morning: #f3e3c3;         /* Warm morning honey-cream for Lookbook feature band */
-  --bg-sand: #f4ead7;            /* Soft warm studio image backing */
+  --bg-canvas: #fff4e0;          /* Nichinichi warm parchment cream */
+  --bg-paper: #fbf8f2;           /* Light off-white/ivory for reviews & newsletter bands */
+  --bg-ivory: #fbf8f2;           /* Clean ivory alternating band */
+  --bg-morning: #efe0c0;         /* Warm sand for Lookbook band */
+  --bg-sand: #f2e6cf;            /* Soft warm studio image backing */
+  --bg-sand-footer: #e7cfa9;     /* Nichinichi warm sand footer surface */
   --bg-surface: #ffffff;         /* Crisp white surface for focal cards & forms */
-  --bar-sand: #bca683;           /* Calm warm sandstone announcement bar */
+  --bar-sand: #9c8669;           /* Muted taupe-sand sticky announcement bar */
+  --brand-walnut: #825c3c;       /* Warm walnut editorial card accent */
+  --page-width: 1200px;
 
   /* Warm Espresso Ink & Wheat Hairlines */
   --ink: #1d1a16;
@@ -35,10 +39,10 @@
   --chartreuse: #c88d38;
   --ochre-tint: #f5e9d4;
 
-  /* Sharp Architectural 0px Structural Corners (Contrasted with 999px Frosted Photo Pills) */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
+  /* Restrained 6px Structural Corners (Nichinichi Dawn Token) + Zero Drop Shadows */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
   --shadow-card: none;
   --shadow-hover: none;
   --shadow-modal: 0 24px 60px -20px rgba(29, 26, 22, 0.22);

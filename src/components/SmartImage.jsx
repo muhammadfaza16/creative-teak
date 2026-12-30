@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 /**
- * Warm-shimmer progressive image wrapper.
- * Prevents jarring image pop-in on mobile/CDN loads without layout shift.
+ * Calm progressive image wrapper.
+ * Priority / cached images reveal immediately without a blank placeholder flash;
+ * lazy images fade in smoothly in 180ms without layout shift.
  */
 export default function SmartImage({
   src,
@@ -12,15 +13,19 @@ export default function SmartImage({
   ...rest
 }) {
   const imgRef = useRef(null)
-  const [loaded, setLoaded] = useState(false)
+  const [loaded, setLoaded] = useState(priority)
 
   useEffect(() => {
+    if (priority) {
+      setLoaded(true)
+      return
+    }
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       setLoaded(true)
     } else {
       setLoaded(false)
     }
-  }, [src])
+  }, [src, priority])
 
   return (
     <span className={`smart-img-wrap ${loaded ? 'is-loaded' : ''} ${className}`}>

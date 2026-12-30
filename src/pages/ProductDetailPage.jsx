@@ -12,6 +12,7 @@ import {
   Play,
   X,
 } from 'lucide-react'
+import NewsletterStrip from '../components/NewsletterStrip'
 import ProductCard from '../components/ProductCard'
 import ProductComments from '../components/ProductComments'
 import SmartImage from '../components/SmartImage'
@@ -34,7 +35,7 @@ export default function ProductDetailPage({
   const { products, publishedProducts, categories, studio } = useStore()
   const item = products.find((p) => p.id === productId) || publishedProducts[0] || products[0]
   const category = categories.find((c) => c.slug === item.room)
-  const related = publishedProducts.filter((p) => p.id !== item.id).slice(0, 3)
+  const related = publishedProducts.filter((p) => p.id !== item.id).slice(0, 4)
 
   const [selectedFinishId, setSelectedFinishId] = useState(item.defaultFinishId || 'natural')
   const [slideIdx, setSlideIdx] = useState(0)
@@ -387,6 +388,13 @@ export default function ProductDetailPage({
               </button>
             </div>
 
+            {/* Quiet Single-Line Reassurance Below WA CTA */}
+            <p className="pdp-wa-reassurance">
+              {lang === 'id'
+                ? 'Tanya ukuran & ongkir dulu gratis · Biasa dibalas < 15 menit (Senin–Sabtu)'
+                : 'Free sizing & shipping quotes, zero obligation · Replies typically within 15 min'}
+            </p>
+
             {/* Quiet 4-Point Trust Line (Objection-First Reassurance) */}
             <ul className="pdp-trust-list">
               {(t.pdpTrustBadges || []).map((badge) => (
@@ -570,7 +578,7 @@ export default function ProductDetailPage({
               <span className="section-hint">{t.relatedHint}</span>
             </div>
 
-            <div className="related-grid">
+            <div className="nn-product-grid">
               {related.map((rel) => (
                 <ProductCard
                   key={rel.id}
@@ -588,6 +596,8 @@ export default function ProductDetailPage({
           </div>
         </section>
       )}
+
+      <NewsletterStrip lang={lang} variant="centered" onNotify={onNotify} />
 
       {/* Fullscreen Carousel Lightbox */}
       {zoomOpen && currentSlide?.type === 'image' && (

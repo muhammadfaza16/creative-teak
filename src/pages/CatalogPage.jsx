@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { ArrowUpRight, Search, X } from 'lucide-react'
+import NewsletterStrip from '../components/NewsletterStrip'
 import ProductCard from '../components/ProductCard'
 import { useStore } from '../context/StoreContext'
-import { buildWaLink } from '../data/catalog'
+import { FURNITURE_TYPES, buildWaLink, getPrimaryTypeSlug } from '../data/catalog'
 import { CATALOG_PAGE_COPY } from '../data/pagesData'
 
 function parseIdrPrice(priceStr) {
@@ -18,17 +19,25 @@ export default function CatalogPage({
   onSetAngle,
   onToggleSave,
   onQuickView,
+  onNotify,
 }) {
   const { publishedProducts, categories, studio } = useStore()
   const [selectedRoom, setSelectedRoom] = useState('all')
+  const [selectedType, setSelectedType] = useState('all')
   const [query, setQuery] = useState('')
   const [sortBy, setSortBy] = useState('featured')
   const copy = CATALOG_PAGE_COPY[lang]
+
+  const nonCuratedTypes = useMemo(
+    () => FURNITURE_TYPES.filter((ft) => !ft.isCurated),
+    []
+  )
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase()
     const base = publishedProducts.filter((item) => {
       if (selectedRoom !== 'all' && item.room !== selectedRoom) return false
+      if (selectedType !== 'all' && getPrimaryTypeSlug(item) !== selectedType) return false
       if (!q) return true
       return (
         item.name.toLowerCase().includes(q) ||
@@ -48,58 +57,67 @@ export default function CatalogPage({
       return [...base].sort((a, b) => a.name.localeCompare(b.name))
     }
     return base
-  }, [publishedProducts, selectedRoom, query, sortBy, lang])
+  }, [publishedProducts, selectedRoom, selectedType, query, sortBy, lang])
 
   const resetAll = () => {
     setSelectedRoom('all')
+    setSelectedType('all')
     setQuery('')
     setSortBy('featured')
   }
 
   return (
     <main className="subpage-main">
-      <section className="page-header-band">
+      {/* Clean Nichinichi Collection Banner */}
+      <section className="nn-collection-banner">
         <div className="page-wrap">
-          <span className="section-kicker">{copy.kicker}</span>
-          <h1 className="page-title-serif">{copy.title}</h1>
-          <p className="page-subtitle">{copy.subtitle}</p>
+          <span className="nn-eyebrow">{copy.kicker}</span>
+          <h1 className="nn-collection-title">{copy.title}</h1>
+          <p className="nn-collection-desc">{copy.subtitle}</p>
         </div>
       </section>
 
-      <section className="catalog-section">
+      <section className="nn-collection-body">
         <div className="page-wrap">
-          {/* Clean Single-Row Filter & Sort Toolbar (temukangen.id /collections/all clarity) */}
-          <div className="catalog-toolbar">
-            <div className="filter-pills-row" role="tablist" aria-label="Filter by room">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedRoom === 'all'}
-                className={`filter-pill ${selectedRoom === 'all' ? 'is-active' : ''}`}
-                onClick={() => setSelectedRoom('all')}
-              >
-                {copy.allRooms} ({publishedProducts.length})
-              </button>
-              {categories.map((cat) => {
-                const count = publishedProducts.filter((p) => p.room === cat.slug).length
-                return (
-                  <button
-                    key={cat.slug}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedRoom === cat.slug}
-                    className={`filter-pill ${selectedRoom === cat.slug ? 'is-active' : ''}`}
-                    onClick={() => setSelectedRoom(cat.slug)}
-                  >
-                    {cat.name[lang] || cat.name.en} ({count})
-                  </button>
-                )
-              })}
-            </div>
+          {/* Nichinichi Horizontal Filter + Sort Toolbar */}
+          <div className="nn-toolbar">
+            <div className="nn-toolbar-left">
+              <span className="nn-toolbar-label">Filter:</span>
 
-            <div className="catalog-toolbar-right">
-              <label className="catalog-search-box">
-                <Search size={14} className="catalog-search-icon" />
+              <select
+                className="nn-toolbar-select"
+                value={selectedRoom}
+                onChange={(e) => setSelectedRoom(e.target.value)}
+                aria-label={lang === 'id' ? 'Filter ruangan' : 'Filter by room'}
+              >
+                <option value="all">
+                  {lang === 'id' ? 'Semua ruangan' : 'All rooms'}
+                </option>
+                {categories.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name[lang] || cat.name.en}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                className="nn-toolbar-select"
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                aria-label={lang === 'id' ? 'Filter tipe' : 'Filter by type'}
+              >
+                <option value="all">
+                  {lang === 'id' ? 'Semua tipe' : 'All types'}
+                </option>
+                {nonCuratedTypes.map((ft) => (
+                  <option key={ft.slug} value={ft.slug}>
+                    {ft.name[lang] || ft.name.en}
+                  </option>
+                ))}
+              </select>
+
+              <label className="nn-toolbar-search">
+                <Search size={13} />
                 <input
                   type="text"
                   value={query}
@@ -110,33 +128,32 @@ export default function CatalogPage({
                 {query && (
                   <button
                     type="button"
-                    className="catalog-search-clear"
                     onClick={() => setQuery('')}
                     aria-label="Clear search"
                   >
-                    <X size={13} />
+                    <X size={12} />
                   </button>
                 )}
               </label>
+            </div>
 
-              <div className="catalog-sort-wrap">
-                <label htmlFor="catalog-sort" className="catalog-sort-label">
-                  {copy.sortLabel}
-                </label>
-                <select
-                  id="catalog-sort"
-                  className="catalog-sort-select"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value)}
-                >
-                  <option value="featured">{copy.sortFeatured}</option>
-                  <option value="price-asc">{copy.sortPriceAsc}</option>
-                  <option value="price-desc">{copy.sortPriceDesc}</option>
-                  <option value="name-asc">{copy.sortNameAsc}</option>
-                </select>
-              </div>
+            <div className="nn-toolbar-right">
+              <label htmlFor="catalog-sort" className="nn-toolbar-label">
+                {copy.sortLabel}:
+              </label>
+              <select
+                id="catalog-sort"
+                className="nn-toolbar-select"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+              >
+                <option value="featured">{copy.sortFeatured}</option>
+                <option value="price-asc">{copy.sortPriceAsc}</option>
+                <option value="price-desc">{copy.sortPriceDesc}</option>
+                <option value="name-asc">{copy.sortNameAsc}</option>
+              </select>
 
-              <span className="catalog-result-count">{copy.showing(filteredProducts.length)}</span>
+              <span className="nn-toolbar-count">{copy.showing(filteredProducts.length)}</span>
             </div>
           </div>
 
@@ -144,12 +161,12 @@ export default function CatalogPage({
             <div className="catalog-empty-state">
               <h2>{copy.emptyTitle}</h2>
               <p>{copy.emptyBody}</p>
-              <button type="button" className="btn-outline" onClick={resetAll}>
+              <button type="button" className="nn-btn-outline" onClick={resetAll}>
                 {copy.resetFilters}
               </button>
             </div>
           ) : (
-            <div className="card-grid">
+            <div className="nn-product-grid">
               {filteredProducts.map((item) => (
                 <ProductCard
                   key={item.id}
@@ -186,6 +203,8 @@ export default function CatalogPage({
           </div>
         </div>
       </section>
+
+      <NewsletterStrip lang={lang} variant="centered" onNotify={onNotify} />
     </main>
   )
 }
